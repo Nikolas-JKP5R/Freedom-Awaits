@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cgt6excb232p1"]
+
+[ext_resource type="PackedScene" uid="uid://dafcdtap3d4h0" path="res://Scenes/Personagens/Player.tscn" id="1_dxiek"]
+[ext_resource type="Script" uid="uid://b8nr0ljihnlo4" path="res://Scripts/Portalcena1.gd" id="2_r8ljt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w7wrt"]
+size = Vector2(1146, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hkjmy"]
+size = Vector2(143, 193)
+
+[node name="Node2D" type="Node2D" unique_id=1474174992]
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1065758260]
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=313783665]
+position = Vector2(575, 634)
+shape = SubResource("RectangleShape2D_w7wrt")
+
+[node name="Player" parent="." unique_id=2038794389 groups=["Player"] instance=ExtResource("1_dxiek")]
+position = Vector2(-345, 196)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1155560304]
+position = Vector2(575, 322)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1051719119]
+script = ExtResource("2_r8ljt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1982602769]
+position = Vector2(1154, 526)
+shape = SubResource("RectangleShape2D_hkjmy")

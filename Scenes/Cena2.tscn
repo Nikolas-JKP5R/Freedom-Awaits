@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://ldueqfyllkcq"]
+
+[ext_resource type="PackedScene" uid="uid://dafcdtap3d4h0" path="res://Scenes/Player.tscn" id="1_cw0uv"]
+[ext_resource type="Script" uid="uid://cns2cugs4dnbr" path="res://Scripts/Escada.gd" id="1_tfyjo"]
+[ext_resource type="Script" uid="uid://cm2yrlrxdvwj1" path="res://Scripts/Portal_item1.gd" id="2_x07u0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v3h33"]
+size = Vector2(1168.5, 79.625)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3rowa"]
+size = Vector2(621, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qsv6e"]
+size = Vector2(33.5, 153.875)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uv1t1"]
+size = Vector2(73, 62.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rljxx"]
+size = Vector2(1005.5, 26.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cihae"]
+size = Vector2(72, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xgxee"]
+size = Vector2(52.5, 143)
+
+[node name="Node2D" type="Node2D" unique_id=1782440959]
+position = Vector2(3, 1320)
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=343208987]
+position = Vector2(-2, 11)
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=303497406]
+position = Vector2(588, -515)
+shape = SubResource("RectangleShape2D_v3h33")
+
+[node name="RigidBody2D2" type="RigidBody2D" parent="." unique_id=698277927]
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D2" unique_id=1115673757]
+position = Vector2(308.5, -1088)
+shape = SubResource("RectangleShape2D_3rowa")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1304304142]
+position = Vector2(194, 0)
+script = ExtResource("1_tfyjo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=583058399]
+position = Vector2(229.25, -1179.0625)
+shape = SubResource("RectangleShape2D_qsv6e")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=670958937]
+script = ExtResource("2_x07u0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=35233644]
+position = Vector2(422, -1289)
+shape = SubResource("RectangleShape2D_uv1t1")
+
+[node name="RigidBody2D3" type="RigidBody2D" parent="." unique_id=601849746]
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D3" unique_id=1699835200]
+position = Vector2(644.75, -960.25)
+shape = SubResource("RectangleShape2D_rljxx")
+
+[node name="RigidBody2D4" type="RigidBody2D" parent="." unique_id=1080889060]
+position = Vector2(-146, 149)
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D4" unique_id=252658683]
+position = Vector2(644.75, -960.25)
+shape = SubResource("RectangleShape2D_rljxx")
+
+[node name="RigidBody2D5" type="RigidBody2D" parent="." unique_id=415571389]
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D5" unique_id=140930910]
+position = Vector2(1372, -575)
+shape = SubResource("RectangleShape2D_cihae")
+
+[node name="Area2D3" type="Area2D" parent="." unique_id=1277643737]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=1594524761]
+position = Vector2(1435, -625)
+shape = SubResource("RectangleShape2D_xgxee")
+
+[node name="Area2D4" type="Area2D" parent="." unique_id=1856098901]
+position = Vector2(-1119, 286)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D4" unique_id=1771632807]
+position = Vector2(1148, -907)
+shape = SubResource("RectangleShape2D_xgxee")
+
+[node name="Player" parent="." unique_id=2038794389 groups=["Player"] instance=ExtResource("1_cw0uv")]
+position = Vector2(-355, -1531)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=168511042]
+position = Vector2(362, 394)

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b48oiorc6eh6k"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4x0xq"]
+
+[node name="Area2D" type="Area2D" unique_id=353050800]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=196783176]
+shape = SubResource("CircleShape2D_4x0xq")

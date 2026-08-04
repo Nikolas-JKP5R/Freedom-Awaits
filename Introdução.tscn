@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://kx2ayobk61sw"]
+
+[ext_resource type="Script" uid="uid://bwdan2idwb5u7" path="res://Scripts/Control.gd" id="1_fn843"]
+[ext_resource type="Texture2D" uid="uid://b0dy2qp3p0eeu" path="res://sprites/fundo.png" id="1_qoojg"]
+[ext_resource type="AudioStream" uid="uid://c8yn8w8pfmekf" path="res://Música/menu.mp3" id="3_wsosh"]
+
+[node name="Control" type="Control" unique_id=1813695489]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_fn843")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=796646061]
+layout_mode = 0
+offset_right = 1148.0
+offset_bottom = 648.0
+texture = ExtResource("1_qoojg")
+
+[node name="TextoAnimado" type="RichTextLabel" parent="." unique_id=1719375483]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 253.0
+offset_right = 1065.0
+offset_bottom = 779.0
+theme_override_colors/default_color = Color(0.9049621, 0.7352821, 0.03564525, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 11
+bbcode_enabled = true
+text = "Nas sombras da colônia de Saint-Domingue, onde o sofrimento ecoava entre plantações e correntes, um levante começou a tomar forma. A Revolução Haitiana surgia como um grito de liberdade contra anos de opressão e injustiça.
+
+Entre aqueles que se recusaram a aceitar o destino imposto, estava Kervens.
+
+Filho da terra e forjado pela dor, Kervens não era apenas mais um homem — ele era parte da chama que crescia. Cada passo seu carregava o peso de um povo inteiro, cada decisão moldava o futuro de uma nação ainda por nascer.
+
+Agora, o chamado é inevitável.
+
+Os inimigos se erguem, tentando esmagar a revolta antes que ela floresça. Mas a liberdade não recua.
+
+Kervens deve se preparar.
+
+Pegue suas armas.
+Erga-se contra aqueles que tentam te silenciar.
+Lute não apenas por si mesmo… mas por todos.
+
+A revolução começou — e você faz parte dela.
+APERTE ESPAÇO PARA COMEÇAR "
+fit_content = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1094308906]
+stream = ExtResource("3_wsosh")
+autoplay = true

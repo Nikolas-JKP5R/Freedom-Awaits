@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://cwfb8bfvk4c3l"]
+
+[ext_resource type="Script" uid="uid://cns2cugs4dnbr" path="res://Scripts/Escada.gd" id="1_8mrap"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q04gf"]
+size = Vector2(1746.25, 130.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s8dg4"]
+size = Vector2(100.59375, 324.46875)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ex07k"]
+size = Vector2(1759, 112.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_psxy2"]
+size = Vector2(1768, 104)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8mrap"]
+size = Vector2(223.5, 252.25)
+
+[node name="Node2D" type="Node2D" unique_id=1844676153]
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=2115025884]
+position = Vector2(234, 91)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1631310540]
+position = Vector2(639.875, 2295.125)
+shape = SubResource("RectangleShape2D_q04gf")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2045065938]
+position = Vector2(194, 0)
+script = ExtResource("1_8mrap")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1356140255]
+position = Vector2(1476.5938, 2159.4688)
+shape = SubResource("RectangleShape2D_s8dg4")
+
+[node name="RigidBody2D2" type="RigidBody2D" parent="." unique_id=1960964752]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D2" unique_id=1280259379]
+position = Vector2(880.5, 1945.25)
+shape = SubResource("RectangleShape2D_ex07k")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=973360338]
+position = Vector2(194, 0)
+script = ExtResource("1_8mrap")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1887056200]
+position = Vector2(-151, 1733)
+shape = SubResource("RectangleShape2D_s8dg4")
+
+[node name="RigidBody2D3" type="RigidBody2D" parent="." unique_id=971092179]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D3" unique_id=1483933924]
+position = Vector2(886, 1526)
+shape = SubResource("RectangleShape2D_psxy2")
+
+[node name="Area2D3" type="Area2D" parent="." unique_id=1990603315]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=259800762]
+position = Vector2(1717, 1022)
+shape = SubResource("RectangleShape2D_8mrap")
+
+[node name="Area2D4" type="Area2D" parent="." unique_id=1644067162]
+position = Vector2(194, 0)
+script = ExtResource("1_8mrap")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D4" unique_id=522943293]
+position = Vector2(1520.2969, 1312.7656)
+shape = SubResource("RectangleShape2D_s8dg4")

@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dfsluwajfgyyv"]
+
+[ext_resource type="Script" uid="uid://b28ignlxt7y3m" path="res://Scripts/Item.gd" id="1_cy76q"]
+[ext_resource type="PackedScene" uid="uid://dafcdtap3d4h0" path="res://Scenes/Player.tscn" id="2_hhhh4"]
+[ext_resource type="Texture2D" uid="uid://dcnyrio7kj1tk" path="res://sprites/espada.png" id="2_m3mu1"]
+[ext_resource type="PackedScene" uid="uid://7jxfdyfy8uye" path="res://Scenes/InimigoBase.tscn" id="3_m3mu1"]
+[ext_resource type="Script" uid="uid://yhkhtlmvunvt" path="res://Scripts/Portalcena1(2).gd" id="4_2x7v4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fn2yj"]
+size = Vector2(976.5, 32.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irden"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4jid5"]
+size = Vector2(149.5, 26)
+
+[node name="Node2D" type="Node2D" unique_id=1501797499]
+metadata/_edit_lock_ = true
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=573468923]
+gravity_scale = 0.0
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=765954712]
+position = Vector2(491.75, 634)
+shape = SubResource("RectangleShape2D_fn2yj")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1829022264]
+script = ExtResource("1_cy76q")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1267150847]
+position = Vector2(86, 606)
+shape = SubResource("CircleShape2D_irden")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=149550663]
+position = Vector2(86, 594)
+texture = ExtResource("2_m3mu1")
+
+[node name="Player" parent="." unique_id=2038794389 groups=["Player"] instance=ExtResource("2_hhhh4")]
+position = Vector2(-38, 203)
+
+[node name="Camera2D2" type="Camera2D" parent="Player" unique_id=1158095358 groups=["Player"]]
+position = Vector2(369, 383)
+zoom = Vector2(2, 2)
+
+[node name="CharacterBody2D" parent="." unique_id=1703888078 instance=ExtResource("3_m3mu1")]
+position = Vector2(97, 340)
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=220151517]
+script = ExtResource("4_2x7v4")
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=610470151]
+position = Vector2(1059, 658)
+shape = SubResource("RectangleShape2D_4jid5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1461080262]
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

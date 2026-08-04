@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bjb1o13qhnbis"]
+
+[ext_resource type="Script" uid="uid://brwx1ld8od4qu" path="res://Scripts/PuloDuplo.gd" id="1_xkjbh"]
+[ext_resource type="Texture2D" uid="uid://dlews7ag3lrxy" path="res://sprites/Bringer-of-Death-SpritSheet.png" id="2_v848k"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ml834"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_776hv"]
+atlas = ExtResource("2_v848k")
+region = Rect2(0, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_43bm5"]
+atlas = ExtResource("2_v848k")
+region = Rect2(140, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xr2m"]
+atlas = ExtResource("2_v848k")
+region = Rect2(280, 558, 140, 93)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8egyr"]
+atlas = ExtResource("2_v848k")
+region = Rect2(420, 558, 140, 93)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b0pnt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_776hv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_43bm5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4xr2m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8egyr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Area2D" type="Area2D" unique_id=754699387]
+script = ExtResource("1_xkjbh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1338144655]
+position = Vector2(587, 344)
+shape = SubResource("CircleShape2D_ml834")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1092162094]
+position = Vector2(588, 346)
+sprite_frames = SubResource("SpriteFrames_b0pnt")
+frame_progress = 0.83488137
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
