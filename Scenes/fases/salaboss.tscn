@@ -477,7 +477,7 @@ shape = SubResource("RectangleShape2D_3dej7")
 
 [node name="Player" parent="." unique_id=2038794389 groups=["Player"] instance=ExtResource("1_bsphj")]
 z_index = 1
-position = Vector2(36, 568)
+position = Vector2(25, 582)
 
 [node name="Camera2D2" type="Camera2D" parent="Player" unique_id=1101392649]
 position = Vector2(378, 383)

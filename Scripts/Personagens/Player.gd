@@ -221,4 +221,4 @@ func atualizar_direcao(direction):
 		
 func morrer():
 	print("Player morreu!")
-	get_tree().change_scene_to_file("res://Cena3.tscn")
+	get_tree().change_scene_to_file("res://Scenes/fases/Cena2.tscn")
