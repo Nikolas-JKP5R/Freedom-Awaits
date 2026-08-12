@@ -23,6 +23,7 @@ GameManager="*uid://f6c8h3b4djm2"
 
 Player=""
 Inimigo=""
+TelaMorte=""
 
 [input]
 

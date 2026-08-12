@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://7d0732x3oyy2"]
+
+[ext_resource type="Script" uid="uid://cns2cugs4dnbr" path="res://Scripts/Escada.gd" id="1_baigu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qsv6e"]
+size = Vector2(32.5, 75.375)
+
+[node name="Area2D" type="Area2D" unique_id=977224601]
+script = ExtResource("1_baigu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=684840338]
+position = Vector2(60, -409.5)
+shape = SubResource("RectangleShape2D_qsv6e")

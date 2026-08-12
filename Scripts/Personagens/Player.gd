@@ -220,5 +220,9 @@ func atualizar_direcao(direction):
 		
 		
 func morrer():
-	print("Player morreu!")
-	get_tree().change_scene_to_file("res://Scenes/fases/Cena2.tscn")
+	
+	# Para o jogador
+	set_physics_process(false)
+	
+	# Mostra a tela de morte
+	get_tree().call_group("TelaMorte", "mostrar")
