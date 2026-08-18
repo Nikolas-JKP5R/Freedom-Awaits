@@ -149,11 +149,24 @@ func fall_state(direction):
 
 func climb_state():
 	velocity.x = 0
-	
-	if $AnimatedSprite2D.animation != "climb":
-		$AnimatedSprite2D.play("climb")
 
-	if Input.is_action_pressed("climb"):
+	#if $AnimatedSprite2D.animation != "climb":
+	#	$AnimatedSprite2D.play("climb")
+
+	# Enquanto está na escada, o player recupera o(s) pulo(s)
+	pulos_restantes = 1
+	if pode_pulo_duplo:
+		pulos_restantes = 2
+
+	# Permite pular saindo da escada
+	if Input.is_action_just_pressed("pulo"):
+		na_escada = false
+		velocity.y = jump_force
+		pulos_restantes -= 1
+		current_state = State.JUMP
+		return
+
+	if Input.is_action_pressed("Climb"):
 		velocity.y = -150
 	elif Input.is_action_pressed("ui_down"):
 		velocity.y = 150
@@ -162,7 +175,6 @@ func climb_state():
 
 	if not na_escada:
 		current_state = State.FALL
-
 
 # =========================
 # ATAQUE
