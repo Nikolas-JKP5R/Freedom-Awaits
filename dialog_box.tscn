@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://tq04ie6kmcjs"]
+
+[ext_resource type="Script" uid="uid://byc5mpdgfc2ru" path="res://dialog_box.gd" id="1_4am6m"]
+[ext_resource type="Texture2D" uid="uid://b638wh2ccu63w" path="res://Fantasy_TextBox_A01-1_Red.png" id="2_8d3xf"]
+[ext_resource type="Texture2D" uid="uid://dntvt4g50ot13" path="res://b5_16x16.png" id="3_t8f2e"]
+[ext_resource type="Texture2D" uid="uid://vp4e6ja33tfi" path="res://b5_16x16_black.png" id="4_ugo0j"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_ebum8"]
+frames = 2
+frame_0/texture = ExtResource("3_t8f2e")
+frame_1/texture = ExtResource("4_ugo0j")
+frame_1/duration = 1.0
+
+[node name="dialog_box" type="MarginContainer" unique_id=857461352]
+process_mode = 3
+anchors_preset = -1
+anchor_left = 0.423
+anchor_top = 0.469
+anchor_right = 0.81700003
+anchor_bottom = 0.65400004
+offset_left = -0.2960205
+offset_top = 0.08798218
+offset_right = -0.184021
+offset_bottom = 0.2079773
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4am6m")
+
+[node name="bg_dialog_box" type="NinePatchRect" parent="." unique_id=265994815]
+layout_mode = 2
+texture = ExtResource("2_8d3xf")
+region_rect = Rect2(23.17382, 0, 1178.8934, 279)
+
+[node name="text_container" type="MarginContainer" parent="." unique_id=1592110653]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 41
+theme_override_constants/margin_bottom = 30
+
+[node name="text_label" type="Label" parent="text_container" unique_id=463935627]
+custom_minimum_size = Vector2(20, 60)
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="indicator" type="TextureRect" parent="." unique_id=302154831]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 11.39)
+offset_transform_scale = Vector2(2.34, 2.34)
+texture = SubResource("AnimatedTexture_ebum8")
