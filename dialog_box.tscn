@@ -13,18 +13,24 @@ frame_1/duration = 1.0
 
 [node name="dialog_box" type="MarginContainer" unique_id=857461352]
 process_mode = 3
+custom_minimum_size = Vector2(500, 110)
+custom_maximum_size = Vector2(500, 110)
+propagate_maximum_size = false
+clip_contents = true
 anchors_preset = -1
-anchor_left = 0.423
-anchor_top = 0.469
-anchor_right = 0.81700003
-anchor_bottom = 0.65400004
-offset_left = -0.2960205
-offset_top = 0.08798218
-offset_right = -0.184021
+anchor_left = -0.21700004
+anchor_top = -0.085
+anchor_right = 0.21700001
+anchor_bottom = 0.084500015
+offset_left = -0.12799072
+offset_top = 0.04399109
+offset_right = -0.09603882
 offset_bottom = 0.2079773
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_vertical = 8
 script = ExtResource("1_4am6m")
+metadata/_edit_use_anchors_ = true
 
 [node name="bg_dialog_box" type="NinePatchRect" parent="." unique_id=265994815]
 layout_mode = 2
@@ -32,6 +38,8 @@ texture = ExtResource("2_8d3xf")
 region_rect = Rect2(23.17382, 0, 1178.8934, 279)
 
 [node name="text_container" type="MarginContainer" parent="." unique_id=1592110653]
+custom_minimum_size = Vector2(400, 160)
+custom_maximum_size = Vector2(525, 110)
 layout_mode = 2
 theme_override_constants/margin_left = 100
 theme_override_constants/margin_top = 20
@@ -39,9 +47,12 @@ theme_override_constants/margin_right = 41
 theme_override_constants/margin_bottom = 30
 
 [node name="text_label" type="Label" parent="text_container" unique_id=463935627]
-custom_minimum_size = Vector2(20, 60)
+custom_minimum_size = Vector2(530.12, 110)
+custom_maximum_size = Vector2(530.12, 110)
 layout_mode = 2
+vertical_alignment = 1
 autowrap_mode = 2
+clip_text = true
 
 [node name="indicator" type="TextureRect" parent="." unique_id=302154831]
 layout_mode = 2

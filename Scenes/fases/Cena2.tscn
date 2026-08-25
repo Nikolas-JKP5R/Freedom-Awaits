@@ -13,8 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://dkn8kp0wsbhhg" path="res://sprites/Tilemap.png" id="7_pyd05"]
 [ext_resource type="Script" uid="uid://cm2yrlrxdvwj1" path="res://Scripts/Portal_item1.gd" id="8_ovjbf"]
 [ext_resource type="PackedScene" uid="uid://cu88r8vukixwu" path="res://parede_mortal.tscn" id="12_xe3ue"]
-[ext_resource type="PackedScene" uid="uid://mnbq2g6qrkwx" path="res://canvas_layer.tscn" id="13_hbvas"]
 [ext_resource type="Script" uid="uid://dewxkciseasy3" path="res://Scripts/Spawn_point.gd" id="13_xe3ue"]
+[ext_resource type="Texture2D" uid="uid://elbd5177wnvm" path="res://Parallax sprits/Captura de tela 2026-08-25 104854-Photoroom.png" id="15_hbvas"]
+[ext_resource type="Script" uid="uid://cybo5ln2qbfsa" path="res://Scenes/fases/Hit_pop.gd" id="16_dgwsr"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2fwnh"]
 
@@ -14470,13 +14471,17 @@ size = Vector2(32.5, 62.171875)
 size = Vector2(49.5, 62.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xgxee"]
-size = Vector2(29, 65)
+size = Vector2(52, 134)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ebum8"]
+size = Vector2(16, 18.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xvf33"]
+size = Vector2(20, 17)
 
 [node name="Node2D" type="Node2D" unique_id=1782440959]
 position = Vector2(3, 1320)
 script = ExtResource("1_sol0l")
-
-[node name="TelaMorte" parent="." unique_id=20153537 instance=ExtResource("13_hbvas")]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=36494489]
 position = Vector2(-22, -2)
@@ -14486,10 +14491,12 @@ tile_set = SubResource("TileSet_4am3n")
 [node name="Player" parent="." unique_id=2038794389 groups=["Player"] instance=ExtResource("1_sbaqq")]
 z_index = 10
 position = Vector2(45, -387)
+metadata/_edit_lock_ = true
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1304304142]
 position = Vector2(194, 0)
 script = ExtResource("1_5hiod")
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=583058399]
 position = Vector2(41, -412.82813)
@@ -14497,6 +14504,7 @@ shape = SubResource("RectangleShape2D_qsv6e")
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=670958937]
 script = ExtResource("8_ovjbf")
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=35233644]
 position = Vector2(6, -1249)
@@ -14504,10 +14512,12 @@ shape = SubResource("RectangleShape2D_uv1t1")
 
 [node name="Area2D3" type="Area2D" parent="." unique_id=1277643737]
 script = ExtResource("3_ogn6g")
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=1594524761]
-position = Vector2(3020, -2645)
+position = Vector2(3217.75, -2805.25)
 shape = SubResource("RectangleShape2D_xgxee")
+metadata/_edit_lock_ = true
 
 [node name="ParedeMortal" parent="Area2D3/CollisionShape2D" unique_id=1571516043 instance=ExtResource("12_xe3ue")]
 position = Vector2(-7761, 2644.0002)
@@ -14516,14 +14526,16 @@ scale = Vector2(31.850668, 2.1179109)
 [node name="Area2D4" type="Area2D" parent="." unique_id=1856098901]
 position = Vector2(-1119, 286)
 script = ExtResource("3_4am3n")
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D4" unique_id=1771632807]
-position = Vector2(1111, -884)
+position = Vector2(1103, -907)
 shape = SubResource("RectangleShape2D_xgxee")
 
 [node name="Area2D5" type="Area2D" parent="." unique_id=625825474]
 position = Vector2(194, 0)
 script = ExtResource("1_5hiod")
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D5" unique_id=1032007464]
 position = Vector2(201, -741)
@@ -14532,6 +14544,7 @@ shape = SubResource("RectangleShape2D_qsv6e")
 [node name="Area2D6" type="Area2D" parent="." unique_id=1262396622]
 position = Vector2(194, 0)
 script = ExtResource("1_5hiod")
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D6" unique_id=887496749]
 position = Vector2(1016, -841)
@@ -14540,6 +14553,7 @@ shape = SubResource("RectangleShape2D_qsv6e")
 [node name="Area2D7" type="Area2D" parent="." unique_id=498481058]
 position = Vector2(194, 0)
 script = ExtResource("1_5hiod")
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D7" unique_id=1581013491]
 position = Vector2(841, -962)
@@ -14548,6 +14562,7 @@ shape = SubResource("RectangleShape2D_qsv6e")
 [node name="Area2D8" type="Area2D" parent="." unique_id=658919509]
 position = Vector2(194, 0)
 script = ExtResource("1_5hiod")
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D8" unique_id=330927826]
 position = Vector2(8, -1266.0859)
@@ -14556,6 +14571,7 @@ shape = SubResource("RectangleShape2D_qsv6e")
 [node name="Area2D9" type="Area2D" parent="." unique_id=770096125]
 position = Vector2(194, 0)
 script = ExtResource("1_5hiod")
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D9" unique_id=542435675]
 position = Vector2(152, -1344)
@@ -14564,6 +14580,7 @@ shape = SubResource("RectangleShape2D_qsv6e")
 [node name="Area2D10" type="Area2D" parent="." unique_id=1930151215]
 position = Vector2(194, 0)
 script = ExtResource("1_5hiod")
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D10" unique_id=456155146]
 position = Vector2(23, -1522)
@@ -14572,6 +14589,7 @@ shape = SubResource("RectangleShape2D_qsv6e")
 [node name="Area2D11" type="Area2D" parent="." unique_id=2079548630]
 position = Vector2(194, 0)
 script = ExtResource("1_5hiod")
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D11" unique_id=319800881]
 position = Vector2(23, -1458)
@@ -14580,6 +14598,7 @@ shape = SubResource("RectangleShape2D_qsv6e")
 [node name="Area2D12" type="Area2D" parent="." unique_id=132048380]
 position = Vector2(194, 0)
 script = ExtResource("1_5hiod")
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D12" unique_id=898305387]
 position = Vector2(791, -1604)
@@ -14588,6 +14607,7 @@ shape = SubResource("RectangleShape2D_qsv6e")
 [node name="Area2D13" type="Area2D" parent="." unique_id=929933916]
 position = Vector2(194, 0)
 script = ExtResource("1_5hiod")
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D13" unique_id=659041310]
 position = Vector2(791, -1668)
@@ -14596,6 +14616,7 @@ shape = SubResource("RectangleShape2D_qsv6e")
 [node name="Area2D14" type="Area2D" parent="." unique_id=1032806509]
 position = Vector2(194, 0)
 script = ExtResource("1_5hiod")
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D14" unique_id=396404655]
 position = Vector2(1353, -1779)
@@ -14604,6 +14625,7 @@ shape = SubResource("RectangleShape2D_qsv6e")
 [node name="Area2D15" type="Area2D" parent="." unique_id=1935941315]
 position = Vector2(194, 0)
 script = ExtResource("1_5hiod")
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D15" unique_id=1946478084]
 position = Vector2(1353, -1842)
@@ -14612,6 +14634,7 @@ shape = SubResource("RectangleShape2D_qsv6e")
 [node name="Area2D16" type="Area2D" parent="." unique_id=1774527413]
 position = Vector2(194, 0)
 script = ExtResource("1_5hiod")
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D16" unique_id=71596926]
 position = Vector2(1352, -1906)
@@ -14620,6 +14643,7 @@ shape = SubResource("RectangleShape2D_qsv6e")
 [node name="Area2D17" type="Area2D" parent="." unique_id=1233621974]
 position = Vector2(194, 0)
 script = ExtResource("1_5hiod")
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D17" unique_id=1171946757]
 position = Vector2(1352, -1969)
@@ -14628,6 +14652,7 @@ shape = SubResource("RectangleShape2D_qsv6e")
 [node name="Area2D18" type="Area2D" parent="." unique_id=502633334]
 position = Vector2(194, 0)
 script = ExtResource("1_5hiod")
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D18" unique_id=563921007]
 position = Vector2(1980, -2276)
@@ -14636,6 +14661,7 @@ shape = SubResource("RectangleShape2D_qsv6e")
 [node name="Area2D19" type="Area2D" parent="." unique_id=1468320829]
 position = Vector2(194, 0)
 script = ExtResource("1_5hiod")
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D19" unique_id=462152059]
 position = Vector2(1981, -2323)
@@ -14650,3 +14676,25 @@ spawn_id = "esquerda"
 position = Vector2(287, -388)
 script = ExtResource("13_xe3ue")
 spawn_id = "direita"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1189611841]
+position = Vector2(168, -391)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2065875993]
+position = Vector2(-10, 10.25)
+shape = SubResource("RectangleShape2D_ebum8")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1276393046]
+position = Vector2(-9.000005, 10.000005)
+scale = Vector2(0.14808923, 0.12921342)
+texture = ExtResource("15_hbvas")
+
+[node name="Area2D" type="Area2D" parent="StaticBody2D" unique_id=424132862]
+script = ExtResource("16_dgwsr")
+dialog_texts = Array[String](["Utilize ⬆️ para subir cipós"])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/Area2D" unique_id=1202756644]
+position = Vector2(-10, 9.5)
+shape = SubResource("RectangleShape2D_xvf33")
+
+[connection signal="body_entered" from="StaticBody2D/Area2D" to="StaticBody2D/Area2D" method="_on_body_entered"]

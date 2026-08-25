@@ -1,5 +1,5 @@
 extends CharacterBody2D
-
+class_name Player         
 enum State {
 	IDLE,
 	RUN,
