@@ -211,9 +211,12 @@ func atacar():
 func levar_dano(dano: int):
 	GameManager.vida_atual -= dano
 	GameManager.vida_atual = max(GameManager.vida_atual, 0)
-	
-	print("Player tomou dano:", dano)
-	print("Vida atual:", GameManager.vida_atual)
+
+	print("Player tomou dano: ", dano)
+	print("Vida atual: ", GameManager.vida_atual)
+
+	# Atualiza a interface de vida
+	$HudVida.atualizar_vida()
 
 	if GameManager.vida_atual <= 0:
 		morrer()

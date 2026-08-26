@@ -50,6 +50,7 @@ theme_override_constants/margin_bottom = 30
 custom_minimum_size = Vector2(530.12, 110)
 custom_maximum_size = Vector2(530.12, 110)
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 vertical_alignment = 1
 autowrap_mode = 2
 clip_text = true

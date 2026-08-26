@@ -7,6 +7,13 @@
 [ext_resource type="Texture2D" uid="uid://bectg8wiorofl" path="res://Personagem/male_hero-idle.png" id="5_tsf5p"]
 [ext_resource type="Texture2D" uid="uid://cu6rodpmbia43" path="res://Personagem/male_hero-run.png" id="6_2fwnh"]
 [ext_resource type="Script" uid="uid://dp1x3vtll4vv3" path="res://Scripts/Vida.gd" id="6_wt6c7"]
+[ext_resource type="Texture2D" uid="uid://du526xegw38hp" path="res://Sprites Ui/Sprites vida/Vida full.png" id="8_2fwnh"]
+[ext_resource type="Texture2D" uid="uid://b0d7g7q1hri13" path="res://Sprites Ui/Sprites vida/Vida -1.png" id="9_wm5qs"]
+[ext_resource type="Texture2D" uid="uid://b1yr81msi2so8" path="res://Sprites Ui/Sprites vida/Vida -2.png" id="10_s51u7"]
+[ext_resource type="Texture2D" uid="uid://b4vrgsjp3d774" path="res://Sprites Ui/Sprites vida/Vida -3.png" id="11_4fia8"]
+[ext_resource type="Texture2D" uid="uid://cr6u3410gvpsl" path="res://Sprites Ui/Sprites vida/Vida -4.png" id="12_b0cyi"]
+[ext_resource type="Texture2D" uid="uid://6fmt374ffrql" path="res://Sprites Ui/Sprites vida/Vida -5.png" id="13_j8h5y"]
+[ext_resource type="Script" uid="uid://cxyc4bjrrpqww" path="res://Scenes/Personagens/hud_vida.gd" id="14_s51u7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tsf5p"]
 size = Vector2(20, 28)
@@ -240,6 +247,56 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3417"]
+atlas = ExtResource("8_2fwnh")
+region = Rect2(0, 0, 156, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjdsd"]
+atlas = ExtResource("9_wm5qs")
+region = Rect2(0, 0, 156, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_evang"]
+atlas = ExtResource("10_s51u7")
+region = Rect2(0, 0, 156, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5wlg"]
+atlas = ExtResource("11_4fia8")
+region = Rect2(0, 0, 156, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wgled"]
+atlas = ExtResource("12_b0cyi")
+region = Rect2(0, 0, 156, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_46hih"]
+atlas = ExtResource("13_j8h5y")
+region = Rect2(0, 0, 156, 120)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ebum8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3417")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjdsd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_evang")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r5wlg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wgled")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_46hih")
+}],
+"loop": 1,
+"name": &"Vida",
+"speed": 5.0
+}]
+
 [node name="Player" type="CharacterBody2D" unique_id=2038794389]
 script = ExtResource("1_rpqav")
 
@@ -278,5 +335,12 @@ value = 100.0
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="HudVida" type="AnimatedSprite2D" parent="." unique_id=1351446661]
+position = Vector2(-141, -80)
+scale = Vector2(0.64102566, 0.5)
+sprite_frames = SubResource("SpriteFrames_ebum8")
+animation = &"Vida"
+script = ExtResource("14_s51u7")
 
 [connection signal="body_entered" from="Hitbox" to="Hitbox" method="_on_body_entered"]

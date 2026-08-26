@@ -3,10 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://dafcdtap3d4h0" path="res://Scenes/Personagens/Player.tscn" id="1_2x7v4"]
 [ext_resource type="Texture2D" uid="uid://bjnwel0wgxed0" path="res://sprites/faa2dcf9-e0e6-4e64-89a7-8d910f1a323a.png" id="1_3pbw5"]
 [ext_resource type="Script" uid="uid://b28ignlxt7y3m" path="res://Scripts/Item.gd" id="1_cy76q"]
+[ext_resource type="PackedScene" uid="uid://bbkbxyhapyuac" path="res://Inimigo.tscn" id="2_3pbw5"]
 [ext_resource type="Texture2D" uid="uid://dcnyrio7kj1tk" path="res://sprites/espada.png" id="2_m3mu1"]
 [ext_resource type="Texture2D" uid="uid://dw0stlefp6jix" path="res://sprites/tilemap2.png" id="2_msim6"]
 [ext_resource type="Texture2D" uid="uid://dkn8kp0wsbhhg" path="res://sprites/Tilemap.png" id="3_lispb"]
 [ext_resource type="Script" uid="uid://yhkhtlmvunvt" path="res://Scripts/Portalcena1(2).gd" id="4_2x7v4"]
+[ext_resource type="PackedScene" uid="uid://mnbq2g6qrkwx" path="res://canvas_layer.tscn" id="9_msim6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_il2ps"]
 texture = ExtResource("2_msim6")
@@ -465,14 +467,19 @@ size = Vector2(127.75, 26)
 [node name="Node2D" type="Node2D" unique_id=1501797499]
 metadata/_edit_lock_ = true
 
+[node name="Inimigo" parent="." unique_id=843350742 groups=["Inimigo"] instance=ExtResource("2_3pbw5")]
+z_index = 1
+position = Vector2(302, 600)
+
 [node name="Player" parent="." unique_id=2038794389 groups=["Player"] instance=ExtResource("1_2x7v4")]
 z_index = 2
-position = Vector2(21, 607)
+position = Vector2(35, 606)
 
 [node name="Faa2Dcf9E0e64e6489a78d910f1a323a" type="Sprite2D" parent="." unique_id=4721887]
 position = Vector2(195, 541)
 scale = Vector2(0.25048828, 0.23388676)
 texture = ExtResource("1_3pbw5")
+metadata/_edit_lock_ = true
 
 [node name="Faa2Dcf9E0e64e6489a78d910f1a323a2" type="Sprite2D" parent="." unique_id=1257102388]
 position = Vector2(578, 541)
@@ -519,5 +526,7 @@ rotation = 3.136576
 shape = SubResource("RectangleShape2D_4jid5")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1461080262]
+
+[node name="TelaMorte" parent="." unique_id=20153537 instance=ExtResource("9_msim6")]
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

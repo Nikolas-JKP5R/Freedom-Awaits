@@ -110,7 +110,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gwrwg")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"attack",
 "speed": 10.0
 }, {
@@ -174,33 +174,47 @@ animations = [{
 size = Vector2(28, 35)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3j1he"]
-radius = 51.06
+radius = 213.00938
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7ux7f"]
-size = Vector2(41, 20)
+size = Vector2(82, 20)
 
 [node name="Inimigo" type="CharacterBody2D" unique_id=843350742]
 script = ExtResource("1_78bum")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1434296728]
+[node name="RayCastEsquerda" type="RayCast2D" parent="." unique_id=318763424]
+position = Vector2(-14, 21)
+target_position = Vector2(-25, 30)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1434296728 groups=["Inimigo"]]
 sprite_frames = SubResource("SpriteFrames_vxpiv")
-animation = &"run"
+animation = &"attack"
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2090274141]
 position = Vector2(0, 4.5)
 shape = SubResource("RectangleShape2D_b0upo")
+metadata/_edit_lock_ = true
 
 [node name="AreaDeteccao" type="Area2D" parent="." unique_id=995866782]
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDeteccao" unique_id=1138067083]
 shape = SubResource("CircleShape2D_3j1he")
+metadata/_edit_lock_ = true
 
 [node name="AreaAtaque" type="Area2D" parent="." unique_id=600500173]
+metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AreaAtaque" unique_id=1087613689]
-position = Vector2(4.5, 0)
+position = Vector2(-8, 0)
 shape = SubResource("RectangleShape2D_7ux7f")
 debug_color = Color(0.9464695, 4.9093364e-06, 0.58996165, 0.41960785)
+metadata/_edit_lock_ = true
 
 [node name="TimerAtaque" type="Timer" parent="." unique_id=1301590196]
 one_shot = true
+
+[node name="RayCastDireita" type="RayCast2D" parent="." unique_id=674803175]
+position = Vector2(7, 22)
+target_position = Vector2(25, 30)
