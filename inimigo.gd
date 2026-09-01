@@ -19,11 +19,17 @@ var morto: bool = false
 # -1 = esquerda
 var direcao: int = 1
 
+# =========================
+# TRAVA POR ITEM
+# =========================
+var travado: bool = false
+
 
 @onready var animated_sprite = $AnimatedSprite2D
 @onready var area_deteccao = $AreaDeteccao
 @onready var area_ataque = $AreaAtaque
 @onready var timer_ataque = $TimerAtaque
+@onready var colisao_corpo = $CollisionShape2D   # <-- ajuste o nome se o seu nó tiver outro nome
 
 # Raycasts do chão
 @onready var ray_chao_direita = $RayCastDireita
@@ -49,6 +55,21 @@ func _ready():
 		timer_ataque.wait_time = cooldown_ataque
 
 	animated_sprite.play("idle")
+
+	# =========================
+	# TRAVA POR ITEM
+	# =========================
+	# Só trava se este inimigo estiver no grupo "InimigosEspada"
+	if is_in_group("InimigosEspada") and not GameManager.itens_coletados.has("1"):
+		travado = true
+		visible = false
+		set_physics_process(false)
+
+		# Desativa a colisão FÍSICA do corpo (não só as áreas)
+		colisao_corpo.set_deferred("disabled", true)
+
+		area_deteccao.set_deferred("monitoring", false)
+		area_ataque.set_deferred("monitoring", false)
 
 
 func _physics_process(delta):
@@ -381,3 +402,19 @@ func _on_area_deteccao_body_exited(body):
 			player = null
 
 		print("PLAYER SAIU DA ÁREA DE DETECÇÃO")
+
+
+func liberar():
+	# Chamado pela cena quando o item é coletado durante o gameplay
+	if not travado:
+		return
+
+	travado = false
+	visible = true
+	set_physics_process(true)
+
+	# Reativa a colisão física do corpo
+	colisao_corpo.set_deferred("disabled", false)
+
+	area_deteccao.set_deferred("monitoring", true)
+	area_ataque.set_deferred("monitoring", true)

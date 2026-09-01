@@ -22,6 +22,16 @@ var pulos_restantes: int = 1
 var na_escada = false
 var atacando = false
 
+# =========================
+# RECUO (KNOCKBACK)
+# =========================
+@export var recuo_forca_x = 250
+@export var recuo_forca_y = -150
+@export var recuo_duracao = 0.2
+
+var em_recuo = false
+var recuo_timer = 0.0
+
 
 func _ready():
 	$Hitbox.monitoring = false
@@ -35,6 +45,15 @@ func _physics_process(delta):
 
 	# Se estiver atacando, trava o resto
 	if current_state == State.ATTACK:
+		move_and_slide()
+		return
+
+	# Se estiver em recuo, aplica o deslize e ignora o controle normal
+	if em_recuo:
+		recuo_timer -= delta
+		velocity.y += gravity * delta
+		if recuo_timer <= 0:
+			em_recuo = false
 		move_and_slide()
 		return
 
@@ -208,15 +227,31 @@ func atacar():
 # =========================
 # DANO
 # =========================
-func levar_dano(dano: int):
+func levar_dano(dano: int, origem_x = null):
 	GameManager.vida_atual -= dano
 	GameManager.vida_atual = max(GameManager.vida_atual, 0)
 
 	print("Player tomou dano: ", dano)
 	print("Vida atual: ", GameManager.vida_atual)
 
-	# Atualiza a interface de vida
 	$HudVida.atualizar_vida()
+
+	var direcao_recuo: float
+
+	if origem_x != null:
+		direcao_recuo = sign(global_position.x - origem_x)
+		if direcao_recuo == 0:
+			direcao_recuo = -1.0 if not $AnimatedSprite2D.flip_h else 1.0
+	else:
+		# Sem origem: empurra pro lado oposto de onde o player está olhando
+		direcao_recuo = -1.0 if not $AnimatedSprite2D.flip_h else 1.0
+
+	velocity.x = direcao_recuo * recuo_forca_x
+	velocity.y = recuo_forca_y
+
+	em_recuo = true
+	recuo_timer = recuo_duracao
+	current_state = State.FALL
 
 	if GameManager.vida_atual <= 0:
 		morrer()
