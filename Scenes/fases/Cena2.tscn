@@ -14484,7 +14484,10 @@ size = Vector2(20, 17)
 position = Vector2(3, 1320)
 script = ExtResource("1_sol0l")
 
-[node name="Inimigo3" parent="." unique_id=843350742 groups=["InimigosEspada"] instance=ExtResource("18_l2k0g")]
+[node name="Inimigo4" parent="." unique_id=843350742 groups=["Inimigo", "InimigosEspada"] instance=ExtResource("18_l2k0g")]
+position = Vector2(1138, -1800)
+
+[node name="Inimigo3" parent="." unique_id=1975790310 groups=["InimigosEspada"] instance=ExtResource("18_l2k0g")]
 position = Vector2(595, -1064)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=36494489]

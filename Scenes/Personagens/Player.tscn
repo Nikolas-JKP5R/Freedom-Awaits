@@ -9,8 +9,8 @@
 [ext_resource type="Script" uid="uid://dp1x3vtll4vv3" path="res://Scripts/Vida.gd" id="6_wt6c7"]
 [ext_resource type="Texture2D" uid="uid://du526xegw38hp" path="res://Sprites Ui/Sprites vida/Vida full.png" id="8_2fwnh"]
 [ext_resource type="Texture2D" uid="uid://b0d7g7q1hri13" path="res://Sprites Ui/Sprites vida/Vida -1.png" id="9_wm5qs"]
-[ext_resource type="Texture2D" uid="uid://b1yr81msi2so8" path="res://Sprites Ui/Sprites vida/Vida -2.png" id="10_s51u7"]
-[ext_resource type="Texture2D" uid="uid://b4vrgsjp3d774" path="res://Sprites Ui/Sprites vida/Vida -3.png" id="11_4fia8"]
+[ext_resource type="Texture2D" uid="uid://bsa2avu7nacpw" path="res://Sprites Ui/Sprites vida/Vida -3 (2).png" id="10_s51u7"]
+[ext_resource type="Texture2D" uid="uid://bmjlbceup47wt" path="res://Sprites Ui/Sprites vida/Vida ok.png" id="11_4fia8"]
 [ext_resource type="Texture2D" uid="uid://cr6u3410gvpsl" path="res://Sprites Ui/Sprites vida/Vida -4.png" id="12_b0cyi"]
 [ext_resource type="Texture2D" uid="uid://6fmt374ffrql" path="res://Sprites Ui/Sprites vida/Vida -5.png" id="13_j8h5y"]
 [ext_resource type="Script" uid="uid://cxyc4bjrrpqww" path="res://Scenes/Personagens/hud_vida.gd" id="14_s51u7"]
@@ -255,14 +255,6 @@ region = Rect2(0, 0, 156, 120)
 atlas = ExtResource("9_wm5qs")
 region = Rect2(0, 0, 156, 120)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_evang"]
-atlas = ExtResource("10_s51u7")
-region = Rect2(0, 0, 156, 120)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_r5wlg"]
-atlas = ExtResource("11_4fia8")
-region = Rect2(0, 0, 156, 120)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_wgled"]
 atlas = ExtResource("12_b0cyi")
 region = Rect2(0, 0, 156, 120)
@@ -281,10 +273,10 @@ animations = [{
 "texture": SubResource("AtlasTexture_xjdsd")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_evang")
+"texture": ExtResource("10_s51u7")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_r5wlg")
+"texture": ExtResource("11_4fia8")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_wgled")
