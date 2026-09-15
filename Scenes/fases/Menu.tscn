@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://iamly7lh81y2" path="res://Scripts/Menu.gd" id="1_bl6ur"]
 [ext_resource type="AudioStream" uid="uid://c8yn8w8pfmekf" path="res://Música/menu.mp3" id="2_nn534"]
-[ext_resource type="Texture2D" uid="uid://bvvbrp4gn62wu" path="res://intro.jpeg" id="2_r8onw"]
+[ext_resource type="Texture2D" uid="uid://bvvbrp4gn62wu" path="res://sprites/intro.jpeg" id="2_r8onw"]
 [ext_resource type="PackedScene" uid="uid://cunsfu0sst6s1" path="res://intro_player.tscn" id="4_ffot0"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cx167"]

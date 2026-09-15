@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dafcdtap3d4h0" path="res://Scenes/Personagens/Player.tscn" id="1_cw0uv"]
 [ext_resource type="Script" uid="uid://cns2cugs4dnbr" path="res://Scripts/Escada.gd" id="1_tfyjo"]
-[ext_resource type="Script" uid="uid://cm2yrlrxdvwj1" path="res://Scripts/Portal_item1.gd" id="2_x07u0"]
+[ext_resource type="Script" uid="uid://cm2yrlrxdvwj1" path="res://Scripts/Portais/Portal_item1.gd" id="2_x07u0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v3h33"]
 size = Vector2(1168.5, 79.625)

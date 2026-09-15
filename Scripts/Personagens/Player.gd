@@ -37,7 +37,7 @@ func _ready():
 	$Hitbox.monitoring = false
 	pode_pulo_duplo = GameManager.pode_pulo_duplo
 	pode_atacar = GameManager.pode_atacar
-	GameManager.vida_atual = GameManager.vida_max
+	$HudVida.atualizar_vida()  # só atualiza a UI com o valor atual, não reseta
 
 func _physics_process(delta):
 	pode_atacar = GameManager.pode_atacar

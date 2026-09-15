@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://byc5mpdgfc2ru" path="res://dialog_box.gd" id="1_4am6m"]
 [ext_resource type="Texture2D" uid="uid://b638wh2ccu63w" path="res://Fantasy_TextBox_A01-1_Red.png" id="2_8d3xf"]
-[ext_resource type="Texture2D" uid="uid://dntvt4g50ot13" path="res://b5_16x16.png" id="3_t8f2e"]
-[ext_resource type="Texture2D" uid="uid://vp4e6ja33tfi" path="res://b5_16x16_black.png" id="4_ugo0j"]
+[ext_resource type="Texture2D" uid="uid://dntvt4g50ot13" path="res://Sprites Ui/b5_16x16.png" id="3_t8f2e"]
+[ext_resource type="Texture2D" uid="uid://vp4e6ja33tfi" path="res://Sprites Ui/b5_16x16_black.png" id="4_ugo0j"]
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_ebum8"]
 frames = 2

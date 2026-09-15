@@ -2,7 +2,7 @@ extends Control
 
 @onready var texto: RichTextLabel = $TextoAnimado
 
-@export var duracao_segundos: float = 15.0
+@export var duracao_segundos: float = 10.0
 @export var posicao_inicio: Vector2 = Vector2(100, 600)
 @export var posicao_fim: Vector2 = Vector2(100, -200)
 @export var proxima_cena = "res://Scenes/fases/Jogo.tscn"

@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bjpoeayybhnkp"]
+
+[ext_resource type="Texture2D" uid="uid://d02gnxnyc4ci1" path="res://sprites/final2.png" id="1_m3gqu"]
+[ext_resource type="Script" uid="uid://bwdan2idwb5u7" path="res://Scripts/Control.gd" id="1_qmivs"]
+
+[node name="Control" type="Control" unique_id=92715418]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_qmivs")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=609535375]
+layout_mode = 0
+offset_right = 1154.0
+offset_bottom = 647.0
+texture = ExtResource("1_m3gqu")
+expand_mode = 1
+
+[node name="TextoAnimado" type="RichTextLabel" parent="." unique_id=2079121253]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 253.0
+offset_right = 1065.0
+offset_bottom = 779.0
+theme_override_colors/default_color = Color(0.9049621, 0.7352821, 0.03564525, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 11
+bbcode_enabled = true
+text = "A queda do tirano marcou mais do que o fim de uma batalha.
+
+Naquela noite, Kervens não lutou apenas por si mesmo,
+mas por todos aqueles que tiveram suas vozes silenciadas.
+
+As correntes que prendiam seu povo começaram a se romper,
+e pela primeira vez, a esperança falou mais alto que o medo.
+
+O fogo da revolução continuaria vivo,
+não apenas nas ruas,
+mas no coração de cada homem e mulher
+que ousou sonhar com liberdade.
+
+Kervens havia vencido.
+
+E com ele,
+um novo Haiti começava a nascer."
+fit_content = true
