@@ -1,20 +1,18 @@
 [gd_scene format=3 uid="uid://bjpoeayybhnkp"]
 
-[ext_resource type="Texture2D" uid="uid://d02gnxnyc4ci1" path="res://sprites/final2.png" id="1_m3gqu"]
-[ext_resource type="Script" uid="uid://bwdan2idwb5u7" path="res://Scripts/Control.gd" id="1_qmivs"]
+[ext_resource type="Script" uid="uid://2nwbrr0f4e20" path="res://Scenes/final.gd" id="1_peb4p"]
 
 [node name="Control" type="Control" unique_id=92715418]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-script = ExtResource("1_qmivs")
+script = ExtResource("1_peb4p")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=609535375]
 layout_mode = 0
 offset_right = 1154.0
 offset_bottom = 647.0
-texture = ExtResource("1_m3gqu")
 expand_mode = 1
 
 [node name="TextoAnimado" type="RichTextLabel" parent="." unique_id=2079121253]
