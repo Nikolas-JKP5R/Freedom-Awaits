@@ -2,23 +2,29 @@
 
 [ext_resource type="Script" uid="uid://cns2cugs4dnbr" path="res://Scripts/Escada.gd" id="1_5hiod"]
 [ext_resource type="PackedScene" uid="uid://dafcdtap3d4h0" path="res://Scenes/Personagens/Player.tscn" id="1_sbaqq"]
-[ext_resource type="Texture2D" uid="uid://b3k0a53x3t03k" path="res://sprites/PlayStation - Castlevania_ Symphony of the Night - Tilesets - Forest.png" id="2_cbned"]
+[ext_resource type="Texture2D" uid="uid://b3k0a53x3t03k" path="res://PlayStation - Castlevania_ Symphony of the Night - Tilesets - Forest.png" id="2_cbned"]
 [ext_resource type="Script" uid="uid://ds50rbxc8myok" path="res://Scripts/Portais/PortalPuloDuplo.gd" id="3_4am3n"]
 [ext_resource type="Script" uid="uid://b13xpdww0vupa" path="res://Scripts/Portais/Portal boss.gd" id="3_ogn6g"]
-[ext_resource type="Texture2D" uid="uid://c5flayjx5sdkd" path="res://sprites/PlayStation - Castlevania_ Symphony of the Night - Tilesets - Abandoned Mine (Entrance).png" id="3_ovjbf"]
+[ext_resource type="Texture2D" uid="uid://c5flayjx5sdkd" path="res://PlayStation - Castlevania_ Symphony of the Night - Tilesets - Abandoned Mine (Entrance).png" id="3_ovjbf"]
 [ext_resource type="Texture2D" uid="uid://d1jxuokn6t87t" path="res://sprites/PlayStation - Castlevania_ Symphony of the Night - Maps - Castle Keep Transparent Background.png" id="4_5b05y"]
 [ext_resource type="Texture2D" uid="uid://dw0stlefp6jix" path="res://sprites/tilemap2.png" id="5_sol0l"]
-[ext_resource type="Texture2D" uid="uid://b1g4orgt42eci" path="res://sprites/PlayStation - Castlevania_ Symphony of the Night - Tilesets - Abandoned Mine (Cave).png" id="6_xe3ue"]
+[ext_resource type="Texture2D" uid="uid://b1g4orgt42eci" path="res://PlayStation - Castlevania_ Symphony of the Night - Tilesets - Abandoned Mine (Cave).png" id="6_xe3ue"]
 [ext_resource type="Texture2D" uid="uid://dkn8kp0wsbhhg" path="res://sprites/Tilemap.png" id="7_pyd05"]
 [ext_resource type="Script" uid="uid://cm2yrlrxdvwj1" path="res://Scripts/Portal_item1.gd" id="8_ovjbf"]
 [ext_resource type="PackedScene" uid="uid://cu88r8vukixwu" path="res://parede_mortal.tscn" id="12_xe3ue"]
 [ext_resource type="Script" uid="uid://dewxkciseasy3" path="res://Scripts/Spawn_point.gd" id="13_xe3ue"]
 [ext_resource type="Texture2D" uid="uid://elbd5177wnvm" path="res://Parallax sprits/Captura de tela 2026-08-25 104854-Photoroom.png" id="15_hbvas"]
+<<<<<<< HEAD
 [ext_resource type="Script" uid="uid://cybo5ln2qbfsa" path="res://Scripts/Hit_pop.gd" id="16_dgwsr"]
 [ext_resource type="Texture2D" uid="uid://cjga2hhx3kqvi" path="res://Scenes/Imagem fundo.png" id="17_m413p"]
 [ext_resource type="Script" uid="uid://bb3qf2jl8qfrx" path="res://Scripts/Portais/Portal_final.gd" id="18_3k2md"]
 [ext_resource type="PackedScene" uid="uid://bbkbxyhapyuac" path="res://Inimigo.tscn" id="18_l2k0g"]
 [ext_resource type="Script" uid="uid://jejvau418rkw" path="res://Scripts/Hit_pop_porta.gd" id="19_3k2md"]
+=======
+[ext_resource type="Script" uid="uid://cybo5ln2qbfsa" path="res://Scenes/fases/Hit_pop.gd" id="16_dgwsr"]
+[ext_resource type="Texture2D" uid="uid://cjga2hhx3kqvi" path="res://Scenes/Imagem fundo.png" id="17_m413p"]
+[ext_resource type="PackedScene" uid="uid://bbkbxyhapyuac" path="res://Inimigo.tscn" id="18_l2k0g"]
+>>>>>>> 78374215697777778c430c35acffcc44d14b4d91
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2fwnh"]
 
@@ -14527,12 +14533,15 @@ size = Vector2(115.25, 8)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
 size = Vector2(94.698, 8)
 
+<<<<<<< HEAD
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_svhir"]
 size = Vector2(92, 200)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2icyy"]
 size = Vector2(58, 319)
 
+=======
+>>>>>>> 78374215697777778c430c35acffcc44d14b4d91
 [node name="Node2D" type="Node2D" unique_id=1782440959]
 position = Vector2(3, 1320)
 
@@ -14586,6 +14595,13 @@ target_spawn_id = null
 position = Vector2(5083, -2250)
 shape = SubResource("RectangleShape2D_xgxee")
 
+<<<<<<< HEAD
+=======
+[node name="ParedeMortal" parent="Area2D3/CollisionShape2D" unique_id=337372086 instance=ExtResource("12_xe3ue")]
+position = Vector2(-7761, 2644.0002)
+scale = Vector2(31.850668, 2.1179109)
+
+>>>>>>> 78374215697777778c430c35acffcc44d14b4d91
 [node name="Area2D4" type="Area2D" parent="." unique_id=1856098901]
 position = Vector2(-1119, 286)
 script = ExtResource("3_4am3n")
@@ -14778,13 +14794,21 @@ scale = Vector2(31.850668, 2.1179109)
 
 [node name="ImagemFundo" type="Sprite2D" parent="." unique_id=543329899]
 z_index = -2
+<<<<<<< HEAD
 position = Vector2(-32018, -2148)
+=======
+position = Vector2(-23027.998, -1374)
+>>>>>>> 78374215697777778c430c35acffcc44d14b4d91
 scale = Vector2(15.402083, 12.199073)
 texture = ExtResource("17_m413p")
 
 [node name="Player" parent="." unique_id=2038794389 groups=["Player"] instance=ExtResource("1_sbaqq")]
 z_index = 10
+<<<<<<< HEAD
 position = Vector2(-2207, -1655)
+=======
+position = Vector2(-7164, -1939)
+>>>>>>> 78374215697777778c430c35acffcc44d14b4d91
 
 [node name="Area2D23" type="Area2D" parent="." unique_id=362171403]
 position = Vector2(-558, -388)
@@ -14850,6 +14874,7 @@ position = Vector2(-4520.0005, -283.99994)
 rotation = -2.3410845
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_13qdw")
+<<<<<<< HEAD
 
 [node name="Area2D24" type="Area2D" parent="." unique_id=1600045927]
 position = Vector2(-7356, -1997)
@@ -14872,3 +14897,8 @@ shape = SubResource("RectangleShape2D_2icyy")
 [connection signal="body_entered" from="StaticBody2D/Area2D" to="StaticBody2D/Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D23" to="Area2D23" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D25" to="Area2D25" method="_on_body_entered"]
+=======
+
+[connection signal="body_entered" from="StaticBody2D/Area2D" to="StaticBody2D/Area2D" method="_on_body_entered"]
+[connection signal="body_entered" from="Area2D23" to="Area2D23" method="_on_body_entered"]
+>>>>>>> 78374215697777778c430c35acffcc44d14b4d91
