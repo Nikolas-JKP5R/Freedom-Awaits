@@ -4,6 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://c8yn8w8pfmekf" path="res://Música/menu.mp3" id="2_nn534"]
 [ext_resource type="Texture2D" uid="uid://bvvbrp4gn62wu" path="res://sprites/intro.jpeg" id="2_r8onw"]
 [ext_resource type="PackedScene" uid="uid://cunsfu0sst6s1" path="res://intro_player.tscn" id="4_ffot0"]
+[ext_resource type="PackedScene" uid="uid://cuvoc1h2si86m" path="res://Scenes/ConfigMenu.tscn" id="5_ffot0"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cx167"]
 modulate_color = Color(0.61027855, 0.5259231, 0.5265001, 1)
@@ -65,6 +66,15 @@ theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_lthh4")
 text = "Start"
 
+[node name="Config" type="Button" parent="VBoxContainer" unique_id=2060312063]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_lthh4")
+text = "Config
+"
+
 [node name="Exit" type="Button" parent="VBoxContainer" unique_id=2147046932]
 layout_mode = 2
 size_flags_vertical = 3
@@ -77,6 +87,13 @@ text = "Exit
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=282004580]
 stream = ExtResource("2_nn534")
 autoplay = true
+bus = &"Musica"
+
+[node name="ConfigMenu" parent="." unique_id=608017633 instance=ExtResource("5_ffot0")]
+layout_mode = 0
+offset_top = 101.0
+offset_bottom = 101.0
 
 [connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="VBoxContainer/Config" to="." method="_on_config_pressed"]
 [connection signal="pressed" from="VBoxContainer/Exit" to="." method="_on_exit_pressed"]

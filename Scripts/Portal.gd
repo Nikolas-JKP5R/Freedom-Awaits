@@ -1,5 +1,5 @@
 extends Area2D
-class_name PortalBase
+class_name Portalbase
 
 @export var proxima_cena: String
 

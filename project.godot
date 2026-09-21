@@ -15,10 +15,15 @@ run/main_scene="uid://uugn8sqgkvju"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://c3ns765vkwvui"
+
 [autoload]
 
 GameManager="*uid://f6c8h3b4djm2"
 DialogManager="*uid://d0ihp8h44xnm4"
+Configuracoes="*uid://bki0v8k1w58x3"
 
 [global_group]
 
