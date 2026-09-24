@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://5lcujhnfpvsr" path="res://Scripts/Personagens/InimigoBase.gd" id="1_5qrur"]
 [ext_resource type="Texture2D" uid="uid://dlews7ag3lrxy" path="res://sprites/Bringer-of-Death-SpritSheet.png" id="2_tlvp3"]
-[ext_resource type="Script" uid="uid://07jc4thvs8fp" path="res://Scenes/HitboxInimigo.gd" id="3_i4mvi"]
+[ext_resource type="Script" uid="uid://07jc4thvs8fp" path="res://Scripts/HitboxInimigo.gd" id="3_i4mvi"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tlvp3"]
 radius = 22.0

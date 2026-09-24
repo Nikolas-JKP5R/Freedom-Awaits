@@ -14719,10 +14719,7 @@ shape = SubResource("RectangleShape2D_3dej7")
 
 [node name="Player" parent="." unique_id=2038794389 groups=["Player"] instance=ExtResource("1_bsphj")]
 z_index = 1
-position = Vector2(25, 582)
-
-[node name="Camera2D2" type="Camera2D" parent="Player" unique_id=1101392649]
-position = Vector2(378, 383)
+position = Vector2(1208, 577)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=120761544]
 autoplay = true
@@ -14737,7 +14734,7 @@ item_id = "chave"
 proxima_cena = "uid://dafujegbsb7vp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1260723493]
-position = Vector2(4, 1)
+position = Vector2(1967, 1)
 shape = SubResource("CircleShape2D_ebum8")
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

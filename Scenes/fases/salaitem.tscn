@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://cnt3v0lmbnf30"]
 
-[ext_resource type="Texture2D" uid="uid://b1g4orgt42eci" path="res://sprites/PlayStation - Castlevania_ Symphony of the Night - Tilesets - Abandoned Mine (Cave).png" id="1_ibbj4"]
+[ext_resource type="Texture2D" uid="uid://b1g4orgt42eci" path="res://PlayStation - Castlevania_ Symphony of the Night - Tilesets - Abandoned Mine (Cave).png" id="1_ibbj4"]
 [ext_resource type="PackedScene" uid="uid://dafcdtap3d4h0" path="res://Scenes/Personagens/Player.tscn" id="1_tttrx"]
 [ext_resource type="PackedScene" uid="uid://bjb1o13qhnbis" path="res://Scenes/Itens/PuloDuplo.tscn" id="2_5cj2d"]
 [ext_resource type="Script" uid="uid://b8nr0ljihnlo4" path="res://Portalcena1.gd" id="4_tttrx"]

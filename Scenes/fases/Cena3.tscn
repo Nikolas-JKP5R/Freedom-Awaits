@@ -456,7 +456,7 @@ sources/0 = SubResource("TileSetAtlasSource_il2ps")
 sources/1 = SubResource("TileSetAtlasSource_eiwtn")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fn2yj"]
-size = Vector2(976.5, 32.5)
+size = Vector2(1009.25, 32.5)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_irden"]
 
@@ -508,8 +508,23 @@ tile_set = SubResource("TileSet_ulp7l")
 gravity_scale = 0.0
 metadata/_edit_lock_ = true
 
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="RigidBody2D" unique_id=212832493]
+position = Vector2(-3, 731.00006)
+rotation = -1.5669453
+shape = SubResource("RectangleShape2D_fn2yj")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=765954712]
-position = Vector2(490, 640)
+position = Vector2(506.375, 640)
+shape = SubResource("RectangleShape2D_fn2yj")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="RigidBody2D" unique_id=179300154]
+position = Vector2(522, 429)
+rotation = -3.1397197
+shape = SubResource("RectangleShape2D_fn2yj")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="RigidBody2D" unique_id=1503786323]
+position = Vector2(1139, 576)
+rotation = -1.5790759
 shape = SubResource("RectangleShape2D_fn2yj")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1829022264]
@@ -530,7 +545,7 @@ script = SubResource("GDScript_3pbw5")
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=610470151]
-position = Vector2(1069, 672)
+position = Vector2(1069, 669.00006)
 rotation = 3.136576
 shape = SubResource("RectangleShape2D_4jid5")
 

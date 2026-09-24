@@ -322,13 +322,17 @@ offset_top = -124.0
 offset_right = -152.0
 offset_bottom = -105.0
 value = 100.0
+metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="CanvasLayer/TextureProgressBar" unique_id=3957844]
+light_mask = 2
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 
 [node name="HudVida" type="AnimatedSprite2D" parent="." unique_id=1351446661]
+light_mask = 2
+visibility_layer = 2
 position = Vector2(-141, -80)
 scale = Vector2(0.64102566, 0.5)
 sprite_frames = SubResource("SpriteFrames_ebum8")
