@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://7jxfdyfy8uye"]
+
+[ext_resource type="Script" uid="uid://5lcujhnfpvsr" path="res://Inimigo/InimigoBase.gd" id="1_5qrur"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tlvp3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lgftx"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1703888078]
+script = ExtResource("1_5qrur")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=452119847]
+position = Vector2(439, 256)
+shape = SubResource("CapsuleShape2D_tlvp3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2089234115]
+sprite_frames = SubResource("SpriteFrames_lgftx")

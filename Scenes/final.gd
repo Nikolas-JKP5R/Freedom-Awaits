@@ -75,6 +75,7 @@ Petrus Reis Furtado
 
 CVSOTN: https://www.spriters-resource.com/playstation/cvsotn/asset/69224/
 CVSOTN: https://www.spriters-resource.com/playstation/cvsotn/asset/69226/
+CHIERIT: https://chierit.itch.io/boss-demon-slime
 
 Muito obrigado por ter jogado nosso jogo
 

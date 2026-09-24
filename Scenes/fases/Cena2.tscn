@@ -2,26 +2,26 @@
 
 [ext_resource type="Script" uid="uid://cns2cugs4dnbr" path="res://Scripts/Escada.gd" id="1_5hiod"]
 [ext_resource type="PackedScene" uid="uid://dafcdtap3d4h0" path="res://Scenes/Personagens/Player.tscn" id="1_sbaqq"]
-[ext_resource type="Texture2D" uid="uid://b3k0a53x3t03k" path="res://PlayStation - Castlevania_ Symphony of the Night - Tilesets - Forest.png" id="2_cbned"]
+[ext_resource type="Texture2D" uid="uid://b3k0a53x3t03k" path="res://Sprits jogo/PlayStation - Castlevania_ Symphony of the Night - Tilesets - Forest.png" id="2_cbned"]
 [ext_resource type="Script" uid="uid://ds50rbxc8myok" path="res://Scripts/Portais/PortalPuloDuplo.gd" id="3_4am3n"]
 [ext_resource type="Script" uid="uid://b13xpdww0vupa" path="res://Scripts/Portais/Portal boss.gd" id="3_ogn6g"]
-[ext_resource type="Texture2D" uid="uid://c5flayjx5sdkd" path="res://PlayStation - Castlevania_ Symphony of the Night - Tilesets - Abandoned Mine (Entrance).png" id="3_ovjbf"]
+[ext_resource type="Texture2D" uid="uid://c5flayjx5sdkd" path="res://Sprits jogo/PlayStation - Castlevania_ Symphony of the Night - Tilesets - Abandoned Mine (Entrance).png" id="3_ovjbf"]
 [ext_resource type="Texture2D" uid="uid://d1jxuokn6t87t" path="res://sprites/PlayStation - Castlevania_ Symphony of the Night - Maps - Castle Keep Transparent Background.png" id="4_5b05y"]
 [ext_resource type="Texture2D" uid="uid://dw0stlefp6jix" path="res://sprites/tilemap2.png" id="5_sol0l"]
-[ext_resource type="Texture2D" uid="uid://b1g4orgt42eci" path="res://PlayStation - Castlevania_ Symphony of the Night - Tilesets - Abandoned Mine (Cave).png" id="6_xe3ue"]
+[ext_resource type="Texture2D" uid="uid://b1g4orgt42eci" path="res://Sprits jogo/PlayStation - Castlevania_ Symphony of the Night - Tilesets - Abandoned Mine (Cave).png" id="6_xe3ue"]
 [ext_resource type="Texture2D" uid="uid://dkn8kp0wsbhhg" path="res://sprites/Tilemap.png" id="7_pyd05"]
 [ext_resource type="Script" uid="uid://cm2yrlrxdvwj1" path="res://Scripts/Portal_item1.gd" id="8_ovjbf"]
-[ext_resource type="Texture2D" uid="uid://b0x8uvxv8i5nm" path="res://PlayStation - Castlevania_ Symphony of the Night - Maps - Abandoned Mines Transparent Background.png" id="9_s5o0t"]
+[ext_resource type="Texture2D" uid="uid://b0x8uvxv8i5nm" path="res://Sprits jogo/PlayStation - Castlevania_ Symphony of the Night - Maps - Abandoned Mines Transparent Background.png" id="9_s5o0t"]
 [ext_resource type="Texture2D" uid="uid://slv7r4k6lvtt" path="res://sprites/PlayStation - Castlevania_ Symphony of the Night - Objects - Castle Doors.png" id="10_6ks3j"]
-[ext_resource type="PackedScene" uid="uid://cu88r8vukixwu" path="res://parede_mortal.tscn" id="12_xe3ue"]
+[ext_resource type="PackedScene" uid="uid://cu88r8vukixwu" path="res://Paredes/parede_mortal.tscn" id="12_xe3ue"]
 [ext_resource type="Script" uid="uid://dewxkciseasy3" path="res://Scripts/Spawn_point.gd" id="13_xe3ue"]
 [ext_resource type="Texture2D" uid="uid://elbd5177wnvm" path="res://Parallax sprits/Captura de tela 2026-08-25 104854-Photoroom.png" id="15_hbvas"]
 [ext_resource type="Script" uid="uid://cybo5ln2qbfsa" path="res://Scripts/Hit_pop.gd" id="16_dgwsr"]
 [ext_resource type="Texture2D" uid="uid://cjga2hhx3kqvi" path="res://Scenes/Imagem fundo.png" id="17_m413p"]
 [ext_resource type="Script" uid="uid://bb3qf2jl8qfrx" path="res://Scripts/Portais/Portal_final.gd" id="18_3k2md"]
-[ext_resource type="PackedScene" uid="uid://bbkbxyhapyuac" path="res://Inimigo.tscn" id="18_l2k0g"]
+[ext_resource type="PackedScene" uid="uid://bbkbxyhapyuac" path="res://Inimigo/Inimigo.tscn" id="18_l2k0g"]
 [ext_resource type="Script" uid="uid://jejvau418rkw" path="res://Scripts/Hit_pop_porta.gd" id="19_3k2md"]
-[ext_resource type="Texture2D" uid="uid://dxholeop21nsk" path="res://Background_0.png" id="20_8low4"]
+[ext_resource type="Texture2D" uid="uid://dxholeop21nsk" path="res://Sprits jogo/Background_0.png" id="20_8low4"]
 [ext_resource type="Script" uid="uid://dpcy7g6vpfdur" path="res://Scenes/fases/sub_viewport.gd" id="23_6ks3j"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2fwnh"]
@@ -30293,7 +30293,7 @@ script = ExtResource("8_ovjbf")
 target_spawn_id = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=35233644]
-position = Vector2(-668, -1041)
+position = Vector2(-670, -1043)
 shape = SubResource("RectangleShape2D_uv1t1")
 
 [node name="Area2D3" type="Area2D" parent="." unique_id=1277643737]
@@ -30507,7 +30507,7 @@ texture = ExtResource("17_m413p")
 [node name="Player" parent="." unique_id=2038794389 groups=["Player"] instance=ExtResource("1_sbaqq")]
 unique_name_in_owner = true
 z_index = 10
-position = Vector2(-645, -383)
+position = Vector2(4563, -1960)
 
 [node name="Area2D23" type="Area2D" parent="." unique_id=362171403]
 position = Vector2(-558, -388)
@@ -30603,7 +30603,7 @@ shape = SubResource("RectangleShape2D_2icyy")
 
 [node name="Background0" type="Sprite2D" parent="." unique_id=195251396]
 z_index = -1
-position = Vector2(-999.99994, -565.00195)
+position = Vector2(-30353, -5712.0005)
 scale = Vector2(42.028156, 42.436295)
 texture = ExtResource("20_8low4")
 

@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://slv7r4k6lvtt" path="res://sprites/PlayStation - Castlevania_ Symphony of the Night - Objects - Castle Doors.png" id="3_xqgpy"]
 [ext_resource type="Texture2D" uid="uid://bphis66o65nbp" path="res://sprites/PlayStation - Castlevania_ Symphony of the Night - Enemies - Armor Lord & Guardian.png" id="4_vmkrd"]
 [ext_resource type="Script" uid="uid://twqxsdiktgoi" path="res://Scripts/itens/chave.gd" id="5_vmkrd"]
+[ext_resource type="Texture2D" uid="uid://dhfqnxpoibvo4" path="res://Scripts/itens/chave_sprit-removebg-preview.png" id="6_myvwo"]
+[ext_resource type="PackedScene" uid="uid://cbgycllhvtihi" path="res://inimigo_demônio.tscn" id="7_jukoe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3dej7"]
 size = Vector2(2474.5, 77.25)
@@ -14684,7 +14686,7 @@ sources/1 = SubResource("TileSetAtlasSource_jukoe")
 sources/2 = SubResource("TileSetAtlasSource_8wsh6")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ebum8"]
-radius = 60.90156
+radius = 5.0
 
 [node name="Node2D" type="Node2D" unique_id=1099448487]
 
@@ -14719,7 +14721,7 @@ shape = SubResource("RectangleShape2D_3dej7")
 
 [node name="Player" parent="." unique_id=2038794389 groups=["Player"] instance=ExtResource("1_bsphj")]
 z_index = 1
-position = Vector2(1208, 577)
+position = Vector2(725, 588)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=120761544]
 autoplay = true
@@ -14734,7 +14736,15 @@ item_id = "chave"
 proxima_cena = "uid://dafujegbsb7vp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1260723493]
-position = Vector2(1967, 1)
+position = Vector2(2077.875, 20)
 shape = SubResource("CircleShape2D_ebum8")
+
+[node name="ChaveSprit" type="Sprite2D" parent="Area2D" unique_id=1103852313]
+position = Vector2(2077.4375, 19.5)
+scale = Vector2(0.025750142, 0.018000018)
+texture = ExtResource("6_myvwo")
+
+[node name="InimigoDemônio" parent="." unique_id=1702445720 groups=["Inimigo"] instance=ExtResource("7_jukoe")]
+position = Vector2(850, 305)
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

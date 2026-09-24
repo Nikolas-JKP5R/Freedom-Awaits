@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://d0ihp8h44xnm4"]
-
-[ext_resource type="Script" uid="uid://cfm4edybfl4m7" path="res://Scripts/dialog_manager.gd" id="1_lohcx"]
-[ext_resource type="PackedScene" uid="uid://tq04ie6kmcjs" path="res://dialog_box.tscn" id="2_lohcx"]
-
-[node name="DialogManager" type="Node" unique_id=655410846]
-script = ExtResource("1_lohcx")
-dialog_scene = ExtResource("2_lohcx")
