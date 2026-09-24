@@ -277,11 +277,11 @@ size = Vector2(96.375, 138.9375)
 radius = 239.97083
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fm5g0"]
-size = Vector2(153, 32.5)
+size = Vector2(364.5, 104)
 
 [node name="InimigoDemônio" type="Node2D" unique_id=1702445720]
 
-[node name="InimigoDemônio" type="CharacterBody2D" parent="." unique_id=851608645]
+[node name="InimigoDemônio" type="CharacterBody2D" parent="." unique_id=851608645 groups=["Inimigo"]]
 script = ExtResource("1_fm5g0")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="InimigoDemônio" unique_id=1241044398 groups=["Inimigo"]]
@@ -311,7 +311,7 @@ shape = SubResource("CircleShape2D_fm5g0")
 [node name="AreaAtaque" type="Area2D" parent="InimigoDemônio" unique_id=86139644]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InimigoDemônio/AreaAtaque" unique_id=178723967]
-position = Vector2(132.5, 247.75)
+position = Vector2(137.75, 250)
 shape = SubResource("RectangleShape2D_fm5g0")
 debug_color = Color(0.9674513, 0, 0.47719443, 0.41960785)
 

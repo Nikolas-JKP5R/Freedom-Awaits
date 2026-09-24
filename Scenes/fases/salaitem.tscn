@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://slv7r4k6lvtt" path="res://sprites/PlayStation - Castlevania_ Symphony of the Night - Objects - Castle Doors.png" id="5_tttrx"]
 [ext_resource type="PackedScene" uid="uid://cu88r8vukixwu" path="res://Paredes/parede_mortal.tscn" id="6_s47mm"]
 [ext_resource type="PackedScene" uid="uid://mnbq2g6qrkwx" path="res://Tela_morte/canvas_layer.tscn" id="7_rofcf"]
+[ext_resource type="PackedScene" uid="uid://ct765unc2ivje" path="res://Scenes/PauseMenu.tscn" id="8_2wn1i"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tttrx"]
 texture = ExtResource("1_ibbj4")
@@ -326,3 +327,5 @@ shape = SubResource("RectangleShape2D_ebum8")
 position = Vector2(359, 719)
 
 [node name="TelaMorte" parent="." unique_id=20153537 instance=ExtResource("7_rofcf")]
+
+[node name="PauseMenu" parent="." unique_id=1886867763 instance=ExtResource("8_2wn1i")]

@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://jejvau418rkw" path="res://Scripts/Hit_pop_porta.gd" id="19_3k2md"]
 [ext_resource type="Texture2D" uid="uid://dxholeop21nsk" path="res://Sprits jogo/Background_0.png" id="20_8low4"]
 [ext_resource type="Script" uid="uid://dpcy7g6vpfdur" path="res://Scenes/fases/sub_viewport.gd" id="23_6ks3j"]
+[ext_resource type="PackedScene" uid="uid://ct765unc2ivje" path="res://Scenes/PauseMenu.tscn" id="24_vo5f0"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2fwnh"]
 
@@ -30507,7 +30508,7 @@ texture = ExtResource("17_m413p")
 [node name="Player" parent="." unique_id=2038794389 groups=["Player"] instance=ExtResource("1_sbaqq")]
 unique_name_in_owner = true
 z_index = 10
-position = Vector2(4563, -1960)
+position = Vector2(-542, -987)
 
 [node name="Area2D23" type="Area2D" parent="." unique_id=362171403]
 position = Vector2(-558, -388)
@@ -30603,7 +30604,7 @@ shape = SubResource("RectangleShape2D_2icyy")
 
 [node name="Background0" type="Sprite2D" parent="." unique_id=195251396]
 z_index = -1
-position = Vector2(-30353, -5712.0005)
+position = Vector2(990.00586, -2001)
 scale = Vector2(42.028156, 42.436295)
 texture = ExtResource("20_8low4")
 
@@ -30631,6 +30632,8 @@ zoom = Vector2(0.1, 0.1)
 
 [node name="Line2D" type="Line2D" parent="CanvasLayer/SubViewportContainer" unique_id=514010297]
 points = PackedVector2Array(2, 1, 2, 147, 148, 148, 147, 2, -2, -1)
+
+[node name="PauseMenu" parent="." unique_id=1886867763 instance=ExtResource("24_vo5f0")]
 
 [connection signal="body_entered" from="StaticBody2D/Area2D" to="StaticBody2D/Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D23" to="Area2D23" method="_on_body_entered"]
