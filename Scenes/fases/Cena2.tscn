@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://dxholeop21nsk" path="res://Sprits jogo/Background_0.png" id="20_8low4"]
 [ext_resource type="Script" uid="uid://dpcy7g6vpfdur" path="res://Scenes/fases/sub_viewport.gd" id="23_6ks3j"]
 [ext_resource type="PackedScene" uid="uid://ct765unc2ivje" path="res://Scenes/PauseMenu.tscn" id="24_vo5f0"]
+[ext_resource type="PackedScene" uid="uid://cbgycllhvtihi" path="res://inimigo_demônio.tscn" id="25_dgqei"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2fwnh"]
 
@@ -30506,14 +30507,10 @@ position = Vector2(-7189.4995, -1687.5)
 scale = Vector2(2.3473957, 4.5583334)
 texture = ExtResource("17_m413p")
 
-[node name="TelaMorte" parent="ImagemFundo" unique_id=20153537 instance=ExtResource("19_a8slr")]
-
-[node name="Inimigo" parent="ImagemFundo/TelaMorte" unique_id=22858976 instance=ExtResource("18_l2k0g")]
-
 [node name="Player" parent="." unique_id=2038794389 groups=["Player"] instance=ExtResource("1_sbaqq")]
 unique_name_in_owner = true
 z_index = 10
-position = Vector2(-636, -385)
+position = Vector2(-651, -383)
 
 [node name="Area2D23" type="Area2D" parent="." unique_id=362171403]
 position = Vector2(-558, -388)
@@ -30609,7 +30606,7 @@ shape = SubResource("RectangleShape2D_2icyy")
 
 [node name="Background0" type="Sprite2D" parent="." unique_id=195251396]
 z_index = -2
-position = Vector2(7474.9995, 644)
+position = Vector2(10757, 1590.0002)
 scale = Vector2(42.028156, 42.436295)
 texture = ExtResource("20_8low4")
 
@@ -30640,11 +30637,19 @@ points = PackedVector2Array(2, 1, 2, 147, 148, 148, 147, 2, -2, -1)
 
 [node name="PauseMenu" parent="." unique_id=1886867763 instance=ExtResource("24_vo5f0")]
 
-[node name="Inimigo7" parent="." unique_id=2111451205 instance=ExtResource("18_l2k0g")]
-position = Vector2(-4893, -1645)
+[node name="InimigoDemônio2" parent="." unique_id=1702445720 groups=["Inimigo"] instance=ExtResource("25_dgqei")]
+position = Vector2(-4070, -1914)
 
-[node name="Inimigo8" parent="." unique_id=713937050 instance=ExtResource("18_l2k0g")]
-position = Vector2(-3236, -1644)
+[node name="Inimigo9" parent="." unique_id=22858976 groups=["Inimigo", "InimigosEspada"] instance=ExtResource("18_l2k0g")]
+position = Vector2(15, -1629)
+
+[node name="TelaMorte" parent="." unique_id=20153537 instance=ExtResource("19_a8slr")]
+
+[node name="InimigoDemônio" parent="." unique_id=935862241 groups=["Inimigo", "InimigosEspada"] instance=ExtResource("25_dgqei")]
+position = Vector2(-6129, -2183)
+
+[node name="Inimigo8" parent="." unique_id=248212778 groups=["Inimigo", "InimigosEspada"] instance=ExtResource("18_l2k0g")]
+position = Vector2(-6461, -1929)
 
 [connection signal="body_entered" from="StaticBody2D/Area2D" to="StaticBody2D/Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D23" to="Area2D23" method="_on_body_entered"]
