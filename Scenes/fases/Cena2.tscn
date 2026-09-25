@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" uid="uid://cns2cugs4dnbr" path="res://Scripts/Escada.gd" id="1_5hiod"]
 [ext_resource type="PackedScene" uid="uid://dafcdtap3d4h0" path="res://Scenes/Personagens/Player.tscn" id="1_sbaqq"]
-[ext_resource type="Texture2D" uid="uid://b3k0a53x3t03k" path="res://Sprits jogo/PlayStation - Castlevania_ Symphony of the Night - Tilesets - Forest.png" id="2_cbned"]
+[ext_resource type="Texture2D" uid="uid://b3k0a53x3t03k" path="res://sprites/PlayStation - Castlevania_ Symphony of the Night - Tilesets - Forest.png" id="2_cbned"]
 [ext_resource type="Script" uid="uid://ds50rbxc8myok" path="res://Scripts/Portais/PortalPuloDuplo.gd" id="3_4am3n"]
 [ext_resource type="Script" uid="uid://b13xpdww0vupa" path="res://Scripts/Portais/Portal boss.gd" id="3_ogn6g"]
-[ext_resource type="Texture2D" uid="uid://c5flayjx5sdkd" path="res://Sprits jogo/PlayStation - Castlevania_ Symphony of the Night - Tilesets - Abandoned Mine (Entrance).png" id="3_ovjbf"]
+[ext_resource type="Texture2D" uid="uid://c5flayjx5sdkd" path="res://sprites/PlayStation - Castlevania_ Symphony of the Night - Tilesets - Abandoned Mine (Entrance).png" id="3_ovjbf"]
 [ext_resource type="Texture2D" uid="uid://d1jxuokn6t87t" path="res://sprites/PlayStation - Castlevania_ Symphony of the Night - Maps - Castle Keep Transparent Background.png" id="4_5b05y"]
 [ext_resource type="Texture2D" uid="uid://dw0stlefp6jix" path="res://sprites/tilemap2.png" id="5_sol0l"]
-[ext_resource type="Texture2D" uid="uid://b1g4orgt42eci" path="res://Sprits jogo/PlayStation - Castlevania_ Symphony of the Night - Tilesets - Abandoned Mine (Cave).png" id="6_xe3ue"]
+[ext_resource type="Texture2D" uid="uid://b1g4orgt42eci" path="res://sprites/PlayStation - Castlevania_ Symphony of the Night - Tilesets - Abandoned Mine (Cave).png" id="6_xe3ue"]
 [ext_resource type="Texture2D" uid="uid://dkn8kp0wsbhhg" path="res://sprites/Tilemap.png" id="7_pyd05"]
 [ext_resource type="Script" uid="uid://cm2yrlrxdvwj1" path="res://Scripts/Portal_item1.gd" id="8_ovjbf"]
 [ext_resource type="Texture2D" uid="uid://b0x8uvxv8i5nm" path="res://Sprits jogo/PlayStation - Castlevania_ Symphony of the Night - Maps - Abandoned Mines Transparent Background.png" id="9_s5o0t"]
@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://bb3qf2jl8qfrx" path="res://Scripts/Portais/Portal_final.gd" id="18_3k2md"]
 [ext_resource type="PackedScene" uid="uid://bbkbxyhapyuac" path="res://Inimigo/Inimigo.tscn" id="18_l2k0g"]
 [ext_resource type="Script" uid="uid://jejvau418rkw" path="res://Scripts/Hit_pop_porta.gd" id="19_3k2md"]
+[ext_resource type="PackedScene" uid="uid://mnbq2g6qrkwx" path="res://Tela_morte/canvas_layer.tscn" id="19_a8slr"]
 [ext_resource type="Texture2D" uid="uid://dxholeop21nsk" path="res://Sprits jogo/Background_0.png" id="20_8low4"]
 [ext_resource type="Script" uid="uid://dpcy7g6vpfdur" path="res://Scenes/fases/sub_viewport.gd" id="23_6ks3j"]
 [ext_resource type="PackedScene" uid="uid://ct765unc2ivje" path="res://Scenes/PauseMenu.tscn" id="24_vo5f0"]
@@ -30255,7 +30256,7 @@ size = Vector2(58, 319)
 position = Vector2(3, 1320)
 
 [node name="ParedeMortal2" parent="." unique_id=337372086 instance=ExtResource("12_xe3ue")]
-position = Vector2(-2678, 394.00024)
+position = Vector2(-2544, -117.99997)
 scale = Vector2(31.850668, 2.1179109)
 
 [node name="Inimigo6" parent="." unique_id=843350742 groups=["Inimigo", "InimigosEspada"] instance=ExtResource("18_l2k0g")]
@@ -30500,15 +30501,19 @@ position = Vector2(-19693, -1351)
 scale = Vector2(31.850668, 2.1179109)
 
 [node name="ImagemFundo" type="Sprite2D" parent="." unique_id=543329899]
-z_index = -2
-position = Vector2(-3151, 26.99997)
-scale = Vector2(0.3703133, 0.13912015)
+z_index = -1
+position = Vector2(-7189.4995, -1687.5)
+scale = Vector2(2.3473957, 4.5583334)
 texture = ExtResource("17_m413p")
+
+[node name="TelaMorte" parent="ImagemFundo" unique_id=20153537 instance=ExtResource("19_a8slr")]
+
+[node name="Inimigo" parent="ImagemFundo/TelaMorte" unique_id=22858976 instance=ExtResource("18_l2k0g")]
 
 [node name="Player" parent="." unique_id=2038794389 groups=["Player"] instance=ExtResource("1_sbaqq")]
 unique_name_in_owner = true
 z_index = 10
-position = Vector2(-542, -987)
+position = Vector2(-636, -385)
 
 [node name="Area2D23" type="Area2D" parent="." unique_id=362171403]
 position = Vector2(-558, -388)
@@ -30603,8 +30608,8 @@ position = Vector2(-11, -108.5)
 shape = SubResource("RectangleShape2D_2icyy")
 
 [node name="Background0" type="Sprite2D" parent="." unique_id=195251396]
-z_index = -1
-position = Vector2(990.00586, -2001)
+z_index = -2
+position = Vector2(7474.9995, 644)
 scale = Vector2(42.028156, 42.436295)
 texture = ExtResource("20_8low4")
 
@@ -30634,6 +30639,12 @@ zoom = Vector2(0.1, 0.1)
 points = PackedVector2Array(2, 1, 2, 147, 148, 148, 147, 2, -2, -1)
 
 [node name="PauseMenu" parent="." unique_id=1886867763 instance=ExtResource("24_vo5f0")]
+
+[node name="Inimigo7" parent="." unique_id=2111451205 instance=ExtResource("18_l2k0g")]
+position = Vector2(-4893, -1645)
+
+[node name="Inimigo8" parent="." unique_id=713937050 instance=ExtResource("18_l2k0g")]
+position = Vector2(-3236, -1644)
 
 [connection signal="body_entered" from="StaticBody2D/Area2D" to="StaticBody2D/Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D23" to="Area2D23" method="_on_body_entered"]

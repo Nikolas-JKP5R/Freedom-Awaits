@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dkn8kp0wsbhhg" path="res://sprites/Tilemap.png" id="3_lispb"]
 [ext_resource type="PackedScene" uid="uid://ct765unc2ivje" path="res://Scenes/PauseMenu.tscn" id="9_lispb"]
 [ext_resource type="PackedScene" uid="uid://mnbq2g6qrkwx" path="res://Tela_morte/canvas_layer.tscn" id="9_msim6"]
+[ext_resource type="Texture2D" uid="uid://cjga2hhx3kqvi" path="res://Scenes/Imagem fundo.png" id="10_lispb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_il2ps"]
 texture = ExtResource("2_msim6")
@@ -555,5 +556,11 @@ shape = SubResource("RectangleShape2D_4jid5")
 [node name="TelaMorte" parent="." unique_id=20153537 instance=ExtResource("9_msim6")]
 
 [node name="PauseMenu" parent="." unique_id=1886867763 instance=ExtResource("9_lispb")]
+
+[node name="ImagemFundo" type="Sprite2D" parent="." unique_id=613612434]
+z_index = -4
+position = Vector2(473.00006, 610)
+scale = Vector2(1.7812499, 1.5805557)
+texture = ExtResource("10_lispb")
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
