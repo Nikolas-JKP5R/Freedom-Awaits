@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bjb1o13qhnbis"]
 
-[ext_resource type="Script" uid="uid://brwx1ld8od4qu" path="res://Scripts/PuloDuplo.gd" id="1_xkjbh"]
+[ext_resource type="Script" uid="uid://brwx1ld8od4qu" path="res://Scripts/itens/PuloDuplo.gd" id="1_xkjbh"]
 [ext_resource type="Texture2D" uid="uid://dlews7ag3lrxy" path="res://sprites/Bringer-of-Death-SpritSheet.png" id="2_v848k"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ml834"]

@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://cmnyqgbplb2yn" path="res://Sons/son 2.0.mp3" id="6_4nfff"]
 [ext_resource type="PackedScene" uid="uid://mnbq2g6qrkwx" path="res://Tela_morte/canvas_layer.tscn" id="7_gocgm"]
 [ext_resource type="PackedScene" uid="uid://ct765unc2ivje" path="res://Scenes/PauseMenu.tscn" id="8_rq6yl"]
+[ext_resource type="Script" uid="uid://dpcy7g6vpfdur" path="res://Scenes/fases/sub_viewport.gd" id="9_xlk75"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ebum8"]
 size = Vector2(29, 487.5)
@@ -707,6 +708,7 @@ shape = SubResource("RectangleShape2D_ebum8")
 debug_color = Color(0.9564981, 0, 0.54019237, 0.41960785)
 
 [node name="Player" parent="." unique_id=2038794389 instance=ExtResource("1_4nfff")]
+unique_name_in_owner = true
 z_index = 2
 position = Vector2(64, 609)
 
@@ -737,3 +739,28 @@ autoplay = true
 [node name="TelaMorte" parent="." unique_id=20153537 instance=ExtResource("7_gocgm")]
 
 [node name="PauseMenu" parent="." unique_id=1886867763 instance=ExtResource("8_rq6yl")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=512386092]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer" unique_id=930114991]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -150.0
+offset_bottom = 150.0
+grow_horizontal = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer" unique_id=1551070077]
+handle_input_locally = false
+canvas_cull_mask = 4294966273
+size = Vector2i(150, 150)
+render_target_update_mode = 4
+script = ExtResource("9_xlk75")
+
+[node name="Camera2D" type="Camera2D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=1297354696]
+unique_name_in_owner = true
+zoom = Vector2(0.1, 0.1)
+
+[node name="Line2D" type="Line2D" parent="CanvasLayer/SubViewportContainer" unique_id=1899291986]
+points = PackedVector2Array(2, 1, 2, 147, 148, 148, 147, 2, -2, -1)

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bbkbxyhapyuac"]
 
 [ext_resource type="Script" uid="uid://ctihe5g8dxvf4" path="res://Inimigo/inimigo.gd" id="1_78bum"]
-[ext_resource type="Texture2D" uid="uid://bpgvw6vyrelcq" path="res://sprits boss/attack.png" id="2_ndowo"]
-[ext_resource type="Texture2D" uid="uid://c2a6cpn0sk15d" path="res://sprits boss/Idle.png" id="3_7wg53"]
-[ext_resource type="Texture2D" uid="uid://b7pxkci4p1xtl" path="res://sprits boss/run.png" id="4_ytm4v"]
+[ext_resource type="Texture2D" uid="uid://bpgvw6vyrelcq" path="res://sprites inimigos/attack.png" id="2_ndowo"]
+[ext_resource type="Texture2D" uid="uid://c2a6cpn0sk15d" path="res://sprites inimigos/Idle.png" id="3_7wg53"]
+[ext_resource type="Texture2D" uid="uid://b7pxkci4p1xtl" path="res://sprites inimigos/run.png" id="4_ytm4v"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_km8b6"]
 atlas = ExtResource("2_ndowo")

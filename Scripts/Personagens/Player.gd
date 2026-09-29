@@ -33,7 +33,8 @@ func _ready():
 func _physics_process(delta):
 	pode_atacar = GameManager.pode_atacar
 	pode_pulo_duplo = GameManager.pode_pulo_duplo
-
+	if Input.is_action_just_pressed("atacar"):
+		print("atacar apertado | pode_atacar=", pode_atacar, " | estado=", current_state, " | itens=", GameManager.itens_coletados)
 	if current_state == State.ATTACK:
 		move_and_slide()
 		return

@@ -1,4 +1,4 @@
-extends PortalBase
+xtends PortalBase
 
 func _ready():
 	super() # chama o _ready do PortalBase

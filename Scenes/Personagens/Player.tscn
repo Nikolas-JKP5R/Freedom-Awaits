@@ -9,11 +9,11 @@
 [ext_resource type="Script" uid="uid://dp1x3vtll4vv3" path="res://Scripts/Vida.gd" id="6_wt6c7"]
 [ext_resource type="Texture2D" uid="uid://du526xegw38hp" path="res://Sprites Ui/Sprites vida/Vida full.png" id="8_2fwnh"]
 [ext_resource type="Texture2D" uid="uid://b0d7g7q1hri13" path="res://Sprites Ui/Sprites vida/Vida -1.png" id="9_wm5qs"]
-[ext_resource type="Texture2D" uid="uid://bsa2avu7nacpw" path="res://Sprites Ui/Sprites vida/Vida -3 (2).png" id="10_s51u7"]
+[ext_resource type="Texture2D" uid="uid://bsa2avu7nacpw" path="res://Sprites Ui/Sprites vida/Vida -3.png" id="10_s51u7"]
 [ext_resource type="Texture2D" uid="uid://bmjlbceup47wt" path="res://Sprites Ui/Sprites vida/Vida ok.png" id="11_4fia8"]
 [ext_resource type="Texture2D" uid="uid://cr6u3410gvpsl" path="res://Sprites Ui/Sprites vida/Vida -4.png" id="12_b0cyi"]
 [ext_resource type="Texture2D" uid="uid://6fmt374ffrql" path="res://Sprites Ui/Sprites vida/Vida -5.png" id="13_j8h5y"]
-[ext_resource type="Script" uid="uid://cxyc4bjrrpqww" path="res://Scenes/Personagens/hud_vida.gd" id="14_s51u7"]
+[ext_resource type="Script" uid="uid://cxyc4bjrrpqww" path="res://Scripts/hud_vida.gd" id="14_s51u7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tsf5p"]
 size = Vector2(20, 28)
@@ -307,7 +307,7 @@ shape = SubResource("RectangleShape2D_rpqav")
 position = Vector2(-3, -5.9999695)
 scale = Vector2(0.86111104, 0.89062494)
 sprite_frames = SubResource("SpriteFrames_yoq75")
-animation = &"walk"
+animation = &"Attack"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1518226888]
 position = Vector2(-2, -3)

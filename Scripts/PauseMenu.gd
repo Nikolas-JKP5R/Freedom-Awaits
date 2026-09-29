@@ -73,16 +73,16 @@ func _criar_botao(texto: String, acao: Callable) -> Button:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("ui_cancel"):
-		return
-	# Se o painel de áudio estiver aberto, ele mesmo trata o ESC
+	# Se o painel de áudio estiver aberto, ele mesmo trata o cancelar
 	if _config_menu and _config_menu.visible:
 		return
-	if _raiz.visible:
-		_retomar()
-	else:
-		_pausar()
-	get_viewport().set_input_as_handled()
+
+	if event.is_action_pressed("pausar"):
+		if _raiz.visible:
+			_retomar()
+		else:
+			_pausar()
+		get_viewport().set_input_as_handled()
 
 
 func _pausar() -> void:
