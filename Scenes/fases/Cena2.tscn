@@ -17,7 +17,6 @@
 [ext_resource type="PackedScene" uid="uid://dfsluwajfgyyv" path="res://Scenes/fases/Cena3.tscn" id="13_78444"]
 [ext_resource type="Script" uid="uid://dewxkciseasy3" path="res://Scripts/Spawn_point.gd" id="13_xe3ue"]
 [ext_resource type="PackedScene" uid="uid://dgldorfwng2qr" path="res://Scenes/fases/salaboss.tscn" id="14_y3vna"]
-[ext_resource type="Texture2D" uid="uid://elbd5177wnvm" path="res://Parallax sprits/Captura de tela 2026-08-25 104854-Photoroom.png" id="15_hbvas"]
 [ext_resource type="Script" uid="uid://cybo5ln2qbfsa" path="res://Scripts/Hit_pop.gd" id="16_dgwsr"]
 [ext_resource type="Texture2D" uid="uid://cjga2hhx3kqvi" path="res://Scenes/Imagem fundo.png" id="17_m413p"]
 [ext_resource type="Script" uid="uid://bb3qf2jl8qfrx" path="res://Scripts/Portais/Portal_final.gd" id="18_3k2md"]
@@ -25,6 +24,7 @@
 [ext_resource type="Script" uid="uid://jejvau418rkw" path="res://Scripts/Hit_pop_porta.gd" id="19_3k2md"]
 [ext_resource type="PackedScene" uid="uid://mnbq2g6qrkwx" path="res://Tela_morte/canvas_layer.tscn" id="19_a8slr"]
 [ext_resource type="Texture2D" uid="uid://dxholeop21nsk" path="res://Sprits jogo/Background_0.png" id="20_8low4"]
+[ext_resource type="Texture2D" uid="uid://gmmdxc60dh16" path="res://sprites/sem fundo.png" id="21_78444"]
 [ext_resource type="Script" uid="uid://dpcy7g6vpfdur" path="res://Scenes/fases/sub_viewport.gd" id="23_6ks3j"]
 [ext_resource type="PackedScene" uid="uid://ct765unc2ivje" path="res://Scenes/PauseMenu.tscn" id="24_vo5f0"]
 [ext_resource type="PackedScene" uid="uid://cbgycllhvtihi" path="res://inimigo_demônio.tscn" id="25_dgqei"]
@@ -30487,7 +30487,6 @@ position = Vector2(-558, -388)
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1276393046]
 position = Vector2(-9.000005, 10.000005)
 scale = Vector2(0.14808923, 0.12921342)
-texture = ExtResource("15_hbvas")
 
 [node name="Area2D" type="Area2D" parent="StaticBody2D" unique_id=424132862]
 script = ExtResource("16_dgwsr")
@@ -30536,10 +30535,10 @@ dialog_texts = Array[String](["utilize ⬆️ para subir cipós", "Entre no port
 position = Vector2(-10, 9.5)
 shape = SubResource("RectangleShape2D_xvf33")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1598419309]
-position = Vector2(-567, -378)
-scale = Vector2(0.14808923, 0.12921342)
-texture = ExtResource("15_hbvas")
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=2066715631]
+position = Vector2(-568, -379)
+scale = Vector2(0.17834395, 0.1488761)
+texture = ExtResource("21_78444")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=812124524]
 position = Vector2(-2748, -1631)
