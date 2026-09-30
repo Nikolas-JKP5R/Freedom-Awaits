@@ -6,10 +6,11 @@
 [ext_resource type="Texture2D" uid="uid://bphis66o65nbp" path="res://sprites/PlayStation - Castlevania_ Symphony of the Night - Enemies - Armor Lord & Guardian.png" id="4_vmkrd"]
 [ext_resource type="Script" uid="uid://twqxsdiktgoi" path="res://Scripts/itens/chave.gd" id="5_vmkrd"]
 [ext_resource type="Texture2D" uid="uid://dhfqnxpoibvo4" path="res://Scripts/itens/chave_sprit-removebg-preview.png" id="6_myvwo"]
-[ext_resource type="PackedScene" uid="uid://cbgycllhvtihi" path="res://Scenes/Boss.tscn" id="7_jukoe"]
 [ext_resource type="PackedScene" uid="uid://ct765unc2ivje" path="res://Scenes/PauseMenu.tscn" id="8_8wsh6"]
 [ext_resource type="PackedScene" uid="uid://mnbq2g6qrkwx" path="res://Tela_morte/canvas_layer.tscn" id="9_qby77"]
 [ext_resource type="Script" uid="uid://dpcy7g6vpfdur" path="res://Scenes/fases/sub_viewport.gd" id="10_m6sy7"]
+[ext_resource type="PackedScene" uid="uid://cbgycllhvtihi" path="res://Scenes/Boss.tscn" id="10_vh6dv"]
+[ext_resource type="Texture2D" uid="uid://cjga2hhx3kqvi" path="res://Scenes/Imagem fundo.png" id="11_vh6dv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3dej7"]
 size = Vector2(2474.5, 77.25)
@@ -14725,7 +14726,7 @@ shape = SubResource("RectangleShape2D_3dej7")
 [node name="Player" parent="." unique_id=2038794389 groups=["Player"] instance=ExtResource("1_bsphj")]
 unique_name_in_owner = true
 z_index = 1
-position = Vector2(2083, 588)
+position = Vector2(69, 580)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=120761544]
 autoplay = true
@@ -14747,9 +14748,6 @@ shape = SubResource("CircleShape2D_ebum8")
 position = Vector2(2077.4375, 19.5)
 scale = Vector2(0.025750142, 0.018000018)
 texture = ExtResource("6_myvwo")
-
-[node name="Boss" parent="." unique_id=1702445720 groups=["Inimigo"] instance=ExtResource("7_jukoe")]
-position = Vector2(613, 292)
 
 [node name="PauseMenu" parent="." unique_id=1886867763 instance=ExtResource("8_8wsh6")]
 
@@ -14776,9 +14774,19 @@ script = ExtResource("10_m6sy7")
 
 [node name="Camera2D" type="Camera2D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=311633661]
 unique_name_in_owner = true
-zoom = Vector2(0.1, 0.1)
+zoom = Vector2(0.4, 0.4)
 
 [node name="Line2D" type="Line2D" parent="CanvasLayer/SubViewportContainer" unique_id=445992216]
 points = PackedVector2Array(2, 1, 2, 147, 148, 148, 147, 2, -2, -1)
+
+[node name="Boss" parent="." unique_id=153280260 instance=ExtResource("10_vh6dv")]
+unique_name_in_owner = true
+position = Vector2(1669, 294)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1745780234]
+z_index = -1
+position = Vector2(1162.0005, 313.00012)
+scale = Vector2(2.6223955, 3.4120371)
+texture = ExtResource("11_vh6dv")
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

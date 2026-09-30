@@ -3,7 +3,7 @@ extends Area2D
 @export var item_id: String = ""
 @export_file("*.tscn") var proxima_cena: String = "res://Scenes/fases/Cena2.tscn"
 
-@onready var boss = get_node_or_null("%Boss/InimigoDemônio")
+@onready var boss = %Boss
 
 func _ready():
 	if GameManager.itens_coletados.has(item_id):

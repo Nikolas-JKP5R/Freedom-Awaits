@@ -5,7 +5,7 @@ extends Control
 @export var duracao_segundos: float = 10.0
 @export var posicao_inicio: Vector2 = Vector2(100, 600)
 @export var posicao_fim: Vector2 = Vector2(100, -200)
-@export var proxima_cena = "res://Scenes/fases/Jogo.tscn"
+@export var proxima_cena = "res://Scenes/fases/Cena2.tscn"
 var tempo_passado := 0.0
 
 func _ready() -> void:

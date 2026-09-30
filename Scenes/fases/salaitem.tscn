@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dafcdtap3d4h0" path="res://Scenes/Personagens/Player.tscn" id="1_tttrx"]
 [ext_resource type="PackedScene" uid="uid://bjb1o13qhnbis" path="res://Scenes/Itens/PuloDuplo.tscn" id="2_5cj2d"]
 [ext_resource type="Script" uid="uid://b8nr0ljihnlo4" path="res://Portalcena1.gd" id="4_tttrx"]
+[ext_resource type="PackedScene" uid="uid://dafujegbsb7vp" path="res://Scenes/fases/Cena2.tscn" id="5_fnvtp"]
 [ext_resource type="Texture2D" uid="uid://slv7r4k6lvtt" path="res://sprites/PlayStation - Castlevania_ Symphony of the Night - Objects - Castle Doors.png" id="5_tttrx"]
 [ext_resource type="PackedScene" uid="uid://cu88r8vukixwu" path="res://Paredes/parede_mortal.tscn" id="6_s47mm"]
 [ext_resource type="PackedScene" uid="uid://mnbq2g6qrkwx" path="res://Tela_morte/canvas_layer.tscn" id="7_rofcf"]
@@ -295,6 +296,7 @@ item_id = "2"
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=1201823766]
 script = ExtResource("4_tttrx")
+target_scene = ExtResource("5_fnvtp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1829170478]
 position = Vector2(37, 576)
@@ -327,5 +329,6 @@ shape = SubResource("RectangleShape2D_ebum8")
 position = Vector2(359, 719)
 
 [node name="TelaMorte" parent="." unique_id=20153537 instance=ExtResource("7_rofcf")]
+visible = false
 
 [node name="PauseMenu" parent="." unique_id=1886867763 instance=ExtResource("8_2wn1i")]

@@ -17,7 +17,10 @@ func _on_body_entered(body):
 		# Marca o item como coletado
 		GameManager.itens_coletados[item_id] = true
 		
-		print("Pulo duplo desbloqueado!")
+		var textos: Array[String] = [
+			"Você desbloqueou o pulo duplo!"
+		]
+		DialogManager.start_dialog(textos)
 		
 		# Remove o item da cena
 		queue_free()

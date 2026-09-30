@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal morreu
+
 @export var velocidade: float = 80.0
 @export var forca_pulo: float = -280.0
 @export var velocidade_queda: float = 450.0
@@ -27,11 +29,11 @@ var travado: bool = false
 @onready var ray_chao_direita = $RayCastDireita
 @onready var ray_chao_esquerda = $RayCastEsquerda
 
+
 func _ready():
 	vida = vida_maxima
 
-	# Garante que o RayCastDireita é o espelho exato do RayCastEsquerda,
-	# eliminando erro de configuração manual no editor
+	# Garante que o RayCastDireita é o espelho exato do RayCastEsquerda
 	ray_chao_esquerda.position.x = -abs(ray_chao_esquerda.position.x)
 	ray_chao_direita.position.x = abs(ray_chao_esquerda.position.x)
 	ray_chao_direita.position.y = ray_chao_esquerda.position.y
@@ -40,8 +42,6 @@ func _ready():
 	ray_chao_direita.enabled = ray_chao_esquerda.enabled
 
 	print("✅ Inimigo iniciado — Vida: ", vida, "/", vida_maxima)
-	print("Ray Esq: ", ray_chao_esquerda.position, " Mask: ", ray_chao_esquerda.collision_mask)
-	print("Ray Dir: ", ray_chao_direita.position, " Mask: ", ray_chao_direita.collision_mask)
 
 	area_deteccao.body_entered.connect(_on_area_deteccao_body_entered)
 	area_deteccao.body_exited.connect(_on_area_deteccao_body_exited)
@@ -62,6 +62,7 @@ func _ready():
 		colisao_corpo.set_deferred("disabled", true)
 		area_deteccao.set_deferred("monitoring", false)
 		area_ataque.set_deferred("monitoring", false)
+
 
 func _physics_process(delta):
 	if morto:
@@ -86,8 +87,10 @@ func _physics_process(delta):
 
 	move_and_slide()
 
+
 func get_ray_chao() -> RayCast2D:
 	return ray_chao_direita if direcao == 1 else ray_chao_esquerda
+
 
 func patrulhar():
 	if not is_on_floor():
@@ -103,10 +106,12 @@ func patrulhar():
 	if animated_sprite.animation != "run":
 		animated_sprite.play("run")
 
+
 func virar():
 	direcao *= -1
 	velocity.x = 0
 	animated_sprite.flip_h = (direcao == 1)
+
 
 func perseguir_player():
 	if player == null:
@@ -129,6 +134,7 @@ func perseguir_player():
 	velocity.x = velocidade * direcao
 	if animated_sprite.animation != "run":
 		animated_sprite.play("run")
+
 
 func atacar():
 	if morto or not pode_atacar or player == null:
@@ -159,19 +165,23 @@ func atacar():
 	atacando = false
 	timer_ataque.start()
 
+
 func _on_timer_ataque_timeout():
 	if morto:
 		return
 	pode_atacar = true
+
 
 func _on_area_ataque_body_entered(body):
 	if body.is_in_group("Player"):
 		player = body
 		jogador_no_alcance_ataque = true
 
+
 func _on_area_ataque_body_exited(body):
 	if body == player:
 		jogador_no_alcance_ataque = false
+
 
 func levar_dano(quantidade: int):
 	if morto:
@@ -184,6 +194,7 @@ func levar_dano(quantidade: int):
 		morrer()
 	else:
 		animated_sprite.play("take_hit")
+
 
 func morrer():
 	if morto:
@@ -200,21 +211,27 @@ func morrer():
 	area_ataque.set_deferred("monitoring", false)
 	colisao_corpo.set_deferred("disabled", true)
 
-	# Toca animação e espera terminar (funciona com AnimatedSprite2D)
+	# Toca a animação de morte e espera terminar
 	animated_sprite.play("death")
 	await animated_sprite.animation_finished
 
+	# Avisa a chave (e quem mais estiver ouvindo) ANTES de remover o nó
+	morreu.emit()
+
 	queue_free()
 	print("👋 INIMIGO REMOVIDO DA CENA!")
+
 
 func _on_area_deteccao_body_entered(body):
 	if body.is_in_group("Player"):
 		player = body
 
+
 func _on_area_deteccao_body_exited(body):
 	if body == player:
 		player = null
 		jogador_no_alcance_ataque = false
+
 
 func liberar():
 	if not travado:
