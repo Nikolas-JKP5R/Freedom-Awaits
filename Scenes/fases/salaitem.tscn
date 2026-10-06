@@ -329,6 +329,5 @@ shape = SubResource("RectangleShape2D_ebum8")
 position = Vector2(359, 719)
 
 [node name="TelaMorte" parent="." unique_id=20153537 instance=ExtResource("7_rofcf")]
-visible = false
 
 [node name="PauseMenu" parent="." unique_id=1886867763 instance=ExtResource("8_2wn1i")]
