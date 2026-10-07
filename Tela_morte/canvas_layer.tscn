@@ -13,27 +13,27 @@ script = ExtResource("1_v2lfg")
 
 [node name="ColorRect" type="ColorRect" parent="TelaMorte" unique_id=476062403]
 layout_mode = 0
-offset_left = -103.0
-offset_top = -105.0
-offset_right = 1267.0
-offset_bottom = 769.0
+offset_left = -2152.0
+offset_top = -878.0
+offset_right = 3298.0
+offset_bottom = 2164.0
 color = Color(0, 0, 0, 1)
 
 [node name="Label" type="Label" parent="TelaMorte" unique_id=804656387]
 layout_mode = 0
-offset_left = 425.0
-offset_top = 217.0
-offset_right = 675.0
-offset_bottom = 266.0
+offset_left = 874.0
+offset_top = 286.0
+offset_right = 1124.0
+offset_bottom = 335.0
 theme_override_font_sizes/font_size = 35
 text = "VOCÊ MORREU"
 
 [node name="Button" type="Button" parent="TelaMorte" unique_id=158939297]
 layout_mode = 0
-offset_left = 458.0
-offset_top = 294.0
-offset_right = 630.0
-offset_bottom = 341.0
+offset_left = 899.0
+offset_top = 392.0
+offset_right = 1108.0
+offset_bottom = 465.0
 text = "Tentar Novamente"
 
 [connection signal="pressed" from="TelaMorte/Button" to="TelaMorte" method="_on_button_pressed"]

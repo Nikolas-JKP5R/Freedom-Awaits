@@ -408,7 +408,16 @@ func levar_dano(dano: int, origem_x = null):
 	if GameManager.vida_atual <= 0:
 		morrer()
 
+func curar(quantidade: int) -> bool:
+	# Retorna false se a vida já está cheia (o item não é consumido)
+	if GameManager.vida_atual >= GameManager.vida_max:
+		return false
 
+	GameManager.vida_atual = mini(GameManager.vida_atual + quantidade, GameManager.vida_max)
+	print("Curou: ", quantidade, " | Vida: ", GameManager.vida_atual, "/", GameManager.vida_max)
+	$HudVida.atualizar_vida()
+	return true
+	
 func _direcao_oposta_ao_olhar() -> float:
 	return 1.0 if sprite.flip_h else -1.0
 

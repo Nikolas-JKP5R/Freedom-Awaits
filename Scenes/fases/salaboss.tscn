@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://ct765unc2ivje" path="res://Scenes/PauseMenu.tscn" id="8_8wsh6"]
 [ext_resource type="PackedScene" uid="uid://mnbq2g6qrkwx" path="res://Tela_morte/canvas_layer.tscn" id="9_qby77"]
 [ext_resource type="Script" uid="uid://dpcy7g6vpfdur" path="res://Scenes/fases/sub_viewport.gd" id="10_m6sy7"]
-[ext_resource type="PackedScene" uid="uid://cbgycllhvtihi" path="res://Scenes/Boss.tscn" id="10_vh6dv"]
+[ext_resource type="PackedScene" uid="uid://cbgycllhvtihi" path="res://inimigo_demônio.tscn" id="10_vh6dv"]
 [ext_resource type="Texture2D" uid="uid://cjga2hhx3kqvi" path="res://Scenes/Imagem fundo.png" id="11_vh6dv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3dej7"]
@@ -14752,7 +14752,6 @@ texture = ExtResource("6_myvwo")
 [node name="PauseMenu" parent="." unique_id=1886867763 instance=ExtResource("8_8wsh6")]
 
 [node name="TelaMorte" parent="." unique_id=20153537 instance=ExtResource("9_qby77")]
-visible = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1723508972]
 
@@ -14781,12 +14780,13 @@ points = PackedVector2Array(2, 1, 2, 147, 148, 148, 147, 2, -2, -1)
 
 [node name="Boss" parent="." unique_id=153280260 instance=ExtResource("10_vh6dv")]
 unique_name_in_owner = true
-position = Vector2(1669, 294)
+position = Vector2(1137, 281)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1745780234]
 z_index = -1
 position = Vector2(1162.0005, 313.00012)
 scale = Vector2(2.6223955, 3.4120371)
 texture = ExtResource("11_vh6dv")
+metadata/_edit_lock_ = true
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

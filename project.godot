@@ -25,6 +25,10 @@ GameManager="*uid://f6c8h3b4djm2"
 DialogManager="*uid://d0ihp8h44xnm4"
 Configuracoes="*uid://bki0v8k1w58x3"
 
+[display]
+
+window/size/mode=3
+
 [global_group]
 
 Player=""

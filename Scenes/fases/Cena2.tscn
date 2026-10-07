@@ -28,6 +28,7 @@
 [ext_resource type="Script" uid="uid://dpcy7g6vpfdur" path="res://Scenes/fases/sub_viewport.gd" id="23_6ks3j"]
 [ext_resource type="PackedScene" uid="uid://ct765unc2ivje" path="res://Scenes/PauseMenu.tscn" id="24_vo5f0"]
 [ext_resource type="PackedScene" uid="uid://cbgycllhvtihi" path="res://inimigo_demônio.tscn" id="25_dgqei"]
+[ext_resource type="PackedScene" uid="uid://hqnbr1op03vb" path="res://ItemCura.tscn" id="29_hjuna"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2fwnh"]
 
@@ -30515,7 +30516,7 @@ texture = ExtResource("17_m413p")
 [node name="Player" parent="." unique_id=2038794389 groups=["Player"] instance=ExtResource("1_sbaqq")]
 unique_name_in_owner = true
 z_index = 10
-position = Vector2(-661, -407)
+position = Vector2(-639, -395)
 
 [node name="Area2D23" type="Area2D" parent="." unique_id=362171403]
 position = Vector2(-558, -388)
@@ -30662,6 +30663,12 @@ position = Vector2(-6129, -2183)
 
 [node name="Inimigo8" parent="." unique_id=248212778 groups=["Inimigo", "InimigosEspada"] instance=ExtResource("18_l2k0g")]
 position = Vector2(-6461, -1929)
+
+[node name="ItemCura" parent="." unique_id=1995735227 instance=ExtResource("29_hjuna")]
+position = Vector2(4956, -1728)
+
+[node name="ItemCura2" parent="." unique_id=2032054161 instance=ExtResource("29_hjuna")]
+position = Vector2(-4838, -1627)
 
 [connection signal="body_entered" from="StaticBody2D/Area2D" to="StaticBody2D/Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D23" to="Area2D23" method="_on_body_entered"]

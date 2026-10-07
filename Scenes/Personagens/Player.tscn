@@ -307,7 +307,7 @@ shape = SubResource("RectangleShape2D_rpqav")
 position = Vector2(-3, -5.9999695)
 scale = Vector2(0.86111104, 0.89062494)
 sprite_frames = SubResource("SpriteFrames_yoq75")
-animation = &"Attack"
+animation = &"idle"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1518226888]
 position = Vector2(-2, -3)
@@ -333,10 +333,12 @@ offset_bottom = 23.0
 [node name="HudVida" type="AnimatedSprite2D" parent="." unique_id=1351446661]
 light_mask = 2
 visibility_layer = 2
-position = Vector2(-141, -80)
+position = Vector2(-143, -82)
 scale = Vector2(0.64102566, 0.5)
 sprite_frames = SubResource("SpriteFrames_ebum8")
 animation = &"Vida"
 script = ExtResource("14_s51u7")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1298234070]
 
 [connection signal="body_entered" from="Hitbox" to="Hitbox" method="_on_body_entered"]
