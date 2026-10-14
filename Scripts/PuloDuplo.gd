@@ -1,26 +1,40 @@
 extends Area2D
 
 @export var item_id: String = ""
+@export var nome_item: String = "Pulo Duplo"
+@export var textura: Texture2D   # ícone mostrado no inventário
 
-func _ready():
+
+func _ready() -> void:
 	# Se o item já foi coletado anteriormente, ele não aparece
 	if GameManager.itens_coletados.has(item_id):
 		queue_free()
+		return
+
+	if not body_entered.is_connected(_on_body_entered):
+		body_entered.connect(_on_body_entered)
 
 
-func _on_body_entered(body):
-	if body.is_in_group("Player"):
-		
-		# Desbloqueia o pulo duplo
-		GameManager.pode_pulo_duplo = true
-		
-		# Marca o item como coletado
-		GameManager.itens_coletados[item_id] = true
-		
-		var textos: Array[String] = [
-			"Você desbloqueou o pulo duplo!"
-		]
-		DialogManager.start_dialog(textos)
-		
-		# Remove o item da cena
-		queue_free()
+func _on_body_entered(body: Node2D) -> void:
+	if not body.is_in_group("Player"):
+		return
+
+	# Efeito primeiro, para não depender do inventário
+	GameManager.pode_pulo_duplo = true
+
+	# Manda o item para o inventário
+	if "inventario" in body and body.inventario:
+		body.inventario.adicionar_item(nome_item, textura)
+	else:
+		push_warning("Item: o Player não tem o nó Inventario.")
+
+	# Marca o item como coletado
+	GameManager.itens_coletados[item_id] = true
+
+	var textos: Array[String] = [
+		"Você desbloqueou o pulo duplo!"
+	]
+	DialogManager.start_dialog(textos)
+
+	# Remove o item da cena
+	queue_free()

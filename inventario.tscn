@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b4sejkw3qruuc"]
+
+[ext_resource type="Script" uid="uid://dutyfwjidl2xk" path="res://inventario.gd" id="1_xf715"]
+
+[node name="Inventário" type="Node2D" unique_id=1042943334]
+script = ExtResource("1_xf715")
+
+[node name="Fundo" type="Panel" parent="." unique_id=1143416338]
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+
+[node name="Icone" type="TextureRect" parent="Fundo" unique_id=113530672]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nome" type="Label" parent="Fundo" unique_id=1373117748]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 25.0
+text = "Vazio"
+horizontal_alignment = 1

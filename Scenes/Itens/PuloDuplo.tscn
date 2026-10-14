@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bjb1o13qhnbis"]
 
-[ext_resource type="Script" uid="uid://brwx1ld8od4qu" path="res://Scripts/itens/PuloDuplo.gd" id="1_xkjbh"]
+[ext_resource type="Script" uid="uid://brwx1ld8od4qu" path="res://Scripts/PuloDuplo.gd" id="1_xkjbh"]
+[ext_resource type="Texture2D" uid="uid://niu5wvxiv0l5" path="res://sprites/image-Photoroom.png" id="2_776hv"]
 [ext_resource type="Texture2D" uid="uid://dlews7ag3lrxy" path="res://sprites/Bringer-of-Death-SpritSheet.png" id="2_v848k"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ml834"]
@@ -36,13 +37,14 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8egyr")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 10.0
 }]
 
 [node name="Area2D" type="Area2D" unique_id=754699387]
 script = ExtResource("1_xkjbh")
+textura = ExtResource("2_776hv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1338144655]
 position = Vector2(587, 344)

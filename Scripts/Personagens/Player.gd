@@ -64,6 +64,7 @@ var _ataque_id: int = 0
 var _pulo_cortavel: bool = false   # só o pulo normal pode ser cortado ao soltar o botão
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var inventario = $Inventário
 
 
 func _ready():
@@ -76,12 +77,17 @@ func _ready():
 		if not InputMap.has_action(acao):
 			push_warning("Player: ação '%s' não existe no Mapa de Entrada." % acao)
 
+	# ITENS DE TESTE (apague quando os itens forem pegos no jogo)
+	
+
 
 func _physics_process(delta):
 	pode_atacar = GameManager.pode_atacar
 	pode_pulo_duplo = GameManager.pode_pulo_duplo
 
 	var direcao := Input.get_axis(ACAO_ESQUERDA, ACAO_DIREITA)
+	if inventario.visible:
+		direcao = 0.0   # inventário aberto: o player fica parado
 	var eixo_y := Input.get_axis(ACAO_SUBIR, ACAO_DESCER)   # -1 sobe, +1 desce
 
 	_atualizar_timers(delta)
@@ -343,6 +349,8 @@ func _pos_movimento(eixo_y: float) -> void:
 # ---------------------------------------------------------------
 
 func tentar_atacar() -> bool:
+	if inventario.visible:   # sem ataque com o inventário aberto
+		return false
 	if not pode_atacar or atacando:
 		return false
 	if not is_on_floor():   # sem ataque no ar
@@ -408,6 +416,7 @@ func levar_dano(dano: int, origem_x = null):
 	if GameManager.vida_atual <= 0:
 		morrer()
 
+
 func curar(quantidade: int) -> bool:
 	# Retorna false se a vida já está cheia (o item não é consumido)
 	if GameManager.vida_atual >= GameManager.vida_max:
@@ -417,7 +426,8 @@ func curar(quantidade: int) -> bool:
 	print("Curou: ", quantidade, " | Vida: ", GameManager.vida_atual, "/", GameManager.vida_max)
 	$HudVida.atualizar_vida()
 	return true
-	
+
+
 func _direcao_oposta_ao_olhar() -> float:
 	return 1.0 if sprite.flip_h else -1.0
 

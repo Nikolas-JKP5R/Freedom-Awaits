@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://cr6u3410gvpsl" path="res://Sprites Ui/Sprites vida/Vida -4.png" id="12_b0cyi"]
 [ext_resource type="Texture2D" uid="uid://6fmt374ffrql" path="res://Sprites Ui/Sprites vida/Vida -5.png" id="13_j8h5y"]
 [ext_resource type="Script" uid="uid://cxyc4bjrrpqww" path="res://Scripts/hud_vida.gd" id="14_s51u7"]
+[ext_resource type="PackedScene" uid="uid://b4sejkw3qruuc" path="res://inventario.tscn" id="15_4fia8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tsf5p"]
 size = Vector2(20, 28)
@@ -340,5 +341,8 @@ animation = &"Vida"
 script = ExtResource("14_s51u7")
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1298234070]
+
+[node name="Inventário" parent="." unique_id=1042943334 instance=ExtResource("15_4fia8")]
+position = Vector2(-3, -75)
 
 [connection signal="body_entered" from="Hitbox" to="Hitbox" method="_on_body_entered"]
