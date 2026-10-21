@@ -7,6 +7,8 @@ extends Area2D
 
 @onready var sprite: Sprite2D = $Sprite2D
 
+var coletado: bool = false
+
 
 func _ready() -> void:
 	# Se o item já foi coletado anteriormente, ele não aparece mais.
@@ -15,31 +17,43 @@ func _ready() -> void:
 		return
 
 	if textura:
-		sprite.texture = textura   # o sprite do mundo usa a mesma imagem do inventário
+		sprite.texture = textura
 
 	if not body_entered.is_connected(_on_body_entered):
 		body_entered.connect(_on_body_entered)
 
 
 func _on_body_entered(body: Node2D) -> void:
+	if coletado:
+		return
+
 	if not body.is_in_group("Player"):
 		return
 
+	coletado = true
+
 	# Manda o item para o inventário
 	body.inventario.adicionar_item(nome_item, textura)
+
+	# Marca este item como coletado (ANTES de liberar os inimigos)
+	GameManager.itens_coletados[item_id] = true
 
 	# Efeito especial opcional
 	if desbloqueia_ataque:
 		GameManager.pode_atacar = true
 		print("Você desbloqueou o ATAQUE!")
 
-	# Marca este item como coletado
-	GameManager.itens_coletados[item_id] = true
+		# Libera todos os inimigos que estavam travados esperando a espada
+		for inimigo in get_tree().get_nodes_in_group("InimigosEspada"):
+			if inimigo.has_method("liberar"):
+				inimigo.liberar()
 
+	# Esconde o item e desativa a colisão enquanto o diálogo roda
+	visible = false
+	set_deferred("monitoring", false)
 
 	var textos: Array[String] = [
-			"Você encontrou a espada!",
-			"Agora você pode atacar. Pressione o x/quadrado/botão esquerdo."
-		]
+		"Você encontrou a espada!",
+		"Agora você pode atacar. Pressione o x/quadrado/botão esquerdo."
+	]
 	DialogManager.start_dialog(textos, func(): queue_free())
-	queue_free()

@@ -30657,7 +30657,6 @@ position = Vector2(-4070, -1914)
 position = Vector2(15, -1629)
 
 [node name="TelaMorte" parent="." unique_id=20153537 instance=ExtResource("19_a8slr")]
-visible = false
 
 [node name="InimigoDemônio" parent="." unique_id=935862241 groups=["Inimigo", "InimigosEspada"] instance=ExtResource("25_dgqei")]
 position = Vector2(-6129, -2183)

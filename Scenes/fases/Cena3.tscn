@@ -533,6 +533,7 @@ shape = SubResource("RectangleShape2D_fn2yj")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1829022264]
 script = ExtResource("6_eiwtn")
+item_id = "1"
 nome_item = "espada"
 textura = ExtResource("2_m3mu1")
 desbloqueia_ataque = true
