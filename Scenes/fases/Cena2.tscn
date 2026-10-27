@@ -30311,7 +30311,7 @@ target_scene = ExtResource("14_y3vna")
 target_spawn_id = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PortalBoss" unique_id=1594524761]
-position = Vector2(3869, -1259)
+position = Vector2(5853, -2217)
 shape = SubResource("RectangleShape2D_xgxee")
 
 [node name="Area2D4" type="Area2D" parent="." unique_id=1856098901]
@@ -30444,7 +30444,15 @@ position = Vector2(194, 0)
 script = ExtResource("1_5hiod")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D16" unique_id=71596926]
-position = Vector2(3431, -1421)
+position = Vector2(3670, -1237)
+shape = SubResource("RectangleShape2D_qsv6e")
+
+[node name="Area2D27" type="Area2D" parent="." unique_id=785064401]
+position = Vector2(194, 0)
+script = ExtResource("1_5hiod")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D27" unique_id=237493958]
+position = Vector2(3602, -749)
 shape = SubResource("RectangleShape2D_qsv6e")
 
 [node name="Area2D17" type="Area2D" parent="." unique_id=1233621974]
@@ -30498,7 +30506,7 @@ position = Vector2(-10, 9.5)
 shape = SubResource("RectangleShape2D_xvf33")
 
 [node name="Inimigo" parent="." unique_id=426105579 groups=["Inimigo", "InimigosEspada"] instance=ExtResource("18_l2k0g")]
-position = Vector2(3635, -1273)
+position = Vector2(3686, -1264)
 
 [node name="Inimigo2" parent="." unique_id=1990910316 groups=["Inimigo", "InimigosEspada"] instance=ExtResource("18_l2k0g")]
 position = Vector2(-1693, -1515)

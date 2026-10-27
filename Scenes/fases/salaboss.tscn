@@ -14752,6 +14752,7 @@ texture = ExtResource("6_myvwo")
 [node name="PauseMenu" parent="." unique_id=1886867763 instance=ExtResource("8_8wsh6")]
 
 [node name="TelaMorte" parent="." unique_id=20153537 instance=ExtResource("9_qby77")]
+visible = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1723508972]
 

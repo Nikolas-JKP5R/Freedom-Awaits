@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bvvbrp4gn62wu"
-path="res://.godot/imported/intro.jpeg-2ce69632da9e566ee8d487dca0c25f4d.ctex"
+uid="uid://cji1ep0pn2hpq"
+path="res://.godot/imported/WhatsApp Image 2026-10-21 at 10.37.28.png-16ea380143e48f9646b757ec16a7f05a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://intro.jpeg"
-dest_files=["res://.godot/imported/intro.jpeg-2ce69632da9e566ee8d487dca0c25f4d.ctex"]
+source_file="res://Sprits jogo/WhatsApp Image 2026-10-21 at 10.37.28.png"
+dest_files=["res://.godot/imported/WhatsApp Image 2026-10-21 at 10.37.28.png-16ea380143e48f9646b757ec16a7f05a.ctex"]
 
 [params]
 
