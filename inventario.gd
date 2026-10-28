@@ -1,7 +1,5 @@
 extends Node2D
 
-# Cada item: { "nome": String, "textura": Texture2D }
-var itens: Array[Dictionary] = []
 var indice: int = 0
 
 @onready var icone: TextureRect = $Fundo/Icone
@@ -27,27 +25,24 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func mudar_item(direcao: int) -> void:
-	if itens.is_empty():
+	if GameManager.inventario.is_empty():
 		return
-	indice = wrapi(indice + direcao, 0, itens.size())  # dá a volta na lista
-	atualizar()
-
-
-func adicionar_item(nome_item: String, textura: Texture2D) -> void:
-	itens.append({"nome": nome_item, "textura": textura})
+	indice = wrapi(indice + direcao, 0, GameManager.inventario.size())
 	atualizar()
 
 
 func item_atual() -> Dictionary:
-	if itens.is_empty():
+	if GameManager.inventario.is_empty():
 		return {}
-	return itens[indice]
+	return GameManager.inventario[indice]
 
 
 func atualizar() -> void:
+	var itens = GameManager.inventario
 	if itens.is_empty():
 		icone.texture = null
 		nome.text = "Vazio"
 		return
+	indice = clampi(indice, 0, itens.size() - 1)
 	icone.texture = itens[indice]["textura"]
 	nome.text = itens[indice]["nome"]

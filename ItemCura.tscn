@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://hqnbr1op03vb"]
 
 [ext_resource type="Script" uid="uid://3qwxf2gccw37" path="res://item_cura.gd" id="1_s84sn"]
-[ext_resource type="Texture2D" uid="uid://c0wfy1kopfn5c" path="res://big_health_potion.png" id="2_0rmv8"]
+[ext_resource type="Texture2D" uid="uid://c0wfy1kopfn5c" path="res://Sprits jogo/big_health_potion.png" id="2_0rmv8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_78444"]
 

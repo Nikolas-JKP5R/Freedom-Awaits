@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://kx2ayobk61sw"]
 
-[ext_resource type="Script" uid="uid://bwdan2idwb5u7" path="res://Scripts/Control.gd" id="1_fn843"]
+[ext_resource type="Script" uid="uid://bwdan2idwb5u7" path="res://Control.gd" id="1_fn843"]
 [ext_resource type="Texture2D" uid="uid://b0dy2qp3p0eeu" path="res://sprites/fundo.png" id="1_qoojg"]
-[ext_resource type="AudioStream" uid="uid://c8yn8w8pfmekf" path="res://Música/menu.mp3" id="3_wsosh"]
+[ext_resource type="AudioStream" uid="uid://c8yn8w8pfmekf" path="res://Musicas/menu.mp3" id="3_wsosh"]
 
 [node name="Control" type="Control" unique_id=1813695489]
 layout_mode = 3

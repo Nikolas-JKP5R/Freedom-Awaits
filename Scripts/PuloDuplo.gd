@@ -22,11 +22,8 @@ func _on_body_entered(body: Node2D) -> void:
 	# Efeito primeiro, para não depender do inventário
 	GameManager.pode_pulo_duplo = true
 
-	# Manda o item para o inventário
-	if "inventario" in body and body.inventario:
-		body.inventario.adicionar_item(nome_item, textura)
-	else:
-		push_warning("Item: o Player não tem o nó Inventario.")
+	# Manda o item para o inventário (guardado no GameManager)
+	GameManager.adicionar_ao_inventario(nome_item, textura)
 
 	# Marca o item como coletado
 	GameManager.itens_coletados[item_id] = true

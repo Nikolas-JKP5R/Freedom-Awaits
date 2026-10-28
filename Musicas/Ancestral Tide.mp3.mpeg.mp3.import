@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dn2hx02xu7whv"
+path="res://.godot/imported/Ancestral Tide.mp3.mpeg.mp3-a9fa9832afc3bb1ae858859781816fcb.mp3str"
+
+[deps]
+
+source_file="res://Musicas/Ancestral Tide.mp3.mpeg.mp3"
+dest_files=["res://.godot/imported/Ancestral Tide.mp3.mpeg.mp3-a9fa9832afc3bb1ae858859781816fcb.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

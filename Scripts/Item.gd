@@ -32,8 +32,8 @@ func _on_body_entered(body: Node2D) -> void:
 
 	coletado = true
 
-	# Manda o item para o inventário
-	body.inventario.adicionar_item(nome_item, textura)
+	# Manda o item para o inventário (guardado no GameManager)
+	GameManager.adicionar_ao_inventario(nome_item, textura)
 
 	# Marca este item como coletado (ANTES de liberar os inimigos)
 	GameManager.itens_coletados[item_id] = true

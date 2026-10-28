@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b638wh2ccu63w"
-path="res://.godot/imported/Fantasy_TextBox_A01-1_Red.png-825641f27c78ff4d2a2f88b43e819eef.ctex"
+uid="uid://c0wfy1kopfn5c"
+path="res://.godot/imported/big_health_potion.png-5ee84cf1bfdbbb4a2c679a9e436b46df.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Fantasy_TextBox_A01-1_Red.png"
-dest_files=["res://.godot/imported/Fantasy_TextBox_A01-1_Red.png-825641f27c78ff4d2a2f88b43e819eef.ctex"]
+source_file="res://Sprits jogo/big_health_potion.png"
+dest_files=["res://.godot/imported/big_health_potion.png-5ee84cf1bfdbbb4a2c679a9e436b46df.ctex"]
 
 [params]
 

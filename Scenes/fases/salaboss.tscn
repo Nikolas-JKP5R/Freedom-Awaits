@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dafcdtap3d4h0" path="res://Scenes/Personagens/Player.tscn" id="1_bsphj"]
 [ext_resource type="Texture2D" uid="uid://d1jxuokn6t87t" path="res://sprites/PlayStation - Castlevania_ Symphony of the Night - Maps - Castle Keep Transparent Background.png" id="1_myvwo"]
+[ext_resource type="AudioStream" uid="uid://quj2v3e8nlq1" path="res://Musicas/Koas Wrath.mp3.mpeg.mp3" id="3_6o56m"]
 [ext_resource type="Texture2D" uid="uid://slv7r4k6lvtt" path="res://sprites/PlayStation - Castlevania_ Symphony of the Night - Objects - Castle Doors.png" id="3_xqgpy"]
 [ext_resource type="Texture2D" uid="uid://bphis66o65nbp" path="res://sprites/PlayStation - Castlevania_ Symphony of the Night - Enemies - Armor Lord & Guardian.png" id="4_vmkrd"]
 [ext_resource type="Script" uid="uid://twqxsdiktgoi" path="res://Scripts/itens/chave.gd" id="5_vmkrd"]
@@ -14729,7 +14730,9 @@ z_index = 1
 position = Vector2(69, 580)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=120761544]
+stream = ExtResource("3_6o56m")
 autoplay = true
+bus = &"Musica"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1485983137]
 tile_set = SubResource("TileSet_xvf33")
@@ -14738,6 +14741,7 @@ tile_set = SubResource("TileSet_xvf33")
 position = Vector2(158, 568)
 script = ExtResource("5_vmkrd")
 item_id = "chave"
+textura_item = ExtResource("6_myvwo")
 proxima_cena = "uid://dafujegbsb7vp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1260723493]
@@ -14752,7 +14756,6 @@ texture = ExtResource("6_myvwo")
 [node name="PauseMenu" parent="." unique_id=1886867763 instance=ExtResource("8_8wsh6")]
 
 [node name="TelaMorte" parent="." unique_id=20153537 instance=ExtResource("9_qby77")]
-visible = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1723508972]
 

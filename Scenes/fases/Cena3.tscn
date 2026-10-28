@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://mnbq2g6qrkwx" path="res://Tela_morte/canvas_layer.tscn" id="9_msim6"]
 [ext_resource type="Texture2D" uid="uid://cjga2hhx3kqvi" path="res://Scenes/Imagem fundo.png" id="10_lispb"]
 [ext_resource type="Script" uid="uid://dpcy7g6vpfdur" path="res://Scenes/fases/sub_viewport.gd" id="11_il2ps"]
+[ext_resource type="AudioStream" uid="uid://dn2hx02xu7whv" path="res://Musicas/Ancestral Tide.mp3.mpeg.mp3" id="12_eiwtn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_il2ps"]
 texture = ExtResource("2_msim6")
@@ -534,7 +535,7 @@ shape = SubResource("RectangleShape2D_fn2yj")
 [node name="Area2D" type="Area2D" parent="." unique_id=1829022264]
 script = ExtResource("6_eiwtn")
 item_id = "1"
-nome_item = "espada"
+nome_item = "Espada"
 textura = ExtResource("2_m3mu1")
 desbloqueia_ataque = true
 metadata/_edit_lock_ = true
@@ -593,5 +594,9 @@ zoom = Vector2(0.3, 0.3)
 
 [node name="Line2D" type="Line2D" parent="CanvasLayer/SubViewportContainer" unique_id=992224511]
 points = PackedVector2Array(2, 1, 2, 147, 148, 148, 147, 2, -2, -1)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=748271426]
+stream = ExtResource("12_eiwtn")
+bus = &"Musica"
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
