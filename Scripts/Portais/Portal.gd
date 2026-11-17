@@ -18,4 +18,4 @@ func _on_body_entered(body):
 
 func change_scene():
 	if target_scene:
-		get_tree().change_scene_to_packed(target_scene)
+		Carregador.mudar_cena(target_scene.resource_path)

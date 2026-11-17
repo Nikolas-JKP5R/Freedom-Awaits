@@ -1,0 +1,318 @@
+[gd_scene format=3 uid="uid://cbgycllhvtihi"]
+
+[ext_resource type="Script" uid="uid://x2l8ke8jr664" path="res://Inimigo/inimigo_demônio.gd" id="1_fm5g0"]
+[ext_resource type="Texture2D" uid="uid://ccs0uxvsj2s8d" path="res://Sprits super boss/05_demon_death/demon_death_1.png" id="1_naybn"]
+[ext_resource type="Texture2D" uid="uid://dgffh823q2g33" path="res://Sprits super boss/05_demon_death/demon_death_2.png" id="2_fm5g0"]
+[ext_resource type="Texture2D" uid="uid://fg6un6mmvhgx" path="res://Sprits super boss/05_demon_death/demon_death_3.png" id="3_65w5c"]
+[ext_resource type="Texture2D" uid="uid://d2umbn1sbsqoy" path="res://Sprits super boss/05_demon_death/demon_death_4.png" id="4_a8l4m"]
+[ext_resource type="Texture2D" uid="uid://gf4wsb0ipfa3" path="res://Sprits super boss/05_demon_death/demon_death_5.png" id="5_gdh1m"]
+[ext_resource type="Texture2D" uid="uid://drlb8guo5cmvb" path="res://Sprits super boss/05_demon_death/demon_death_6.png" id="6_twi55"]
+[ext_resource type="Texture2D" uid="uid://qgnmbfhd44t2" path="res://Sprits super boss/05_demon_death/demon_death_7.png" id="7_117wd"]
+[ext_resource type="Texture2D" uid="uid://daaxfxjxdvytv" path="res://Sprits super boss/05_demon_death/demon_death_8.png" id="8_e13k4"]
+[ext_resource type="Texture2D" uid="uid://be2uxv5vuwycr" path="res://Sprits super boss/05_demon_death/demon_death_9.png" id="9_kmju8"]
+[ext_resource type="Texture2D" uid="uid://ci4dtthsufyq2" path="res://Sprits super boss/05_demon_death/demon_death_10.png" id="10_s5170"]
+[ext_resource type="Texture2D" uid="uid://b8ntuvjrwuatq" path="res://Sprits super boss/05_demon_death/demon_death_11.png" id="11_vsuk6"]
+[ext_resource type="Texture2D" uid="uid://yw8wm3lmj45a" path="res://Sprits super boss/05_demon_death/demon_death_12.png" id="12_uxf4s"]
+[ext_resource type="Texture2D" uid="uid://cv1v0g3bpnjfy" path="res://Sprits super boss/05_demon_death/demon_death_13.png" id="13_xv8wc"]
+[ext_resource type="Texture2D" uid="uid://bi5sa7iurea13" path="res://Sprits super boss/05_demon_death/demon_death_14.png" id="14_jesmh"]
+[ext_resource type="Texture2D" uid="uid://cd57ud5a5tt8y" path="res://Sprits super boss/05_demon_death/demon_death_15.png" id="15_5rj16"]
+[ext_resource type="Texture2D" uid="uid://bpuon28vqc0fa" path="res://Sprits super boss/05_demon_death/demon_death_16.png" id="16_j2xvg"]
+[ext_resource type="Texture2D" uid="uid://d17a182eifke6" path="res://Sprits super boss/05_demon_death/demon_death_17.png" id="17_jen6b"]
+[ext_resource type="Texture2D" uid="uid://cdngf68busr4l" path="res://Sprits super boss/05_demon_death/demon_death_18.png" id="18_wvjyo"]
+[ext_resource type="Texture2D" uid="uid://cvg58djdef2ay" path="res://Sprits super boss/05_demon_death/demon_death_19.png" id="19_07t6c"]
+[ext_resource type="Texture2D" uid="uid://cecf1fgebnv8v" path="res://Sprits super boss/05_demon_death/demon_death_20.png" id="20_fue35"]
+[ext_resource type="Texture2D" uid="uid://cxj7osks1i4ci" path="res://Sprits super boss/05_demon_death/demon_death_21.png" id="21_plmqr"]
+[ext_resource type="Texture2D" uid="uid://r1dcif636s28" path="res://Sprits super boss/05_demon_death/demon_death_22.png" id="22_76big"]
+[ext_resource type="Texture2D" uid="uid://didjplqukkp26" path="res://Sprits super boss/03_demon_cleave/demon_cleave_1.png" id="23_ihfp1"]
+[ext_resource type="Texture2D" uid="uid://d3gounonvkkc" path="res://Sprits super boss/03_demon_cleave/demon_cleave_2.png" id="24_ldvoe"]
+[ext_resource type="Texture2D" uid="uid://bhadlcg26bkx6" path="res://Sprits super boss/03_demon_cleave/demon_cleave_3.png" id="25_dyyjj"]
+[ext_resource type="Texture2D" uid="uid://b83hoklqymquw" path="res://Sprits super boss/03_demon_cleave/demon_cleave_4.png" id="26_konil"]
+[ext_resource type="Texture2D" uid="uid://bli7n1ax6bbcd" path="res://Sprits super boss/03_demon_cleave/demon_cleave_5.png" id="27_crcgj"]
+[ext_resource type="Texture2D" uid="uid://d21cp5jvmgc11" path="res://Sprits super boss/03_demon_cleave/demon_cleave_6.png" id="28_cwtsr"]
+[ext_resource type="Texture2D" uid="uid://dv616l8g61fmy" path="res://Sprits super boss/03_demon_cleave/demon_cleave_7.png" id="29_pwvii"]
+[ext_resource type="Texture2D" uid="uid://dxk2kfm0148j6" path="res://Sprits super boss/03_demon_cleave/demon_cleave_8.png" id="30_dis0k"]
+[ext_resource type="Texture2D" uid="uid://cq51oe3gfc5sq" path="res://Sprits super boss/03_demon_cleave/demon_cleave_9.png" id="31_4rhvm"]
+[ext_resource type="Texture2D" uid="uid://c6ueelgowjjdd" path="res://Sprits super boss/03_demon_cleave/demon_cleave_10.png" id="32_rrhsy"]
+[ext_resource type="Texture2D" uid="uid://bjpb1mn7c03x1" path="res://Sprits super boss/03_demon_cleave/demon_cleave_11.png" id="33_uhulh"]
+[ext_resource type="Texture2D" uid="uid://b1iv82je2815q" path="res://Sprits super boss/03_demon_cleave/demon_cleave_12.png" id="34_xnht2"]
+[ext_resource type="Texture2D" uid="uid://t7y8tmncxs8u" path="res://Sprits super boss/03_demon_cleave/demon_cleave_13.png" id="35_vr3uj"]
+[ext_resource type="Texture2D" uid="uid://ctleo1p8gxpo7" path="res://Sprits super boss/03_demon_cleave/demon_cleave_14.png" id="36_rkf8n"]
+[ext_resource type="Texture2D" uid="uid://b8ui2pje4a36k" path="res://Sprits super boss/03_demon_cleave/demon_cleave_15.png" id="37_gfsgl"]
+[ext_resource type="Texture2D" uid="uid://bmfe6c3axg1mi" path="res://Sprits super boss/04_demon_take_hit/demon_take_hit_1.png" id="38_7fx30"]
+[ext_resource type="Texture2D" uid="uid://dfttfwmaefx7b" path="res://Sprits super boss/04_demon_take_hit/demon_take_hit_2.png" id="39_hgf6x"]
+[ext_resource type="Texture2D" uid="uid://bop3r4xyf7awb" path="res://Sprits super boss/04_demon_take_hit/demon_take_hit_3.png" id="40_st4xw"]
+[ext_resource type="Texture2D" uid="uid://bhmw4tmda2qvx" path="res://Sprits super boss/04_demon_take_hit/demon_take_hit_4.png" id="41_c8mc8"]
+[ext_resource type="Texture2D" uid="uid://cbh3cwm67wjxt" path="res://Sprits super boss/04_demon_take_hit/demon_take_hit_5.png" id="42_sqed8"]
+[ext_resource type="Texture2D" uid="uid://b06sqdfubht0x" path="res://Sprits super boss/01_demon_idle/demon_idle_1.png" id="43_jwamo"]
+[ext_resource type="Texture2D" uid="uid://cghbje5mht8wn" path="res://Sprits super boss/01_demon_idle/demon_idle_2.png" id="44_m4jls"]
+[ext_resource type="Texture2D" uid="uid://bhs7obxsijgwv" path="res://Sprits super boss/01_demon_idle/demon_idle_3.png" id="45_cd0ah"]
+[ext_resource type="Texture2D" uid="uid://csamj3dugdy52" path="res://Sprits super boss/01_demon_idle/demon_idle_4.png" id="46_a0bf8"]
+[ext_resource type="Texture2D" uid="uid://gfrxd1qimy7m" path="res://Sprits super boss/01_demon_idle/demon_idle_5.png" id="47_p6r3a"]
+[ext_resource type="Texture2D" uid="uid://bbn4x0758u35p" path="res://Sprits super boss/01_demon_idle/demon_idle_6.png" id="48_jsi2l"]
+[ext_resource type="Texture2D" uid="uid://rq46mq5rgsbx" path="res://Sprits super boss/02_demon_walk/demon_walk_1.png" id="49_ahj0i"]
+[ext_resource type="Texture2D" uid="uid://jfm0p0am24y8" path="res://Sprits super boss/02_demon_walk/demon_walk_2.png" id="50_rherd"]
+[ext_resource type="Texture2D" uid="uid://bcesyf5qa4wan" path="res://Sprits super boss/02_demon_walk/demon_walk_3.png" id="51_wcapc"]
+[ext_resource type="Texture2D" uid="uid://c1oc37ebgofpr" path="res://Sprits super boss/02_demon_walk/demon_walk_4.png" id="52_crmsl"]
+[ext_resource type="Texture2D" uid="uid://h4ylat5282q8" path="res://Sprits super boss/02_demon_walk/demon_walk_5.png" id="53_d34gd"]
+[ext_resource type="Texture2D" uid="uid://cxwmk25n8kehc" path="res://Sprits super boss/02_demon_walk/demon_walk_6.png" id="54_k3pjw"]
+[ext_resource type="Texture2D" uid="uid://b5vkagl6lil8" path="res://Sprits super boss/02_demon_walk/demon_walk_7.png" id="55_6yobi"]
+[ext_resource type="Texture2D" uid="uid://d3ddvh657w2cw" path="res://Sprits super boss/02_demon_walk/demon_walk_8.png" id="56_6mug2"]
+[ext_resource type="Texture2D" uid="uid://6kmnri8rvfw1" path="res://Sprits super boss/02_demon_walk/demon_walk_9.png" id="57_2hska"]
+[ext_resource type="Texture2D" uid="uid://cm45eqr2cd2w" path="res://Sprits super boss/02_demon_walk/demon_walk_10.png" id="58_0hxfg"]
+[ext_resource type="Texture2D" uid="uid://dyixuxbuciptx" path="res://Sprits super boss/02_demon_walk/demon_walk_11.png" id="59_26snu"]
+[ext_resource type="Texture2D" uid="uid://dy75jlyxgbxlg" path="res://Sprits super boss/02_demon_walk/demon_walk_12.png" id="60_8wjix"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("23_ihfp1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_ldvoe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_dyyjj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_konil")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_crcgj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_cwtsr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_pwvii")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_dis0k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_4rhvm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_rrhsy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_uhulh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_xnht2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_vr3uj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_rkf8n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_gfsgl")
+}],
+"loop": 0,
+"name": &"cleave",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_naybn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_fm5g0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_65w5c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_a8l4m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_gdh1m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_twi55")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_117wd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_e13k4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_kmju8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_s5170")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_vsuk6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_uxf4s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_xv8wc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_jesmh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_5rj16")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_j2xvg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_jen6b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_wvjyo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_07t6c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_fue35")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_plmqr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_76big")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("43_jwamo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_m4jls")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_cd0ah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_a0bf8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_p6r3a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_jsi2l")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("49_ahj0i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_rherd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_wcapc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_crmsl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_d34gd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_k3pjw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_6yobi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_6mug2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("57_2hska")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_0hxfg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_26snu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_8wjix")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("38_7fx30")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_hgf6x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_st4xw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_c8mc8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_sqed8")
+}],
+"loop": 0,
+"name": &"take_hit",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(96.375, 138.9375)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fm5g0"]
+radius = 239.97083
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fm5g0"]
+size = Vector2(364.5, 104)
+
+[node name="InimigoDemônio" type="CharacterBody2D" unique_id=851608645 groups=["Inimigo"]]
+script = ExtResource("1_fm5g0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1241044398 groups=["Inimigo"]]
+position = Vector2(132.99998, 161.75003)
+scale = Vector2(1.6249999, 1.6468751)
+sprite_frames = SubResource("SpriteFrames_xrivr")
+animation = &"run"
+
+[node name="RayCastDireita" type="RayCast2D" parent="." unique_id=696634993]
+position = Vector2(107, 289)
+target_position = Vector2(-25, 30)
+
+[node name="RayCastEsquerda" type="RayCast2D" parent="." unique_id=1901557692]
+position = Vector2(183, 286)
+target_position = Vector2(25, 30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=806944979]
+position = Vector2(133.1875, 217.46875)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="AreaDeteccao" type="Area2D" parent="." unique_id=1306529909]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaDeteccao" unique_id=845839270]
+position = Vector2(138, 219)
+shape = SubResource("CircleShape2D_fm5g0")
+
+[node name="AreaAtaque" type="Area2D" parent="." unique_id=86139644]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaAtaque" unique_id=178723967]
+position = Vector2(137.75, 250)
+shape = SubResource("RectangleShape2D_fm5g0")
+debug_color = Color(0.9674513, 0, 0.47719443, 0.41960785)
+
+[node name="TimerAtaque" type="Timer" parent="." unique_id=1886184051]
+
+[node name="InimigoDemônio" type="Node2D" parent="." unique_id=1702445720]

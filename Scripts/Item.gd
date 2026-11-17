@@ -54,6 +54,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 	var textos: Array[String] = [
 		"Você encontrou a espada!",
-		"Agora você pode atacar. Pressione o x/quadrado/botão esquerdo."
+		"Agora você pode atacar! Use J (ou clique esquerdo / Y △ no controle).",
+		"Veja todos os comandos em Pausa (ESC) > Controles."
 	]
 	DialogManager.start_dialog(textos, func(): queue_free())

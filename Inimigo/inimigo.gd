@@ -1,10 +1,10 @@
 extends CharacterBody2D
 
-@export var velocidade: float = 80.0
-@export var vida_maxima: int = 3
+@export var velocidade: float = 110.0
+@export var vida_maxima: int = 6
 @export var dano: int = 1
 @export var gravidade: float = 900.0
-@export var cooldown_ataque: float = 1.0
+@export var cooldown_ataque: float = 0.8
 @export var duracao_ataque: float = 0.5
 
 var vida: int
@@ -23,6 +23,7 @@ var direcao: int = 1
 # TRAVA POR ITEM
 # =========================
 var travado: bool = false
+var comp: ComponenteInimigo
 
 
 @onready var animated_sprite = $AnimatedSprite2D
@@ -38,6 +39,11 @@ var travado: bool = false
 
 func _ready():
 	vida = vida_maxima
+	comp = ComponenteInimigo.criar(self, $AnimatedSprite2D, vida_maxima)
+	comp.position = $CollisionShape2D.position
+	comp.altura_barra = 34.0
+	comp.largura_barra = 30.0
+	comp.tom_som = 1.3
 
 	# Conecta os sinais das áreas
 	area_deteccao.body_entered.connect(_on_area_deteccao_body_entered)
@@ -51,8 +57,7 @@ func _ready():
 	# Timer do cooldown
 	timer_ataque.one_shot = true
 
-	if timer_ataque.wait_time <= 0:
-		timer_ataque.wait_time = cooldown_ataque
+	timer_ataque.wait_time = cooldown_ataque
 
 	animated_sprite.play("idle")
 
@@ -272,9 +277,7 @@ func atacar():
 
 			if player.has_method("levar_dano"):
 
-				print("INIMIGO DEU ", dano, " DE DANO NO PLAYER!")
-
-				player.levar_dano(dano)
+				player.levar_dano(dano, global_position.x)
 
 			else:
 
@@ -345,12 +348,16 @@ func levar_dano(quantidade: int):
 
 	vida -= quantidade
 	vida = max(vida, 0)
-
-	print("INIMIGO RECEBEU ", quantidade, " DE DANO!")
-	print("VIDA DO INIMIGO: ", vida, "/", vida_maxima)
+	comp.levou_dano(vida)
 
 	if vida <= 0:
 		morrer()
+		return
+
+	# Apanhou: vai atrás do player mesmo se não tinha visto
+	if player == null:
+		player = get_tree().get_first_node_in_group("Player")
+		comp.combate(true)
 
 
 # =========================================================
@@ -363,8 +370,7 @@ func morrer():
 		return
 
 	morto = true
-
-	print("INIMIGO MORREU!")
+	comp.morreu()
 
 	velocity = Vector2.ZERO
 
@@ -374,8 +380,13 @@ func morrer():
 	area_deteccao.set_deferred("monitoring", false)
 	area_ataque.set_deferred("monitoring", false)
 
-	# Remove o inimigo
-	queue_free()
+	# Some piscando e depois é removido
+	colisao_corpo.set_deferred("disabled", true)
+	animated_sprite.stop()
+	var t := create_tween()
+	t.tween_property(animated_sprite, "scale:y", animated_sprite.scale.y * 0.1, 0.25)
+	t.parallel().tween_property(self, "modulate:a", 0.0, 0.25)
+	t.tween_callback(queue_free)
 
 
 # =========================================================
@@ -387,8 +398,7 @@ func _on_area_deteccao_body_entered(body):
 	if body.is_in_group("Player"):
 
 		player = body
-
-		print("PLAYER DETECTADO!")
+		comp.combate(true)
 
 
 func _on_area_deteccao_body_exited(body):
@@ -400,8 +410,7 @@ func _on_area_deteccao_body_exited(body):
 		if not jogador_no_alcance_ataque:
 
 			player = null
-
-		print("PLAYER SAIU DA ÁREA DE DETECÇÃO")
+			comp.combate(false)
 
 
 func liberar():

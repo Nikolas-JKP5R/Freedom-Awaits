@@ -23,4 +23,5 @@ func _process(delta):
 
 	# Quando sair da tela, muda para a próxima cena
 	if position.x >= 1200:
-		get_tree().change_scene_to_file(next_scene)
+		running = false
+		Carregador.mudar_cena(next_scene)

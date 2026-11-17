@@ -41,4 +41,4 @@ func _on_body_entered(body):
 		GameManager.itens_coletados[item_id] = true
 		GameManager.adicionar_ao_inventario(nome_item, textura_item)
 		print("Chave coletada!")
-		get_tree().change_scene_to_file(proxima_cena)
+		Carregador.mudar_cena(proxima_cena)

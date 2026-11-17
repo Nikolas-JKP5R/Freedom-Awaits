@@ -16,6 +16,9 @@ var pos_x: float
 var fundo: ColorRect
 
 func _ready() -> void:
+	# Zerou o jogo: para o cronômetro
+	GameManager.zerar_jogo()
+	duracao_segundos = maxf(duracao_segundos, 45.0)   # tem mais texto (epílogo + créditos)
 	criar_fundo_preto()
 	configurar_texto()
 
@@ -36,17 +39,19 @@ func configurar_texto() -> void:
 	texto.fit_content = true
 	texto.bbcode_enabled = true
 
-	var fonte_pixelada = load(caminho_fonte_pixelada)
+	# Fonte opcional: só usa se o arquivo existir
+	var fonte_pixelada = null
+	if caminho_fonte_pixelada != "" and ResourceLoader.exists(caminho_fonte_pixelada):
+		fonte_pixelada = load(caminho_fonte_pixelada)
 	if fonte_pixelada:
 		texto.add_theme_font_override("normal_font", fonte_pixelada)
 		texto.add_theme_font_override("bold_font", fonte_pixelada)
-		texto.add_theme_font_size_override("normal_font_size", tamanho_fonte)
-	else:
-		push_warning("Fonte pixelada não encontrada em: " + caminho_fonte_pixelada)
+	texto.add_theme_font_size_override("normal_font_size", tamanho_fonte)
 
 	texto.add_theme_color_override("default_color", Color.WHITE)
 
-	texto.text = "[center]" + """[font_size=48][b]CRÉDITOS[/b][/font_size]
+	var resultado := "[color=#ffd75a]Seu tempo: %s    Mortes: %d[/color]" % [GameManager.tempo_formatado(), GameManager.mortes]
+	texto.text = "[center]" + Historia.EPILOGO + "\n\n" + resultado + "\n\n\n" + """[font_size=48][b]CRÉDITOS[/b][/font_size]
 
 [b]Criadores:[/b]
 
@@ -85,6 +90,11 @@ Muito obrigado por ter jogado nosso jogo
 	texto.position = Vector2(pos_x, posicao_y_inicio)
 	texto.modulate = Color(1, 1, 1, 1)
 
+	# Rola até o fim do texto (a altura real só existe depois de um quadro)
+	await get_tree().process_frame
+	var altura := maxf(texto.get_content_height(), texto.size.y)
+	posicao_y_fim = minf(posicao_y_fim, -altura + 200.0)
+
 func _process(delta: float) -> void:
 	tempo_passado += delta
 	var t: float = clamp(tempo_passado / duracao_segundos, 0.0, 1.0)
@@ -104,4 +114,4 @@ func _input(event: InputEvent) -> void:
 		ir_para_proxima_cena()
 
 func ir_para_proxima_cena() -> void:
-	get_tree().change_scene_to_file(proxima_cena)
+	Carregador.mudar_cena(proxima_cena)

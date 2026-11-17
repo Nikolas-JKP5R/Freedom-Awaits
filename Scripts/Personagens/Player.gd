@@ -46,7 +46,7 @@ const ACAO_ATAQUE := "atacar"
 @export var recuo_forca_y: float = -150.0
 @export var recuo_duracao: float = 0.2
 @export var recuo_atrito: float = 600.0
-@export var tempo_invulneravel: float = 0.5           # 0 = desliga
+@export var tempo_invulneravel: float = 0.4          # 0 = desliga
 
 var current_state: State = State.IDLE
 var pode_atacar: bool = false
@@ -63,11 +63,30 @@ var _invulneravel: float = 0.0
 var _ataque_id: int = 0
 var _pulo_cortavel: bool = false   # só o pulo normal pode ser cortado ao soltar o botão
 
+@export_group("Sons")
+@export var som_pulo: AudioStream = preload("res://Sons/sfx_pulo.wav")
+@export var som_pulo_duplo: AudioStream = preload("res://Sons/sfx_pulo_duplo.wav")
+@export var sons_passo: Array[AudioStream] = [
+	preload("res://Sons/sfx_passo.wav"),
+	preload("res://Sons/sfx_passo2.wav"),
+]
+@export var frames_passo: Array[int] = [1, 6]   # quadros da animação "walk" em que o pé toca o chão
+@export_range(-40.0, 10.0) var volume_passo_db: float = -8.0
+
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var inventario = $Inventário
 
+var _som_pulo: AudioStreamPlayer
+var _som_passo: AudioStreamPlayer
+var _passo_idx: int = 0
+
 
 func _ready():
+	_criar_sons()
+	# Conta um pedaço da história ao entrar em cada fase
+	var cena := get_tree().current_scene
+	if cena and cena.scene_file_path != "":
+		Historia.ao_entrar_na_fase(cena.scene_file_path)
 	$Hitbox.monitoring = false
 	pode_pulo_duplo = GameManager.pode_pulo_duplo
 	pode_atacar = GameManager.pode_atacar
@@ -86,8 +105,6 @@ func _physics_process(delta):
 	pode_pulo_duplo = GameManager.pode_pulo_duplo
 
 	var direcao := Input.get_axis(ACAO_ESQUERDA, ACAO_DIREITA)
-	if inventario.visible:
-		direcao = 0.0   # inventário aberto: o player fica parado
 	var eixo_y := Input.get_axis(ACAO_SUBIR, ACAO_DESCER)   # -1 sobe, +1 desce
 
 	_atualizar_timers(delta)
@@ -304,6 +321,8 @@ func _tentar_pular() -> bool:
 
 
 func _executar_pulo(forca: float, cortavel: bool) -> void:
+	# cortavel = pulo normal; não cortável = pulo duplo
+	_tocar_som(_som_pulo, som_pulo if cortavel else som_pulo_duplo, randf_range(0.95, 1.05))
 	velocity.y = forca
 	_pulo_cortavel = cortavel
 	_coyote = 0.0
@@ -318,6 +337,44 @@ func _pousar(direcao: float) -> void:
 		_mudar_estado(State.RUN)
 	else:
 		_mudar_estado(State.IDLE)
+
+
+# ---------------------------------------------------------------
+# Sons
+# ---------------------------------------------------------------
+
+func _criar_sons() -> void:
+	_som_pulo = AudioStreamPlayer.new()
+	_som_pulo.bus = &"SFX"
+	_som_pulo.volume_db = -4.0
+	add_child(_som_pulo)
+
+	_som_passo = AudioStreamPlayer.new()
+	_som_passo.bus = &"SFX"
+	_som_passo.volume_db = volume_passo_db
+	add_child(_som_passo)
+
+	sprite.frame_changed.connect(_ao_mudar_quadro)
+
+
+func _tocar_som(player_audio: AudioStreamPlayer, stream: AudioStream, tom: float = 1.0) -> void:
+	if stream == null:
+		return
+	player_audio.stream = stream
+	player_audio.pitch_scale = tom
+	player_audio.play()
+
+
+func _ao_mudar_quadro() -> void:
+	# Passos sincronizados com a animação de andar
+	if sons_passo.is_empty():
+		return
+	if sprite.animation != &"walk" or not is_on_floor():
+		return
+	if not sprite.frame in frames_passo:
+		return
+	_passo_idx = (_passo_idx + 1) % sons_passo.size()
+	_tocar_som(_som_passo, sons_passo[_passo_idx], randf_range(0.9, 1.1))
 
 
 # ---------------------------------------------------------------
@@ -349,8 +406,6 @@ func _pos_movimento(eixo_y: float) -> void:
 # ---------------------------------------------------------------
 
 func tentar_atacar() -> bool:
-	if inventario.visible:   # sem ataque com o inventário aberto
-		return false
 	if not pode_atacar or atacando:
 		return false
 	if not is_on_floor():   # sem ataque no ar

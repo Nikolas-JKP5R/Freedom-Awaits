@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Inimigo/Lutador.gd" id="1_lutador"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_corpo"]
+radius = 8.0
+height = 38.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_golpe"]
+size = Vector2(30, 30)
+
+[node name="Lutador" type="CharacterBody2D" groups=["Inimigo"]]
+floor_snap_length = 4.0
+script = ExtResource("1_lutador")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -19)
+shape = SubResource("CapsuleShape2D_corpo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -25)
+
+[node name="AreaGolpe" type="Area2D" parent="."]
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaGolpe"]
+position = Vector2(14, -20)
+shape = SubResource("RectangleShape2D_golpe")
+
+[node name="RayChao" type="RayCast2D" parent="."]
+position = Vector2(14, -4)
+target_position = Vector2(0, 26)

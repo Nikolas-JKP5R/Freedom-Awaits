@@ -1,3 +1,8 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Jogo exportado (arquivos grandes demais para o GitHub - envie pelo Releases ou itch.io)
+/Builds/
+*.exe
+*.pck
