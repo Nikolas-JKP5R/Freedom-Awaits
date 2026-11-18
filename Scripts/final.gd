@@ -47,6 +47,8 @@ func configurar_texto() -> void:
 		texto.add_theme_font_override("normal_font", fonte_pixelada)
 		texto.add_theme_font_override("bold_font", fonte_pixelada)
 	texto.add_theme_font_size_override("normal_font_size", tamanho_fonte)
+	texto.add_theme_font_size_override("bold_font_size", tamanho_fonte)
+	texto.add_theme_font_size_override("italics_font_size", tamanho_fonte)
 
 	texto.add_theme_color_override("default_color", Color.WHITE)
 
@@ -82,7 +84,7 @@ CVSOTN: https://www.spriters-resource.com/playstation/cvsotn/asset/69224/
 CVSOTN: https://www.spriters-resource.com/playstation/cvsotn/asset/69226/
 CHIERIT: https://chierit.itch.io/boss-demon-slime
 
-Muito obrigado por ter jogado nosso jogo
+Muito obrigado por jogar Freedom Awaits!
 
 [font_size=64][b]FIM[/b][/font_size]""" + "[/center]"
 

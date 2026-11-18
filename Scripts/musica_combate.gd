@@ -55,11 +55,14 @@ static func _atualizar(arvore: SceneTree) -> void:
 			melhor_vol = v[2]
 
 	# O player de áudio vive dentro da cena atual (some quando a cena troca)
-	if not is_instance_valid(_player) or not _player.is_inside_tree():
+	if not is_instance_valid(_player) or (not _player.is_inside_tree() and _player.get_parent() == null):
+		if arvore.current_scene == null:
+			return   # trocando de cena: tenta de novo quando a próxima entrar
 		_player = AudioStreamPlayer.new()
 		_player.bus = &"Musica"
 		_player.process_mode = Node.PROCESS_MODE_ALWAYS
-		arvore.current_scene.add_child(_player)
+		# deferred: a cena pode estar montando os filhos neste momento
+		arvore.current_scene.add_child.call_deferred(_player)
 		_tocando = null
 
 	_player.volume_db = VOLUME_BASE + melhor_vol
@@ -69,4 +72,10 @@ static func _atualizar(arvore: SceneTree) -> void:
 		if melhor is AudioStreamMP3 or melhor is AudioStreamOggVorbis:
 			melhor.loop = true
 		_player.stream = melhor
-		_player.play()
+		if _player.is_inside_tree():
+			_player.play()
+		else:
+			var p := _player
+			(func():
+				if is_instance_valid(p) and p.is_inside_tree():
+					p.play()).call_deferred()

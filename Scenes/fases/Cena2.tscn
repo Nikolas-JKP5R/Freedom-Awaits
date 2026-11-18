@@ -30503,7 +30503,7 @@ scale = Vector2(0.14808923, 0.12921342)
 
 [node name="Area2D" type="Area2D" parent="StaticBody2D" unique_id=424132862]
 script = ExtResource("16_dgwsr")
-dialog_texts = Array[String](["utilize ⬆️ para subir cipós"])
+dialog_texts = Array[String](["Os cipós podem ser escalados: segure W ou ↑ para subir e S ou ↓ para descer."])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D/Area2D" unique_id=1202756644]
 position = Vector2(-10, 9.5)
@@ -30537,7 +30537,7 @@ position = Vector2(-639, -395)
 [node name="Area2D23" type="Area2D" parent="." unique_id=362171403]
 position = Vector2(-558, -388)
 script = ExtResource("16_dgwsr")
-dialog_texts = Array[String](["utilize ⬆️ para subir cipós", "Entre no portal para pegar o pulo duplo", "Entre na boca do leão para pegar espada"])
+dialog_texts = Array[String](["Os cipós podem ser escalados: segure W ou ↑ para subir.", "Um portal misterioso guarda o Super Pulo. Com ele, você alcança lugares mais altos.", "Dizem que uma espada está escondida no Templo Antigo... e a entrada é pela boca do leão."])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D23" unique_id=564720113]
 position = Vector2(-10, 9.5)
@@ -30546,7 +30546,7 @@ shape = SubResource("RectangleShape2D_xvf33")
 [node name="Area2D26" type="Area2D" parent="." unique_id=576773813]
 position = Vector2(-558, -388)
 script = ExtResource("16_dgwsr")
-dialog_texts = Array[String](["utilize ⬆/w  para subir cipós", "Entre no portal para pegar o pulo duplo", "Entre na boca do leão para pegar espada"])
+dialog_texts = Array[String](["Os cipós podem ser escalados: segure W ou ↑ para subir.", "Um portal misterioso guarda o Super Pulo. Com ele, você alcança lugares mais altos.", "Dizem que uma espada está escondida no Templo Antigo... e a entrada é pela boca do leão."])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D26" unique_id=1087659432]
 position = Vector2(-10, 9.5)
@@ -30619,8 +30619,8 @@ shape = SubResource("RectangleShape2D_svhir")
 [node name="Area2D25" type="Area2D" parent="." unique_id=1423054524]
 position = Vector2(-2423, -1683)
 script = ExtResource("19_3k2md")
-dialog_texts = Array[String](["Você precisa de uma chave!"])
-dialog_texts_com_item = Array[String](["Você usou a chave para abrir!"])
+dialog_texts = Array[String](["A porta está trancada.", "Dizem que o senhor do castelo guarda a chave... Só derrotando-o você poderá passar."])
+dialog_texts_com_item = Array[String](["Você usa a chave do castelo e a porta se abre.", "Do outro lado, a liberdade espera."])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D25" unique_id=570115837]
 position = Vector2(-11, -108.5)

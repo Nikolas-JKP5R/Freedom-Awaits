@@ -44,31 +44,35 @@ func configurar_texto() -> void:
 		texto.add_theme_font_override("normal_font", fonte_pixelada)
 		texto.add_theme_font_override("bold_font", fonte_pixelada)
 	texto.add_theme_font_size_override("normal_font_size", tamanho_fonte)
+	texto.add_theme_font_size_override("bold_font_size", tamanho_fonte)
+	texto.add_theme_font_size_override("italics_font_size", tamanho_fonte)
 
 	texto.add_theme_color_override("default_color", Color.WHITE)
 
 	texto.text = "[center]" + """[font_size=48][b]INTRODUÇÃO[/b][/font_size]
 
-Nas sombras da colônia de Saint-Domingue, onde o sofrimento ecoava entre plantações e correntes, um levante começou a tomar forma. A Revolução Haitiana surgia como um grito de liberdade contra anos de opressão e injustiça.
+[color=#ffd75a]Saint-Domingue, 1791[/color]
+
+Nas sombras da colônia mais rica do Caribe, o sofrimento ecoava entre as plantações e o som das correntes. Foi ali que um levante começou a tomar forma: a Revolução Haitiana, um grito de liberdade contra séculos de opressão e injustiça.
 
 Entre aqueles que se recusaram a aceitar o destino imposto, estava Kervens.
 
-Filho da terra e forjado pela dor, Kervens não era apenas mais um homem — ele era parte da chama que crescia. Cada passo seu carregava o peso de um povo inteiro, cada decisão moldava o futuro de uma nação ainda por nascer.
+Filho daquela terra e forjado pela dor, Kervens não era apenas mais um homem — era parte da chama que crescia. Cada passo seu carregava o peso de um povo inteiro, e cada escolha ajudava a moldar o futuro de uma nação que ainda estava por nascer.
 
 Agora, o chamado é inevitável.
 
-Os inimigos se erguem, tentando esmagar a revolta antes que ela floresça. Mas a liberdade não recua.
+Os inimigos se erguem para esmagar a revolta antes que ela floresça. Mas a liberdade não recua.
 
-Kervens deve se preparar.
+Kervens precisa se preparar.
 
-Pegue suas armas.
-Erga-se contra aqueles que tentam te silenciar.
-Lute não apenas por si mesmo… mas por todos.
+Encontre sua arma.
+Erga-se contra aqueles que tentam silenciar o seu povo.
+Lute não apenas por você... mas por todos.
 
 A revolução começou — e você faz parte dela.
-APERTE ESPAÇO PARA COMEÇAR 
 
-[font_size=64][b]FIM[/b][/font_size]""" + "[/center]"
+
+[color=#ffd75a]Aperte ESPAÇO para começar[/color]""" + "[/center]"
 
 	pos_x = (1152.0 - largura_caixa) / 2.0
 	texto.position = Vector2(pos_x, posicao_y_inicio)

@@ -473,6 +473,8 @@ func _ready():
 	
 	target_scene = load(\"res://Scenes/fases/Cena2.tscn\")
 	target_spawn_id = \"esquerda\"
+	# Luz dourada saindo do buraco (portal de volta)
+	criar_efeito(COR_DOURADA, Vector2(48, 13), Vector2(2, 0), \"faixa\")
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4jid5"]

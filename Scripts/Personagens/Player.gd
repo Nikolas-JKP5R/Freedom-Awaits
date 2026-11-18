@@ -83,6 +83,7 @@ var _passo_idx: int = 0
 
 func _ready():
 	_criar_sons()
+	_ignorar_inimigos.call_deferred()
 	# Conta um pedaço da história ao entrar em cada fase
 	var cena := get_tree().current_scene
 	if cena and cena.scene_file_path != "":
@@ -337,6 +338,18 @@ func _pousar(direcao: float) -> void:
 		_mudar_estado(State.RUN)
 	else:
 		_mudar_estado(State.IDLE)
+
+
+# ---------------------------------------------------------------
+# Inimigos: o player passa através deles (não dá para subir em cima)
+# Os golpes continuam funcionando, porque usam áreas de acerto separadas.
+# ---------------------------------------------------------------
+
+func _ignorar_inimigos() -> void:
+	for inimigo in get_tree().get_nodes_in_group("Inimigo"):
+		if inimigo is PhysicsBody2D and inimigo != self:
+			add_collision_exception_with(inimigo)
+			inimigo.add_collision_exception_with(self)
 
 
 # ---------------------------------------------------------------

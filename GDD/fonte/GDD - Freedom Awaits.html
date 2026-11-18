@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Freedom Awaits — Game Design Document</title>
+<style>
+  :root {
+    --vinho: #6e1423;
+    --vinho-escuro: #4a0d17;
+    --dourado: #b8893f;
+    --dourado-claro: #e6c88f;
+    --creme: #f8f1e7;
+    --creme-escuro: #efe3d0;
+    --texto: #2b2522;
+    --suave: #6b625c;
+    --linha: #dcc9ad;
+  }
+  @page {
+    size: A4;
+    margin: 18mm 17mm 20mm 17mm;
+    @top-right { content: "FREEDOM AWAITS — GDD v2.0"; font: 8pt "Segoe UI", sans-serif; color: #9c8f84; letter-spacing: .08em; }
+    @bottom-center { content: "— " counter(page) " —"; font: 9pt Georgia, serif; color: #9c8f84; }
+  }
+  @page capa { margin: 0; @top-right { content: none; } @bottom-center { content: none; } }
+
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font: 10.2pt/1.55 "Segoe UI", "Calibri", sans-serif; color: var(--texto); }
+
+  h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; color: var(--vinho); margin: 0; }
+  h2.secao {
+    font-size: 21pt; margin: 0 0 10pt; padding-bottom: 5pt;
+    border-bottom: 2.2pt solid var(--dourado); break-after: avoid;
+  }
+  h2.secao .num { color: var(--dourado); margin-right: 8pt; }
+  h3 { font-size: 13pt; font-style: italic; margin: 14pt 0 6pt; break-after: avoid; }
+  h4 { font-size: 11pt; margin: 0 0 4pt; }
+  p { margin: 0 0 7pt; text-align: justify; }
+  .nova-pagina { break-before: page; }
+  .sem-quebra { break-inside: avoid; }
+  strong { color: var(--vinho); }
+  .suave { color: var(--suave); }
+
+  /* ---------- Capa ---------- */
+  .capa { page: capa; height: 297mm; position: relative; overflow: hidden; background: #120a10; color: #fff; }
+  .capa img.fundo { position: absolute; inset: 0; width: 100%; height: 68%; object-fit: cover; object-position: center top; }
+  .capa .degrade { position: absolute; left: 0; right: 0; top: 50%; height: 19%; background: linear-gradient(transparent, #120a10); }
+  .capa .conteudo { position: absolute; left: 0; right: 0; bottom: 0; height: 33%; padding: 0 22mm 20mm; text-align: center; }
+  figure.compacto { width: 78%; margin-left: auto; margin-right: auto; }
+  .capa .selo { display: inline-block; font: 8.5pt "Segoe UI"; letter-spacing: .3em; color: var(--dourado-claro); border: 1pt solid var(--dourado); padding: 3pt 12pt; margin-bottom: 14pt; }
+  .capa h1 { color: #fff; font-size: 44pt; letter-spacing: .04em; }
+  .capa h1 span { color: #c8323f; }
+  .capa .linha { width: 70%; height: 2pt; background: var(--dourado); margin: 12pt auto; }
+  .capa .sub { font: italic 16pt Georgia, serif; color: var(--dourado-claro); }
+  .capa .sub2 { font-size: 10.5pt; color: #d9cfc5; margin-top: 4pt; }
+  .capa .equipe { margin-top: 26pt; font-size: 10.5pt; color: #fff; }
+  .capa .meta { margin-top: 18pt; font-size: 8.5pt; color: #a99b90; letter-spacing: .06em; }
+
+  /* ---------- Sumário ---------- */
+  .sumario { columns: 2; column-gap: 16mm; margin-top: 8pt; }
+  .sumario div { display: flex; gap: 6pt; padding: 3.2pt 0; border-bottom: .6pt dotted var(--linha); break-inside: avoid; font-size: 10pt; }
+  .sumario .n { color: var(--dourado); font-family: Georgia, serif; font-weight: bold; min-width: 18pt; }
+
+  /* ---------- Caixas e tabelas ---------- */
+  .destaque { background: var(--creme); border-left: 3.5pt solid var(--vinho); padding: 9pt 12pt; margin: 8pt 0 10pt; break-inside: avoid; }
+  .destaque p:last-child { margin-bottom: 0; }
+  .citacao { font: italic 11.5pt/1.5 Georgia, serif; color: var(--vinho-escuro); background: var(--creme); border-left: 3.5pt solid var(--dourado); padding: 10pt 14pt; margin: 10pt 0; break-inside: avoid; }
+  .citacao small { display: block; margin-top: 4pt; font: 9pt "Segoe UI"; color: var(--suave); font-style: normal; }
+
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9.3pt; break-inside: auto; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th { background: var(--vinho); color: #fff; text-align: left; padding: 5pt 7pt; font-weight: 600; }
+  td { padding: 4.5pt 7pt; border-bottom: .7pt solid var(--linha); vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #fbf6ee; }
+  td:first-child { font-weight: 600; color: var(--vinho-escuro); }
+  table.ficha td:first-child { width: 32%; }
+
+  .grade-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt; margin: 6pt 0 10pt; }
+  .grade-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin: 6pt 0 10pt; }
+  .cartao { background: var(--creme); border: .8pt solid var(--dourado); padding: 8pt 10pt; break-inside: avoid; }
+  .cartao ul { margin: 2pt 0 0; padding-left: 13pt; }
+  .cartao li { margin: 1.5pt 0; }
+  .pilar { text-align: center; }
+  .pilar .icone { font-size: 18pt; color: var(--vinho); }
+
+  /* ---------- Figuras ---------- */
+  figure { margin: 8pt 0 12pt; break-inside: avoid; }
+  figure img { width: 100%; display: block; border: .8pt solid #2a2023; }
+  figcaption { font-size: 8.6pt; color: var(--suave); font-style: italic; text-align: center; margin-top: 4pt; }
+  .figs-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
+  .figs-2 figure { margin: 4pt 0 8pt; }
+
+  /* ---------- Inimigos ---------- */
+  .inimigo { display: grid; grid-template-columns: 44% 1fr; gap: 10pt; background: var(--creme); border: .8pt solid var(--dourado); padding: 9pt; margin: 8pt 0; break-inside: avoid; }
+  .inimigo img { width: 100%; border: .8pt solid #2a2023; display: block; }
+  .inimigo .tipo { font-size: 8pt; letter-spacing: .14em; color: var(--dourado); font-weight: 700; text-transform: uppercase; }
+  .stats { display: flex; flex-wrap: wrap; gap: 4pt; margin: 5pt 0 6pt; }
+  .stat { background: #fff; border: .7pt solid var(--linha); padding: 1.5pt 6pt; font-size: 8.4pt; }
+  .stat b { color: var(--vinho); }
+  .inimigo ul { margin: 0; padding-left: 13pt; font-size: 9.2pt; }
+  .inimigo li { margin: 1.5pt 0; }
+
+  /* ---------- Fluxogramas ---------- */
+  .fluxo { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4pt; margin: 10pt 0 12pt; break-inside: avoid; }
+  .fluxo .no { background: var(--vinho); color: #fff; padding: 6pt 9pt; font-size: 8.8pt; font-weight: 600; text-align: center; min-width: 62pt; }
+  .fluxo .no.claro { background: var(--creme); color: var(--vinho); border: 1pt solid var(--vinho); }
+  .fluxo .no small { display: block; font-weight: 400; font-size: 7.6pt; opacity: .85; }
+  .fluxo .seta { color: var(--dourado); font-size: 14pt; font-weight: bold; }
+  .ciclo { text-align: center; font-size: 8.6pt; color: var(--suave); margin-top: -6pt; margin-bottom: 10pt; }
+
+  .tag { display: inline-block; font-size: 7.8pt; font-weight: 700; letter-spacing: .08em; color: #fff; background: var(--dourado); padding: 1pt 6pt; margin-left: 4pt; vertical-align: middle; }
+  .kbd { display: inline-block; border: .8pt solid #a89a8c; border-bottom-width: 1.8pt; border-radius: 3pt; padding: 0 5pt; font: 8.6pt Consolas, monospace; background: #fff; }
+  ul.lista { margin: 2pt 0 8pt; padding-left: 15pt; }
+  ul.lista li { margin: 2pt 0; }
+</style>
+</head>
+<body>
+
+<!-- ================= CAPA ================= -->
+<section class="capa">
+  <img class="fundo" src="img/capa.jpg" alt="">
+  <div class="degrade"></div>
+  <div class="conteudo">
+    <div class="selo">GAME DESIGN DOCUMENT</div>
+    <div class="sub">Um metroidvania inspirado na Revolução Haitiana</div>
+    <div class="linha"></div>
+    <div class="sub2">Saint-Domingue, 1791 — 1804</div>
+    <div class="equipe">Nikolas Porto Ferreira &nbsp;•&nbsp; Marco Antônio Ramos Duarte &nbsp;•&nbsp; Petrus Reis Furtado &nbsp;•&nbsp; João Pedro Gomes Calado</div>
+    <div class="meta">VERSÃO 2.0 &nbsp;|&nbsp; NOVEMBRO DE 2026 &nbsp;|&nbsp; GODOT ENGINE 4.7 &nbsp;|&nbsp; PC (WINDOWS)</div>
+  </div>
+</section>
+
+<!-- ================= SUMÁRIO ================= -->
+<section class="nova-pagina">
+  <h2 class="secao">Sumário</h2>
+  <div class="sumario">
+    <div><span class="n">1</span>Visão geral e ficha técnica</div>
+    <div><span class="n">2</span>High concept e pilares de design</div>
+    <div><span class="n">3</span>Contexto histórico e narrativa</div>
+    <div><span class="n">4</span>Gameplay e mecânicas</div>
+    <div><span class="n">5</span>Controles</div>
+    <div><span class="n">6</span>Mundo e áreas</div>
+    <div><span class="n">7</span>Inimigos e chefes</div>
+    <div><span class="n">8</span>Sistemas de jogo</div>
+    <div><span class="n">9</span>Fluxo do jogo</div>
+    <div><span class="n">10</span>Interface de usuário</div>
+    <div><span class="n">11</span>Direção de arte</div>
+    <div><span class="n">12</span>Áudio e música</div>
+    <div><span class="n">13</span>Dificuldade e balanceamento</div>
+    <div><span class="n">14</span>Tecnologia e arquitetura</div>
+    <div><span class="n">15</span>Trailer</div>
+    <div><span class="n">16</span>Créditos e assets</div>
+    <div><span class="n">17</span>Histórico de versões</div>
+  </div>
+
+  <div class="destaque" style="margin-top:16pt">
+    <p><strong>Sobre este documento.</strong> Esta é a versão 2.0 do GDD de <em>Freedom Awaits</em>. Ela atualiza o documento original com tudo o que foi implementado no jogo: novos inimigos e chefes, sistema de história, menus completos, mapa, linha de visão, música de combate, efeitos sonoros, tela de morte, trailer e a reorganização técnica do projeto. Todas as imagens são capturas do jogo em execução.</p>
+  </div>
+
+</section>
+
+<!-- ================= 1. VISÃO GERAL ================= -->
+<section class="nova-pagina">
+  <h2 class="secao"><span class="num">1</span>Visão geral e ficha técnica</h2>
+  <p><em>Freedom Awaits</em> é um jogo de plataforma e ação 2D no estilo <strong>metroidvania</strong>, desenvolvido em Godot Engine por quatro estudantes. O jogador controla <strong>Kervens</strong>, um homem escravizado que foge das correntes e se junta à Revolução Haitiana. Ao longo da aventura ele explora áreas interligadas, conquista novas habilidades e enfrenta inimigos cada vez mais perigosos, enquanto o jogo conta, em momentos-chave, a história real da revolução que criou o Haiti.</p>
+
+  <table class="ficha">
+    <thead><tr><th colspan="2">Ficha técnica</th></tr></thead>
+    <tbody>
+      <tr><td>Título</td><td>Freedom Awaits</td></tr>
+      <tr><td>Gênero</td><td>Metroidvania 2D — plataforma, ação e exploração com foco narrativo</td></tr>
+      <tr><td>Tema</td><td>Revolução Haitiana (1791 – 1804)</td></tr>
+      <tr><td>Plataforma</td><td>PC (Windows) — teclado, mouse e controle (gamepad)</td></tr>
+      <tr><td>Motor e linguagem</td><td>Godot Engine 4.7 — GDScript</td></tr>
+      <tr><td>Modo de jogo</td><td>Um jogador (single-player), campanha linear com exploração</td></tr>
+      <tr><td>Público-alvo</td><td>A partir de 12 anos; jogadores de plataforma e estudantes interessados em história</td></tr>
+      <tr><td>Idioma</td><td>Português (Brasil)</td></tr>
+      <tr><td>Referências</td><td>Castlevania: Symphony of the Night, Hollow Knight, Blasphemous</td></tr>
+      <tr><td>Duração estimada</td><td>30 a 45 minutos na primeira jogatina (varia com a habilidade do jogador)</td></tr>
+      <tr><td>Equipe</td><td>João Pedro Gomes Calado e Nikolas Porto Ferreira (programação) • Petrus Reis Furtado e Marco Antônio Ramos Duarte (design)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= 2. HIGH CONCEPT ================= -->
+<section class="nova-pagina">
+  <h2 class="secao"><span class="num">2</span>High concept e pilares de design</h2>
+  <div class="citacao">“Um metroidvania sombrio em que cada salto, cada luta e cada nova habilidade aproximam o jogador da liberdade — e da história real da primeira nação fundada por pessoas que se libertaram da escravidão.”</div>
+  <p>O diferencial de <em>Freedom Awaits</em> é unir as mecânicas clássicas de exploração e descoberta do gênero metroidvania a um tema histórico pouco presente nos videogames. A história não é apenas pano de fundo: ela é apresentada em pequenas doses, sempre ligada ao que o jogador acabou de conquistar no jogo.</p>
+
+  <h3>Pilares de design</h3>
+  <div class="grade-2">
+    <div class="cartao pilar"><div class="icone">📜</div><h4>História que se joga</h4>Cada área revela um capítulo real da Revolução Haitiana, de Bois Caïman (1791) à independência (1804).</div>
+    <div class="cartao pilar"><div class="icone">🗺️</div><h4>Exploração com propósito</h4>Habilidades novas (espada, super pulo, chave) abrem caminhos antes inacessíveis.</div>
+    <div class="cartao pilar"><div class="icone">⚔️</div><h4>Combate justo e desafiador</h4>Todo inimigo avisa antes de atacar. O jogador que observa consegue desviar.</div>
+    <div class="cartao pilar"><div class="icone">🌙</div><h4>Atmosfera gótica</h4>Noite, lua cheia, cemitérios e templos, com parallax, partículas e linha de visão.</div>
+  </div>
+
+  <h3>Loop principal de jogo</h3>
+  <div class="fluxo">
+    <div class="no">Explorar<small>áreas e plataformas</small></div><div class="seta">→</div>
+    <div class="no">Enfrentar<small>inimigos e chefes</small></div><div class="seta">→</div>
+    <div class="no">Conquistar<small>itens e habilidades</small></div><div class="seta">→</div>
+    <div class="no">Desbloquear<small>novas áreas</small></div><div class="seta">→</div>
+    <div class="no claro">Aprender<small>um capítulo da história</small></div>
+  </div>
+  <div class="ciclo">↺ o ciclo se repete até a batalha final</div>
+</section>
+
+<!-- ================= 3. HISTÓRIA ================= -->
+<section class="nova-pagina">
+  <h2 class="secao"><span class="num">3</span>Contexto histórico e narrativa</h2>
+  <h3>A Revolução Haitiana</h3>
+  <p>No fim do século XVIII, <strong>Saint-Domingue</strong> (atual Haiti) era a colônia francesa mais rica do mundo, grande produtora de açúcar e café. Essa riqueza dependia do trabalho forçado de cerca de <strong>meio milhão de africanos escravizados</strong>. Em agosto de 1791, após a cerimônia de <strong>Bois Caïman</strong>, as plantações do norte se levantaram. Sob a liderança de <strong>Toussaint Louverture</strong> e, depois, de <strong>Jean-Jacques Dessalines</strong>, os revoltosos resistiram às tentativas de restaurar a escravidão — inclusive à expedição enviada por Napoleão Bonaparte em 1802 — e venceram a <strong>Batalha de Vertières</strong> em novembro de 1803. Em <strong>1º de janeiro de 1804</strong>, foi declarada a independência do <strong>Haiti</strong>.</p>
+
+  <h3>Protagonista</h3>
+  <div class="destaque">
+    <p><strong>Kervens</strong> — personagem fictício, nascido em Saint-Domingue e “forjado pela dor”. Foge das correntes na noite do levante e atravessa a revolução do início ao fim. Kervens representa as milhares de pessoas anônimas que lutaram pela liberdade.</p>
+  </div>
+
+  <h3>Estrutura narrativa</h3>
+  <p>A história é contada por uma <strong>introdução animada</strong>, por <strong>diálogos que aparecem uma vez por partida</strong> em momentos-chave e por um <strong>epílogo</strong> na tela final.</p>
+  <table>
+    <thead><tr><th style="width:24%">Momento do jogo</th><th style="width:15%">Período</th><th>O que é contado</th></tr></thead>
+    <tbody>
+      <tr><td>Introdução</td><td>1791</td><td>Saint-Domingue e o levante; apresentação de Kervens.</td></tr>
+      <tr><td>Chegada ao Subterrâneo</td><td>Ago. 1791</td><td>A riqueza da colônia, o meio milhão de escravizados, Bois Caïman e Dutty Boukman. Kervens foge para a floresta.</td></tr>
+      <tr><td>Sala do Super Pulo</td><td>1793 – 1794</td><td>A França abole a escravidão; a esperança dá forças a Kervens (ganha o pulo duplo).</td></tr>
+      <tr><td>Templo Antigo</td><td>1790s</td><td>Toussaint Louverture, nascido escravizado, transforma rebeldes em exército. Kervens busca uma arma.</td></tr>
+      <tr><td>Volta com a espada</td><td>1802</td><td>Napoleão envia tropas para restaurar a escravidão — os inimigos tomam a floresta.</td></tr>
+      <tr><td>Castelo do Coronel</td><td>1802 – 1803</td><td>Toussaint é preso e morre na França; sua frase da “árvore da liberdade”. Dessalines assume a luta.</td></tr>
+      <tr><td>Chefe derrotado</td><td>18 nov. 1803</td><td>A Batalha de Vertières: o exército francês é derrotado.</td></tr>
+      <tr><td>Tela final (epílogo)</td><td>1º jan. 1804</td><td>Independência; o nome Haiti (“Ayiti”, terra de montanhas, em taíno); primeira nação independente da América Latina.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="citacao">“Ao me derrubar, vocês cortaram apenas o tronco da árvore da liberdade. Ela brotará de novo pelas raízes, pois elas são profundas e numerosas.”<small>— Toussaint Louverture, ao ser deportado (1802). Frase exibida antes da batalha final.</small></div>
+
+  <div class="figs-2">
+    <figure><img src="img/introducao.jpg" alt=""><figcaption>Introdução animada com o contexto histórico.</figcaption></figure>
+    <figure><img src="img/historia.jpg" alt=""><figcaption>Diálogo de história ao chegar no Subterrâneo.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= 4. GAMEPLAY ================= -->
+<section class="nova-pagina">
+  <h2 class="secao"><span class="num">4</span>Gameplay e mecânicas</h2>
+  <div class="grade-3">
+    <div class="cartao"><h4>Movimento</h4><ul>
+      <li>Andar com aceleração e frenagem suaves</li>
+      <li>Pulo com altura variável</li>
+      <li><em>Coyote time</em> e <em>buffer</em> de pulo</li>
+      <li>Pulo duplo (após o Super Pulo)</li>
+      <li>Subir e descer cipós/escadas</li></ul></div>
+    <div class="cartao"><h4>Combate</h4><ul>
+      <li>Golpe de espada corpo a corpo</li>
+      <li>Recuo (<em>knockback</em>) ao levar dano</li>
+      <li>Invencibilidade breve após o dano</li>
+      <li>Inimigos com aviso antes do ataque</li>
+      <li>Barras de vida e “fúria” dos inimigos</li></ul></div>
+    <div class="cartao"><h4>Exploração</h4><ul>
+      <li>Itens que liberam habilidades</li>
+      <li>Áreas trancadas (chave)</li>
+      <li>Poções de cura</li>
+      <li>Mapa completo da área (tecla M)</li>
+      <li>Linha de visão: o que está atrás das paredes fica escuro</li></ul></div>
+  </div>
+
+  <h3>Parâmetros do personagem</h3>
+  <table>
+    <thead><tr><th style="width:38%">Atributo</th><th style="width:18%">Valor</th><th>Observação</th></tr></thead>
+    <tbody>
+      <tr><td>Vida máxima</td><td>5 corações</td><td>Exibida no canto superior esquerdo.</td></tr>
+      <tr><td>Velocidade de corrida</td><td>200 px/s</td><td>Aceleração de 1400 px/s² no chão e 1000 px/s² no ar.</td></tr>
+      <tr><td>Força do pulo / pulo duplo</td><td>400 / 400</td><td>Soltar o botão cedo corta a subida pela metade (pulo variável).</td></tr>
+      <tr><td>Coyote time / buffer de pulo</td><td>0,1 s / 0,1 s</td><td>Perdoa pulos feitos um pouco depois da borda ou antes de pousar.</td></tr>
+      <tr><td>Dano da espada</td><td>2</td><td>Golpe apenas no chão.</td></tr>
+      <tr><td>Invencibilidade após dano</td><td>0,4 s</td><td>O personagem fica semitransparente.</td></tr>
+      <tr><td>Recuo ao levar dano</td><td>250 × 150 px/s</td><td>Sempre na direção oposta a quem atacou.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Progressão de habilidades e itens</h3>
+  <table>
+    <thead><tr><th style="width:20%">Item</th><th style="width:22%">Onde</th><th>Efeito</th></tr></thead>
+    <tbody>
+      <tr><td>Super Pulo</td><td>Sala secreta</td><td>Libera o pulo duplo, abrindo plataformas altas.</td></tr>
+      <tr><td>Espada</td><td>Templo Antigo</td><td>Libera o ataque. Ao ser coletada, os inimigos do Subterrâneo despertam.</td></tr>
+      <tr><td>Chave</td><td>Castelo do Coronel</td><td>Aparece após derrotar o chefe; abre a porta para o final.</td></tr>
+      <tr><td>Poção de cura</td><td>Espalhadas / deixadas por inimigos</td><td>Recupera 1 coração (só é usada se a vida não estiver cheia).</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= 5. CONTROLES ================= -->
+<section class="nova-pagina">
+  <h2 class="secao"><span class="num">5</span>Controles</h2>
+  <p>O jogo suporta teclado, mouse e controle. A tela de <strong>Controles</strong> (no menu inicial e na pausa) lê as teclas diretamente do Mapa de Entrada do Godot, então sempre mostra os comandos corretos.</p>
+  <table>
+    <thead><tr><th style="width:36%">Ação</th><th style="width:32%">Teclado / mouse</th><th>Controle</th></tr></thead>
+    <tbody>
+      <tr><td>Andar</td><td><span class="kbd">A</span> <span class="kbd">D</span> ou <span class="kbd">←</span> <span class="kbd">→</span></td><td>Analógico esquerdo</td></tr>
+      <tr><td>Pular / pulo duplo</td><td><span class="kbd">Espaço</span></td><td>X / □</td></tr>
+      <tr><td>Atacar</td><td><span class="kbd">J</span> <span class="kbd">K</span> ou clique esquerdo</td><td>Y / △</td></tr>
+      <tr><td>Subir / descer escada</td><td><span class="kbd">W</span> <span class="kbd">S</span> ou <span class="kbd">↑</span> <span class="kbd">↓</span></td><td>Analógico esquerdo</td></tr>
+      <tr><td>Abrir / fechar mapa</td><td><span class="kbd">M</span></td><td>—</td></tr>
+      <tr><td>Mostrar / esconder inventário</td><td><span class="kbd">I</span></td><td>A / ✕ ou Select</td></tr>
+      <tr><td>Pausar</td><td><span class="kbd">Esc</span></td><td>Start</td></tr>
+      <tr><td>Passar diálogo / confirmar</td><td><span class="kbd">Enter</span> ou <span class="kbd">Espaço</span></td><td>X / □</td></tr>
+      <tr><td>Tela cheia</td><td><span class="kbd">F11</span></td><td>—</td></tr>
+    </tbody>
+  </table>
+  <figure>
+    <img src="img/controles.jpg" alt="">
+    <figcaption>Tela de controles, acessível pelo menu inicial e pela pausa.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 6. MUNDO ================= -->
+<section class="nova-pagina">
+  <h2 class="secao"><span class="num">6</span>Mundo e áreas</h2>
+  <p>O mundo é formado por <strong>uma área principal</strong>, <strong>duas salas secretas</strong> e <strong>uma sala de chefe</strong>, ligadas por portais. A estrutura segue o modelo metroidvania: o jogador volta à área principal com habilidades novas e encontra caminhos e inimigos que antes não estavam acessíveis.</p>
+
+  <div class="fluxo">
+    <div class="no claro">Introdução</div><div class="seta">→</div>
+    <div class="no">Subterrâneo<small>área principal</small></div><div class="seta">⇄</div>
+    <div class="no">Sala secreta<small>Super Pulo</small></div>
+  </div>
+  <div class="fluxo" style="margin-top:-4pt">
+    <div class="no">Subterrâneo</div><div class="seta">⇄</div>
+    <div class="no">Templo Antigo<small>Espada</small></div><div class="seta">→</div>
+    <div class="no">Castelo do Coronel<small>chefe + chave</small></div><div class="seta">→</div>
+    <div class="no claro">Porta final<small>epílogo</small></div>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:21%">Área</th><th>Descrição</th><th style="width:26%">Objetivo</th></tr></thead>
+    <tbody>
+      <tr><td>Subterrâneo</td><td>Área principal e maior do jogo: florestas e minas sob um céu noturno com lua cheia. Escadas de cipó, buracos, plataformas e a maioria dos inimigos.</td><td>Aprender os controles, explorar e chegar às salas secretas.</td></tr>
+      <tr><td>Sala secreta</td><td>Caverna com mural de caveiras, acessada por um portal.</td><td>Obter o Super Pulo (pulo duplo).</td></tr>
+      <tr><td>Templo Antigo</td><td>Templo dourado com velas e ossos, acessado pela “boca do leão”.</td><td>Obter a espada.</td></tr>
+      <tr><td>Castelo do Coronel</td><td>Salão do castelo com lava, escadarias e colunas. Arena do chefe final.</td><td>Derrotar o chefe e obter a chave.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="figs-2" style="grid-template-columns: 1fr 1fr 1fr; gap: 6pt">
+    <figure><img src="img/mapa.jpg" alt=""><figcaption>Mapa do Subterrâneo (tecla M), com o marcador “VOCÊ”.</figcaption></figure>
+    <figure><img src="img/sala_pulo.jpg" alt=""><figcaption>Sala secreta do Super Pulo.</figcaption></figure>
+    <figure><img src="img/templo.jpg" alt=""><figcaption>Templo Antigo, onde está a espada.</figcaption></figure>
+  </div>
+  <figure class="compacto" style="width:46%; margin-top:2pt">
+    <img src="img/cena2.jpg" alt="">
+    <figcaption>Kervens no Subterrâneo — céu noturno em parallax, cemitério e mausoléus ao fundo.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 7. INIMIGOS ================= -->
+<section class="nova-pagina">
+  <h2 class="secao"><span class="num">7</span>Inimigos e chefes</h2>
+  <p>Cada inimigo tem um comportamento próprio e sempre <strong>avisa antes de atacar</strong> (animação de preparo, piscar vermelho ou portal no chão). Todos exibem uma barra de vida ao levar dano, piscam em branco quando atingidos, podem deixar poções ao morrer e ativam a <strong>música de combate</strong> ao avistar o jogador. Os inimigos do Subterrâneo só despertam depois que Kervens pega a espada.</p>
+
+  <div class="inimigo">
+    <img src="img/lutador.jpg" alt="">
+    <div>
+      <div class="tipo">Inimigo comum</div>
+      <h4>Bode</h4>
+      <div class="stats"><span class="stat">Vida <b>6</b></span><span class="stat">Dano <b>1</b></span><span class="stat">Velocidade <b>110</b></span><span class="stat">Recarga <b>0,8 s</b></span></div>
+      <ul><li>Patrulha e vira nas beiradas.</li><li>Persegue o jogador ao avistá-lo e ataca com a arma de perto.</li><li>Inimigo mais numeroso do Subterrâneo.</li></ul>
+      <div class="tipo" style="margin-top:8pt">Inimigo ágil</div>
+      <h4>Lutador</h4>
+      <div class="stats"><span class="stat">Vida <b>8</b></span><span class="stat">Dano <b>1</b></span><span class="stat">Velocidade <b>135</b></span></div>
+      <ul><li>Soco rápido de perto.</li><li><strong>Voadora:</strong> agacha (aviso) e salta com um chute.</li><li><strong>Gancho:</strong> se o jogador está em cima dele, salta com um soco para cima.</li></ul>
+    </div>
+  </div>
+
+  <div class="inimigo">
+    <img src="img/ceifador.jpg" alt="">
+    <div>
+      <div class="tipo">Inimigo forte</div>
+      <h4>Ceifador</h4>
+      <div class="stats"><span class="stat">Vida <b>16</b></span><span class="stat">Golpe <b>2</b></span><span class="stat">Magia <b>1</b></span><span class="stat">Recarga <b>1,6 s</b></span></div>
+      <ul><li>Golpe de foice com preparo visível.</li><li><strong>Magia:</strong> abre um portal sob o jogador; uma mão sai do chão segundos depois.</li><li>Usa magia com mais frequência quando não consegue alcançar o jogador.</li><li><strong>Fúria</strong> com metade da vida: fica vermelho e mais rápido.</li></ul>
+    </div>
+  </div>
+
+  <div class="inimigo">
+    <img src="img/lorde.jpg" alt="">
+    <div>
+      <div class="tipo">Mini-chefe</div>
+      <h4>Lorde Sombrio</h4>
+      <div class="stats"><span class="stat">Vida <b>30</b></span><span class="stat">Golpe <b>2</b></span><span class="stat">Orbe <b>1</b></span><span class="stat">Recarga <b>1,8 s</b></span></div>
+      <ul><li>Começa <strong>sentado no trono</strong> e levanta quando o jogador se aproxima.</li><li>De longe, atira <strong>orbes de energia escura</strong>; de perto, golpe de capa com avanço.</li><li><strong>Teleporte:</strong> some e reaparece atrás do jogador após apanhar.</li><li>Fúria: três orbes em leque e teleporte mais frequente. Sempre deixa uma poção.</li></ul>
+    </div>
+  </div>
+
+  <div class="inimigo">
+    <img src="img/boss.jpg" alt="">
+    <div>
+      <div class="tipo">Chefe final <span class="tag">BOSS</span></div>
+      <h4>Demônio do Castelo</h4>
+      <div class="stats"><span class="stat">Vida <b>30</b></span><span class="stat">Dano <b>2</b></span><span class="stat">Velocidade <b>105</b></span><span class="stat">Investida <b>430</b></span></div>
+      <ul><li>Enxerga toda a arena e persegue o jogador.</li><li>Golpe de machado que só atinge quem está à sua frente.</li><li><strong>Investida:</strong> pisca em vermelho (aviso) e corre em alta velocidade.</li><li>Fúria com metade da vida. Ao morrer, revela a chave e a história da vitória em Vertières.</li><li>Uma versão mais fraca (vida 14, dano 1) aparece no Subterrâneo.</li></ul>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>Inimigo</th><th>Vida</th><th>Dano</th><th>Ataques especiais</th><th>Poção</th><th>Onde</th></tr></thead>
+    <tbody>
+      <tr><td>Bode</td><td>6</td><td>1</td><td>—</td><td>35%</td><td>Subterrâneo (8), Templo (1)</td></tr>
+      <tr><td>Lutador</td><td>8</td><td>1</td><td>Voadora, gancho</td><td>30%</td><td>Subterrâneo (3)</td></tr>
+      <tr><td>Demônio</td><td>14</td><td>1</td><td>Investida, fúria</td><td>50%</td><td>Subterrâneo (2)</td></tr>
+      <tr><td>Ceifador</td><td>16</td><td>2 / 1</td><td>Magia do portal, fúria</td><td>60%</td><td>Subterrâneo (1)</td></tr>
+      <tr><td>Lorde Sombrio</td><td>30</td><td>2 / 1</td><td>Orbes, teleporte, fúria</td><td>100%</td><td>Subterrâneo (1)</td></tr>
+      <tr><td>Demônio do Castelo</td><td>30</td><td>2</td><td>Investida rápida, fúria</td><td>—</td><td>Castelo do Coronel</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= 8. SISTEMAS ================= -->
+<section class="nova-pagina">
+  <h2 class="secao"><span class="num">8</span>Sistemas de jogo</h2>
+
+  <h3>Linha de visão</h3>
+  <p>O personagem não enxerga o outro lado das paredes. Um shader traça uma linha de cada ponto da tela até os olhos de Kervens; se a linha cruza uma parede, aquele ponto fica escuro. As superfícies voltadas para o jogador continuam visíveis. O efeito usa as colisões dos tiles, então funciona em todas as áreas sem configuração extra.</p>
+  <figure><img src="img/visao.jpg" alt=""><figcaption>Tudo à esquerda da parede e abaixo do chão fica oculto; a parede visível e o cenário à frente permanecem iluminados.</figcaption></figure>
+
+  <h3>Mapa (tecla M)</h3>
+  <p>Na primeira vez que é aberto em uma área, o mapa “fotografa” a fase inteira (somente cenário, sem inimigos) e guarda a imagem. Ele abre em tela cheia, centralizado no jogador, com marcador piscante, zoom (roda do mouse ou + / −) e navegação por setas ou arrastando. O jogo fica pausado enquanto o mapa está aberto.</p>
+
+  <h3>Inventário</h3>
+  <p>Barra fixa na parte de baixo da tela, em alto contraste, com a Espada, o Super Pulo e a Chave usando as próprias imagens dos itens. Itens ainda não coletados aparecem escuros com “?”. A barra some durante os diálogos.</p>
+
+  <h3>Música de combate</h3>
+  <p>Quando qualquer inimigo avista o jogador, a música da área é pausada e entra a música de combate; ela volta quando todos param de lutar. Se vários inimigos lutam ao mesmo tempo, vale a música do mais forte (prioridade). No chefe final, a música da sala continua sem interrupção.</p>
+
+  <h3>Tempo de jogo, mortes e tela de morte</h3>
+  <p>O cronômetro começa ao apertar “Jogar” e só para ao sair ou zerar — continua contando na pausa, nos diálogos e na tela de morte. O tempo e o número de mortes aparecem na pausa e na tela final. Ao morrer, a tela escurece em vermelho, “VOCÊ MORREU” surge com animação e uma <strong>dica</strong> aleatória ensina como vencer um dos inimigos.</p>
+
+  <h3>Carregamento</h3>
+  <p>Toda troca de área exibe um indicador “Carregando…” com ícone giratório no canto inferior direito, enquanto a próxima cena é carregada em segundo plano.</p>
+
+  <div class="figs-2">
+    <figure><img src="img/morte.jpg" alt=""><figcaption>Tela de morte com contador e dica.</figcaption></figure>
+    <figure><img src="img/carregando.jpg" alt=""><figcaption>Indicador de carregamento.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= 9. FLUXO ================= -->
+<section class="nova-pagina">
+  <h2 class="secao"><span class="num">9</span>Fluxo do jogo</h2>
+  <div class="fluxo">
+    <div class="no">Menu inicial</div><div class="seta">→</div>
+    <div class="no">Introdução<small>contexto histórico</small></div><div class="seta">→</div>
+    <div class="no">Gameplay<small>exploração e combate</small></div><div class="seta">→</div>
+    <div class="no">Chefe final</div><div class="seta">→</div>
+    <div class="no claro">Epílogo e créditos</div>
+  </div>
+  <div class="fluxo" style="margin-top:0">
+    <div class="no claro">Pausa (Esc)</div><div class="seta">⇄</div>
+    <div class="no">Gameplay</div><div class="seta">⇄</div>
+    <div class="no claro">Mapa (M)</div>
+    <div class="seta" style="margin-left:10pt">↓</div>
+    <div class="no claro">Tela de morte<small>tentar de novo</small></div>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:24%">Estado</th><th>Descrição</th></tr></thead>
+    <tbody>
+      <tr><td>1. Menu inicial</td><td>Jogar, Controles, Opções, Créditos e Sair. Navegação por mouse, teclado ou controle, com sons de interface. “Jogar” sempre começa uma partida nova.</td></tr>
+      <tr><td>2. Introdução</td><td>Kervens corre pela tela do menu e um texto animado apresenta Saint-Domingue e a revolução. Pode ser pulada.</td></tr>
+      <tr><td>3. Gameplay</td><td>Exploração, combate e coleta de itens nas quatro áreas. A história aparece em diálogos nos momentos-chave.</td></tr>
+      <tr><td>4. Pausa</td><td>Continuar, Controles, Opções, Reiniciar fase, Menu principal e Sair — com confirmação nas ações que perdem progresso. Mostra tempo de jogo e mortes.</td></tr>
+      <tr><td>5. Morte</td><td>Tela de morte com dica; “Tentar de novo” reinicia a área atual com a vida cheia.</td></tr>
+      <tr><td>6. Conclusão</td><td>Após derrotar o chefe e usar a chave, a tela final exibe o epílogo da independência, o tempo total e os créditos.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="figs-2">
+    <figure><img src="img/pausa.jpg" alt=""><figcaption>Menu de pausa com tempo de jogo e mortes.</figcaption></figure>
+    <figure><img src="img/final.jpg" alt=""><figcaption>Epílogo na tela final.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= 10. INTERFACE ================= -->
+<section class="nova-pagina">
+  <h2 class="secao"><span class="num">10</span>Interface de usuário</h2>
+  <p>Toda a interface segue um tema visual único: painéis escuros, bordas douradas, texto branco com contorno preto e destaque dourado no item selecionado. O objetivo é alto contraste e boa leitura sobre qualquer cenário.</p>
+  <table>
+    <thead><tr><th style="width:28%">Elemento</th><th>Posição e função</th></tr></thead>
+    <tbody>
+      <tr><td>Vida</td><td>Canto superior esquerdo — 5 corações em cristal vermelho; ficam vazios conforme o dano.</td></tr>
+      <tr><td>Inventário</td><td>Centro inferior — Espada, Super Pulo e Chave; “?” enquanto não coletados.</td></tr>
+      <tr><td>Barras de vida dos inimigos</td><td>Sobre a cabeça do inimigo, por alguns segundos após o dano.</td></tr>
+      <tr><td>Diálogos</td><td>Caixa na parte inferior com texto digitado; Espaço completa o texto e avança.</td></tr>
+      <tr><td>Mapa</td><td>Tela cheia sob demanda (M), substituindo o antigo minimapa fixo.</td></tr>
+      <tr><td>Opções</td><td>Volume geral, música e efeitos (com porcentagem), tela cheia e VSync — salvos automaticamente.</td></tr>
+    </tbody>
+  </table>
+  <div class="figs-2">
+    <figure><img src="img/menu.jpg" alt=""><figcaption>Menu inicial.</figcaption></figure>
+    <figure><img src="img/opcoes.jpg" alt=""><figcaption>Tela de opções.</figcaption></figure>
+  </div>
+
+  <!-- ================= 11. ARTE ================= -->
+  <h2 class="secao" style="margin-top:14pt"><span class="num">11</span>Direção de arte</h2>
+  <p>Pixel art com atmosfera gótica e noturna, inspirada em <em>Castlevania: Symphony of the Night</em> e <em>Blasphemous</em>. A paleta é dominada por azuis escuros da noite, contrastados com o vermelho da vida, o dourado da interface e o laranja das janelas e da lava.</p>
+  <ul class="lista">
+    <li><strong>Parallax em três camadas</strong> no Subterrâneo: céu com lua cheia (quase parado), mausoléus (devagar) e arbustos com túmulos (mais rápido).</li>
+    <li><strong>Atmosfera:</strong> vaga-lumes brilhando, poeira caindo e vinheta escurecendo as bordas da tela — em todas as áreas.</li>
+    <li><strong>Feedback visual:</strong> inimigos piscam em branco ao levar dano, ficam avermelhados na fúria e mostram barras de vida.</li>
+    <li><strong>Linha de visão</strong> reforçando o clima de mistério e exploração.</li>
+  </ul>
+</section>
+
+<!-- ================= 12. ÁUDIO ================= -->
+<section class="nova-pagina">
+  <h2 class="secao"><span class="num">12</span>Áudio e música</h2>
+  <p>A trilha é composta por músicas de aventura e tensão do artista <strong>sidewalkteapot</strong>. Os efeitos sonoros são retrô, no estilo dos clássicos de 8 e 16 bits, e foram <strong>gerados por código</strong> especialmente para o jogo.</p>
+  <table>
+    <thead><tr><th style="width:32%">Música</th><th>Onde toca</th></tr></thead>
+    <tbody>
+      <tr><td>menu.mp3</td><td>Menu inicial e introdução</td></tr>
+      <tr><td>Isle of Echoes</td><td>Subterrâneo (área principal)</td></tr>
+      <tr><td>Ancestral Tide</td><td>Templo Antigo e sala secreta</td></tr>
+      <tr><td>Wrath of Ku</td><td>Música de combate dos inimigos comuns</td></tr>
+      <tr><td>Koa's Wrath</td><td>Castelo do Coronel (chefe final), luta do Lorde Sombrio e trailer</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th style="width:32%">Efeito sonoro</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td>Pulo e pulo duplo</td><td>Onda quadrada subindo de tom (o pulo duplo é mais agudo)</td></tr>
+      <tr><td>Passos</td><td>Dois sons alternados, sincronizados com a animação de andar</td></tr>
+      <tr><td>Golpe, magia, dano e morte</td><td>Ataques e reações dos inimigos</td></tr>
+      <tr><td>Interface</td><td>Passar pelos botões e confirmar</td></tr>
+      <tr><td>Morte do jogador</td><td>Acorde descendente na tela de morte</td></tr>
+    </tbody>
+  </table>
+  <p>O volume é controlado por três canais independentes — <strong>Geral</strong>, <strong>Música</strong> e <strong>Efeitos</strong> — ajustáveis em Opções.</p>
+
+  <!-- ================= 13. DIFICULDADE ================= -->
+  <h2 class="secao" style="margin-top:14pt"><span class="num">13</span>Dificuldade e balanceamento</h2>
+  <p>A curva de dificuldade cresce com a progressão: no início não há inimigos ativos para o jogador aprender a se mover; ao pegar a espada, os inimigos despertam; a área final concentra os mais fortes, culminando no Lorde Sombrio e no chefe. O desafio é intencionalmente alto, mas sempre justo:</p>
+  <ul class="lista">
+    <li><strong>Todo ataque é telegrafado</strong> (preparo, piscar vermelho ou portal no chão).</li>
+    <li><strong>Fúria:</strong> inimigos fortes ficam mais rápidos com metade da vida, mudando o ritmo da luta.</li>
+    <li><strong>Recursos de recuperação:</strong> poções espalhadas e deixadas por inimigos; invencibilidade breve após o dano.</li>
+    <li><strong>Morte sem frustração:</strong> retorno rápido ao início da área com vida cheia e uma dica de estratégia.</li>
+    <li>Todos os valores (vida, dano, velocidade, recargas) podem ser ajustados no Inspector do Godot.</li>
+  </ul>
+</section>
+
+<!-- ================= 14. TECNOLOGIA ================= -->
+<section class="nova-pagina">
+  <h2 class="secao"><span class="num">14</span>Tecnologia e arquitetura</h2>
+  <p>Desenvolvido em <strong>Godot Engine 4.7</strong> com <strong>GDScript</strong> e renderizador <em>Mobile</em>. O código foi organizado em componentes reutilizáveis para que novos inimigos e telas sejam fáceis de criar.</p>
+  <table>
+    <thead><tr><th style="width:34%">Módulo</th><th>Responsabilidade</th></tr></thead>
+    <tbody>
+      <tr><td>GameManager (autoload)</td><td>Estado da partida: habilidades, itens, vida, mortes, tempo de jogo e história já vista.</td></tr>
+      <tr><td>Configuracoes (autoload)</td><td>Volumes, tela cheia, VSync e teclas extras; salvos em arquivo do usuário.</td></tr>
+      <tr><td>DialogManager (autoload)</td><td>Caixas de diálogo com pausa do jogo.</td></tr>
+      <tr><td>Player</td><td>Máquina de estados (parado, correr, pular, cair, escada, ataque, dano), sons, inventário, mapa, atmosfera e linha de visão.</td></tr>
+      <tr><td>ComponenteInimigo</td><td>Barra de vida, piscar ao levar dano, sons, poções e música de combate — compartilhado por todos os inimigos.</td></tr>
+      <tr><td>MusicaCombate</td><td>Troca automática de música por prioridade quando inimigos entram em combate.</td></tr>
+      <tr><td>Historia</td><td>Todos os textos históricos em um único lugar, exibidos uma vez por partida.</td></tr>
+      <tr><td>Carregador</td><td>Troca de cenas em segundo plano com indicador de carregamento.</td></tr>
+      <tr><td>Interface (UiTema, painéis)</td><td>Tema visual único, menus, controles, opções, pausa, tela de morte e mapa.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Organização do projeto</h3>
+  <table>
+    <thead><tr><th style="width:34%">Pasta</th><th>Conteúdo</th></tr></thead>
+    <tbody>
+      <tr><td>Scenes/</td><td>Fases, personagens, itens, interface e cena de gravação do trailer.</td></tr>
+      <tr><td>Scripts/</td><td>Scripts de jogo, interface (ui/), itens, portais e trailer.</td></tr>
+      <tr><td>Inimigo/</td><td>Cenas e scripts de todos os inimigos e seus projéteis.</td></tr>
+      <tr><td>Musicas/, Sons/</td><td>Trilha sonora e efeitos sonoros.</td></tr>
+      <tr><td>sprites/, Sprits jogo/, Personagem/…</td><td>Imagens, tilesets e animações.</td></tr>
+      <tr><td>Builds/, Trailer/, GDD/</td><td>Jogo exportado, trailer e documentação (ignorados pelo Godot).</td></tr>
+    </tbody>
+  </table>
+  <div class="destaque"><p><strong>Manutenção.</strong> Na versão 2.0, cópias duplicadas de arquivos que compartilhavam o mesmo identificador (UID) foram isoladas em <em>_Nao_usados/</em>. Isso eliminou o risco de o Godot carregar versões erradas de scripts e cenas.</p></div>
+</section>
+
+<!-- ================= 15. TRAILER ================= -->
+<section class="nova-pagina">
+  <h2 class="secao"><span class="num">15</span>Trailer</h2>
+  <p>O trailer oficial (52 segundos) foi <strong>gravado diretamente do jogo</strong> com o Movie Maker do Godot: um script “diretor” controla Kervens, aciona as lutas, troca de área e exibe os textos — sem edição externa. O roteiro pode ser alterado e o trailer regravado a qualquer momento.</p>
+  <table>
+    <thead><tr><th style="width:14%">Tempo</th><th>Cena</th></tr></thead>
+    <tbody>
+      <tr><td>0 – 11 s</td><td>Cartelas: “Saint-Domingue, 1791”, a escravidão na colônia e o juramento de Bois Caïman.</td></tr>
+      <tr><td>11 – 15 s</td><td>“KERVENS — Ele fugiu das correntes”: corrida pela floresta com parallax.</td></tr>
+      <tr><td>15 – 25 s</td><td>“ENFRENTE os monstros da opressão”: lutas contra o Ceifador, o bode e o Lutador.</td></tr>
+      <tr><td>25 – 30 s</td><td>“O LORDE SOMBRIO desperta do seu trono”.</td></tr>
+      <tr><td>30 – 34 s</td><td>Cartela: “1802 — Napoleão envia seu exército para trazer a escravidão de volta”.</td></tr>
+      <tr><td>34 – 40 s</td><td>“A BATALHA FINAL pela liberdade de uma nação”: luta contra o chefe.</td></tr>
+      <tr><td>40 – 52 s</td><td>1º de janeiro de 1804 e logo final com os nomes da equipe.</td></tr>
+    </tbody>
+  </table>
+  <figure class="compacto" style="width:42%"><img src="img/trailer_logo.jpg" alt=""><figcaption>Encerramento do trailer. Arquivo: Trailer/Freedom_Awaits_Trailer_v3.avi</figcaption></figure>
+
+  <!-- ================= 16. CRÉDITOS ================= -->
+  <h2 class="secao" style="margin-top:14pt"><span class="num">16</span>Créditos e assets</h2>
+  <table>
+    <thead><tr><th style="width:30%">Função</th><th>Nome</th></tr></thead>
+    <tbody>
+      <tr><td>Programação</td><td>João Pedro Gomes Calado, Nikolas Porto Ferreira</td></tr>
+      <tr><td>Design</td><td>Petrus Reis Furtado, Marco Antônio Ramos Duarte</td></tr>
+      <tr><td>Músicas</td><td>sidewalkteapot — Ancestral Tide, Isle of Echoes, Koa's Wrath, Wrath of Ku</td></tr>
+      <tr><td>Sprites e tilesets</td><td>Castlevania: Symphony of the Night (The Spriters Resource); Boss Demon Slime (chierit); Bringer of Death (pixel art)</td></tr>
+      <tr><td>Efeitos sonoros</td><td>Gerados por código para o projeto</td></tr>
+      <tr><td>Direitos</td><td class="suave">Os sprites e tilesets de <em>Castlevania: Symphony of the Night</em> são propriedade da Konami e foram usados apenas para fins educacionais. Uma publicação comercial exigiria substituí-los por arte original ou licenciada.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= 17. VERSÕES ================= -->
+<section class="nova-pagina">
+  <h2 class="secao"><span class="num">17</span>Histórico de versões</h2>
+  <table>
+    <thead><tr><th style="width:12%">Versão</th><th>Principais conteúdos</th></tr></thead>
+    <tbody>
+      <tr><td>1.0</td><td>Conceito, mecânicas principais, áreas, fluxo do jogo, rascunho de level design, HUD com minimapa e referências visuais.</td></tr>
+      <tr><td>2.0</td><td>Documento atualizado com todo o conteúdo implementado no jogo (lista abaixo).</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Novidades da versão 2.0</h3>
+  <div class="grade-2">
+    <div class="cartao"><h4>Conteúdo</h4><ul>
+      <li>Novos inimigos: Ceifador, Lutador e Lorde Sombrio</li>
+      <li>Demônio e chefe com investida, fúria e golpe direcional</li>
+      <li>História da Revolução Haitiana em todas as áreas</li>
+      <li>Epílogo histórico na tela final</li>
+      <li>Trailer oficial gravado do jogo</li></ul></div>
+    <div class="cartao"><h4>Sistemas</h4><ul>
+      <li>Linha de visão (não ver atrás das paredes)</li>
+      <li>Mapa completo com zoom (tecla M)</li>
+      <li>Música de combate com prioridade</li>
+      <li>Tempo de jogo e contador de mortes</li>
+      <li>Indicador de carregamento</li></ul></div>
+    <div class="cartao"><h4>Interface</h4><ul>
+      <li>Novo menu inicial, pausa e opções</li>
+      <li>Tela de controles automática</li>
+      <li>Nova tela de morte com dicas</li>
+      <li>Inventário com as imagens dos itens</li>
+      <li>Tema visual único em alto contraste</li></ul></div>
+    <div class="cartao"><h4>Arte, áudio e técnica</h4><ul>
+      <li>Parallax em três camadas e atmosfera</li>
+      <li>Efeitos sonoros retrô (pulo, passos, golpes)</li>
+      <li>Ataque pelo teclado (J/K) e suporte a Start</li>
+      <li>Projeto reorganizado e duplicatas isoladas</li>
+      <li>Diversas correções de bugs</li></ul></div>
+  </div>
+
+  <div class="citacao" style="margin-top:18pt; text-align:center">“A revolução que começou numa noite em Bois Caïman mudou a história das Américas.”<small>— Epílogo de Freedom Awaits</small></div>
+</section>
+
+</body>
+</html>

@@ -13,29 +13,38 @@ var _fechando: bool = false
 @onready var indicator: TextureRect = $indicator
 @onready var tween: Tween = get_tree().create_tween()
 
+const MARGEM_X := 26.0
+const MARGEM_Y := 18.0
+
 func _ready() -> void:
 	custom_minimum_size = _tamanho_fixo
 	if "custom_maximum_size" in self:
 		set("custom_maximum_size", _tamanho_fixo)
-	# O texto precisa caber dentro da caixa (margens: 100 à esquerda, 41 à direita)
-	var largura_texto := _tamanho_fixo.x - 100.0 - 41.0 - 8.0
+	_aplicar_visual()
+	# O texto precisa caber dentro da caixa
+	var largura_texto := _tamanho_fixo.x - MARGEM_X * 2.0 - 8.0
 	var container := $text_container
 	container.custom_minimum_size = Vector2(largura_texto, 0)
 	if "custom_maximum_size" in container:
-		container.set("custom_maximum_size", Vector2(largura_texto + 141.0, _tamanho_fixo.y))
+		container.set("custom_maximum_size", Vector2(_tamanho_fixo.x, _tamanho_fixo.y))
 	text_label.custom_minimum_size = Vector2(largura_texto, 0)
 	if "custom_maximum_size" in text_label:
-		text_label.set("custom_maximum_size", Vector2(largura_texto, _tamanho_fixo.y - 50.0))
-	text_label.add_theme_font_size_override("font_size", 15)
-	set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	offset_top -= 30
-	offset_bottom -= 30
+		text_label.set("custom_maximum_size", Vector2(largura_texto, _tamanho_fixo.y - MARGEM_Y * 2.0))
+	text_label.add_theme_font_size_override("font_size", 16)
+	# Presa embaixo da tela e crescendo para cima (nunca sai da tela)
+	set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	grow_horizontal = Control.GROW_DIRECTION_BOTH
+	grow_vertical = Control.GROW_DIRECTION_BEGIN
+	offset_left = -_tamanho_fixo.x / 2.0
+	offset_right = _tamanho_fixo.x / 2.0
+	offset_bottom = -26
+	offset_top = offset_bottom - _tamanho_fixo.y
 
 	text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text_label.horizontal_alignment = 0   # Esquerda
-	text_label.vertical_alignment = 0     # Topo
+	text_label.vertical_alignment = 1     # Centro (na altura da caixa)
 
-	pivot_offset = size / 2
+	pivot_offset = _tamanho_fixo / 2
 	self.scale = Vector2.ZERO
 	indicator.visible = false
 
@@ -45,6 +54,52 @@ func _ready() -> void:
 
 	if texts_to_display.size() > 0:
 		show_text()
+
+# Mesmo visual das outras telas do jogo: painel escuro com borda dourada
+func _aplicar_visual() -> void:
+	var fundo_antigo := get_node_or_null("bg_dialog_box") as CanvasItem
+	if fundo_antigo:
+		fundo_antigo.visible = false   # era uma imagem preta
+
+	var painel := Panel.new()
+	painel.name = "Painel"
+	painel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var estilo := StyleBoxFlat.new()
+	estilo.bg_color = Color(0.04, 0.04, 0.07, 0.92)
+	estilo.border_color = UiTema.COR_BORDA
+	estilo.set_border_width_all(3)
+	estilo.set_corner_radius_all(10)
+	estilo.shadow_color = Color(0, 0, 0, 0.5)
+	estilo.shadow_size = 8
+	painel.add_theme_stylebox_override("panel", estilo)
+	add_child(painel)
+	move_child(painel, 0)   # fica atrás do texto
+
+	var margens := $text_container as MarginContainer
+	margens.add_theme_constant_override("margin_left", int(MARGEM_X))
+	margens.add_theme_constant_override("margin_right", int(MARGEM_X))
+	margens.add_theme_constant_override("margin_top", int(MARGEM_Y))
+	margens.add_theme_constant_override("margin_bottom", int(MARGEM_Y))
+
+	text_label.add_theme_color_override("font_color", Color.WHITE)
+	text_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	text_label.add_theme_constant_override("outline_size", 4)
+	text_label.add_theme_constant_override("line_spacing", 3)
+
+	# Setinha dourada piscando quando dá para avançar
+	var seta := Label.new()
+	seta.text = "▼"
+	seta.add_theme_font_size_override("font_size", 14)
+	seta.add_theme_color_override("font_color", UiTema.COR_TITULO)
+	seta.add_theme_color_override("font_outline_color", Color.BLACK)
+	seta.add_theme_constant_override("outline_size", 4)
+	seta.position = Vector2(-22, -24)
+	indicator.offset_transform_enabled = false
+	indicator.add_child(seta)
+	var piscar := create_tween().set_loops().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	piscar.tween_property(seta, "modulate:a", 0.25, 0.45)
+	piscar.tween_property(seta, "modulate:a", 1.0, 0.45)
+
 
 func show_text():
 	if current_index < texts_to_display.size():

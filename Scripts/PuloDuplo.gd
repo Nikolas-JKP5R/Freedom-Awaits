@@ -29,7 +29,8 @@ func _on_body_entered(body: Node2D) -> void:
 	GameManager.itens_coletados[item_id] = true
 
 	var textos: Array[String] = [
-		"Você desbloqueou o pulo duplo!"
+		"Você conquistou o Super Pulo!",
+		"Aperte o pulo de novo no ar para dar um pulo duplo e alcançar lugares mais altos."
 	]
 	DialogManager.start_dialog(textos)
 

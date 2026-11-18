@@ -28,6 +28,13 @@ var slots_info := [
 		"imagem": preload("res://sprites/image-Photoroom.png"),
 		"recorte": Rect2(48, 30, 61, 37),
 	},
+	{
+		"id": "chave",
+		"nome": "CHAVE",
+		"imagem": preload("res://Scripts/itens/chave_sprit-removebg-preview.png"),
+		"recorte": Rect2(60, 170, 396, 162),
+		"suave": true,
+	},
 ]
 
 var _slots: Array[Dictionary] = []
@@ -124,7 +131,8 @@ func _criar_slot(pai: Control, info: Dictionary) -> Dictionary:
 	icone.offset_bottom = -6
 	icone.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icone.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icone.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST   # pixel art nítida
+	# pixel art nítida; imagens grandes (como a chave) ficam melhores com filtro suave
+	icone.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if info.get("suave", false) else CanvasItem.TEXTURE_FILTER_NEAREST
 	icone.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	caixa.add_child(icone)
 
@@ -168,6 +176,8 @@ func _liberado(id: String) -> bool:
 			return GameManager.pode_pulo_duplo
 		"espada":
 			return GameManager.pode_atacar
+		"chave":
+			return GameManager.itens_coletados.has("chave")   # pega ao derrotar o chefe
 	return false
 
 
